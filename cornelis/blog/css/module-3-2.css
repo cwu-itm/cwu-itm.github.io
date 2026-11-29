@@ -1,5 +1,5 @@
 /* Module 3.2 */
-.m32-page-header{box-sizing:border-box;position:relative;left:50%;transform:translateX(-50%);width:min(1824px,calc(100vw - 48px));padding:1rem;background:#241238 url("../images/module-3-2/header-background.svg") center/cover;border-bottom:2px solid #9d77c4;color:#f6f0ff}
+.m32-page-header{box-sizing:border-box;position:relative;left:50%;transform:translateX(-50%);width:min(1824px,calc(100vw - 48px));padding:1rem;background:#241238 url("../../images/module-3-2/header-background.svg") center/cover;border-bottom:2px solid #9d77c4;color:#f6f0ff}
 .m32-page-header .top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .m32-page-header .logo{font:bold 27px Arial,sans-serif;letter-spacing:.06em;color:#e9bc5a}
 .m32-page-header nav{display:flex;gap:7px;flex-wrap:wrap}
