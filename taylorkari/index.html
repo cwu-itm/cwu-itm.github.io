@@ -25,7 +25,7 @@
             <p class="landing-aside">Distribution status: unauthorized, apparently.</p>
          </div>
          <div class="collection-heading">
-            <h3>From the leaked archive</h3><span>Five entries · IT 312</span>
+            <h3>From the leaked archive</h3><span>Six entries · IT 312</span>
          </div>
          <div class="blog-grid">
             <section class="blog-card" aria-labelledby="blog-11-heading">
@@ -69,7 +69,8 @@
                <p class="card-module">04 / Module 2.2</p>
                <p class="card-topic">Support User Thinking</p>
                <h3 id="blog-22-heading">KarinaOS™ Has 500 Tabs Open. One of Them Says the Bus Runs on Sunday.</h3>
-               <p class="card-description">A U-Haul return and a Sunday timetable put KarinaOS&trade;'s attention budget to the test.</p>
+               <p class="card-description">A U-Haul return and a Sunday timetable put KarinaOS&trade;'s attention budget
+                  to the test.</p>
                <a href="#module-2-2">
                   Open incident report <span aria-hidden="true">&nearr;</span>
                   <span class="visually-hidden">: Module 2.2</span>
@@ -79,10 +80,21 @@
                <p class="card-module">05 / Module 3.1</p>
                <p class="card-topic">Interface Logic</p>
                <h3 id="blog-31-heading">KarinaOS™ Has Imported the Chaos. Now What?</h3>
-               <p class="card-description">An internship PDF, a case of mistaken file format, and a little room for fishkeeping on the Cybernetic Desk.</p>
+               <p class="card-description">An internship PDF, a case of mistaken file format, and a little room for
+                  fishkeeping on the Cybernetic Desk.</p>
                <a href="#module-3-1">
                   Open interface review <span aria-hidden="true">&nearr;</span>
                   <span class="visually-hidden">: Module 3.1</span>
+               </a>
+            </section>
+            <section class="blog-card" aria-labelledby="blog-32-heading">
+               <p class="card-module">06 / Module 3.2</p>
+               <p class="card-topic">Interaction Patterns</p>
+               <h3 id="blog-32-heading">Poetical Science, Profanity, and the Human Experience</h3>
+               <p class="card-description">Ten weird facts, a steam-powered Pegasus, and a Verizon chatbot that made me rethink what helpful technology feels like.</p>
+               <a href="#module-3-2">
+                  Open field notes <span aria-hidden="true">&nearr;</span>
+                  <span class="visually-hidden">: Module 3.2</span>
                </a>
             </section>
          </div>
@@ -1337,7 +1349,7 @@
  <div class="workspace">
  <section id="signal" aria-label="Sample Signal Board">
  <div class="toolbar"><div><h3>Signal Board</h3><p class="muted">Select an assignment to pick up the thread.</p></div><button type="button" id="import">Try a sample import</button></div>
- <div id="import-panel" class="panel" hidden><h4>Sample import review</h4>
+ <div id="import-panel" class="panel" hidden><h4 id="import-review-title" tabindex="-1">Sample import review</h4>
  <p>Prepared results: one completed assignment omitted, one possible duplicate held for review, and one new assignment ready to add.</p>
  <p class="muted">This simulates a PDF review. No PDF is uploaded or read.</p>
  <label class="check"><input type="checkbox" id="new-item" checked><span>Add “Digital environment reflection” to Ready.</span></label>
@@ -1351,8 +1363,17 @@
  <label for="task-notes">Where I left off / next small step</label><textarea id="task-notes" maxlength="1500"></textarea>
  <label class="check"><input type="checkbox" id="task-scheduling"><span>Allow scheduling suggestions for this assignment</span></label>
  <p class="muted">Future feature preview: this records a sample preference. It does not run AI or schedule anything.</p>
- <div class="actions"><button type="submit">Save sample task</button><button type="button" id="instructions">View sample instructions</button><button type="button" id="close-editor">Close</button></div>
- <p id="sample-instructions" class="panel" hidden></p></form></section></section>
+ <div class="actions">
+   <button type="button" id="instructions"
+      aria-expanded="false" aria-controls="sample-instructions">
+      View sample instructions
+   </button>
+</div>
+<p id="sample-instructions" class="panel" hidden></p>
+<div class="actions">
+   <button type="submit">Save sample task</button>
+   <button type="button" id="close-editor">Close</button>
+</div></form></section></section>
  <section id="observatory" aria-label="Sample Observatory" hidden><h3>Observatory</h3><p class="muted">A fictional day, with room for being a person.</p>
  <div class="rhythm"><p><strong>Morning</strong>One Seed task.<br>Open the brief and leave a note.</p><p><strong>Afternoon</strong>Work and commute.<br>Capacity already spoken for.</p><p><strong>Evening</strong>Gentle landing.<br>Review tomorrow, then stop.</p></div>
  <p>A free hour and an available brain are occasionally different calendar events.</p></section>
@@ -1389,6 +1410,7 @@
                   $('editor-title').textContent = task.title; $('task-status').value = task.status; $('task-mode').value = task.mode;
                   $('task-notes').value = task.notes; $('task-scheduling').checked = task.scheduling;
                   $('sample-instructions').hidden = true; $('sample-instructions').textContent = task.instructions;
+                  $('instructions').setAttribute('aria-expanded', 'false');
                   $('editor').hidden = false; $('editor-title').focus();
                }
                function closeEditor() { $('editor').hidden = true; selected = null; root.querySelector('[data-task="' + returnFocusId + '"]')?.focus() }
@@ -1403,8 +1425,15 @@
                   render(); closeEditor(); announce('Saved “' + task.title + '” in ' + task.status + '.');
                });
                $('close-editor').addEventListener('click', closeEditor);
-               $('instructions').addEventListener('click', () => { $('sample-instructions').hidden = !$('sample-instructions').hidden });
-               $('import').addEventListener('click', () => { $('import-panel').hidden = false; $('new-item').focus() });
+              $('instructions').addEventListener('click', () => {
+   const panel = $('sample-instructions');
+   panel.hidden = !panel.hidden;
+   $('instructions').setAttribute('aria-expanded', String(!panel.hidden));
+});
+               $('import').addEventListener('click', () => {
+   $('import-panel').hidden = false;
+   $('import-review-title').focus();
+});
                $('cancel-import').addEventListener('click', () => { $('import-panel').hidden = true; $('import').focus() });
                $('confirm-import').addEventListener('click', () => {
                   let added = 0;
@@ -1521,51 +1550,93 @@
             <p class="article-byline"><em>By Karina Taylor | A continuing KarinaOS&trade; investigation</em></p>
          </header>
          <div class="module-22-wrap">
-            <p>I checked the website before I returned the U-Haul. I want that entered into the record because the rest of this story makes it sound like I left transportation up to vibes.</p>
+            <p>I checked the website before I returned the U-Haul. I want that entered into the record because the rest
+               of this story makes it sound like I left transportation up to vibes.</p>
 
             <figure class="module-22-figure module-22-hopesource">
-               <a href="assets/hopesource-connector-overview.jpg"><img src="assets/hopesource-connector-overview.jpg" alt="HopeSource&#x27;s Connector overview lists Kittitas and Ellensburg in the same sentence as its seven-day service description." width="1320" height="1129" loading="lazy" decoding="async"></a>
-               <figcaption><strong>Figure 1.</strong> HopeSource’s Kittitas County Connector overview as I saw it. The towns and seven-day description appear together. <em>Image credit: HopeSource.</em></figcaption>
+               <a href="assets/hopesource-connector-overview.jpg"><img src="assets/hopesource-connector-overview.jpg"
+                     alt="HopeSource&#x27;s Connector overview lists Kittitas and Ellensburg in the same sentence as its seven-day service description."
+                     width="1320" height="1129" loading="lazy" decoding="async"></a>
+               <figcaption><strong>Figure 1.</strong> HopeSource’s Kittitas County Connector overview as I saw it. The
+                  towns and seven-day description appear together. <em>Image credit: HopeSource.</em></figcaption>
             </figure>
 
-            <p>The HopeSource page listed Kittitas and Ellensburg in the same sentence as “7 days a week” (HopeSource, n.d.). As an autistic person, I took that literally. As a person trying to move part of my life while keeping the rest of it running, I was delighted to have one fewer thing to figure out.</p>
+            <p>The HopeSource page listed Kittitas and Ellensburg in the same sentence as “7 days a week” (HopeSource,
+               n.d.). As an autistic person, I took that literally. As a person trying to move part of my life while
+               keeping the rest of it running, I was delighted to have one fewer thing to figure out.</p>
 
             <p>KarinaOS™ closed the transportation tab. The transportation tab would like to appeal.</p>
 
-            <p>By the time I opened the actual timetable, I was already in Kittitas dropping off the truck. The route I needed, KCC East, was listed for Tuesday, Thursday, and Saturday. KCC West had Sunday service. I needed East. I walked about two miles, stopped at a bar in Kittitas, and eventually caught a ride with some kind people I met. That is considerably more itinerary than I intended to have.</p>
+            <p>By the time I opened the actual timetable, I was already in Kittitas dropping off the truck. The route I
+               needed, KCC East, was listed for Tuesday, Thursday, and Saturday. KCC West had Sunday service. I needed
+               East. I walked about two miles, stopped at a bar in Kittitas, and eventually caught a ride with some kind
+               people I met. That is considerably more itinerary than I intended to have.</p>
 
          </div>
 
          <section aria-labelledby="module-22-the-part-where-i-explain-why-i-stopped-checking">
-            <h3 id="module-22-the-part-where-i-explain-why-i-stopped-checking">The part where I explain why I stopped checking</h3>
+            <h3 id="module-22-the-part-where-i-explain-why-i-stopped-checking">The part where I explain why I stopped
+               checking</h3>
 
-            <p>This was a partial move to cut costs. I’m now treating my tiny apartment like a hotel with limited amenities. I am also the front desk, housekeeping, and the guest who would like to know why this room has so few resources. There is, regrettably, no second shift.</p>
+            <p>This was a partial move to cut costs. I’m now treating my tiny apartment like a hotel with limited
+               amenities. I am also the front desk, housekeeping, and the guest who would like to know why this room has
+               so few resources. There is, regrettably, no second shift.</p>
 
-            <p>Before I could return the U-Haul, the two of us had to wrestle my motorcycle off the truck. The motorcycle was apparently also moving and had some feelings about it. By the time I was done with the truck, I was very ready for the bus to be the easy part.</p>
+            <p>Before I could return the U-Haul, the two of us had to wrestle my motorcycle off the truck. The
+               motorcycle was apparently also moving and had some feelings about it. By the time I was done with the
+               truck, I was very ready for the bus to be the easy part.</p>
 
             <figure class="module-22-figure module-22-optional-photo">
                <div class="module-22-moving-photos">
-                  <a href="assets/uhaul-moving-day.jpg"><img src="assets/uhaul-moving-day.jpg" alt="U-Haul parked under a tree with autumn leaves." width="1152" height="2048" loading="lazy" decoding="async"></a>
-                  <a href="assets/uhaul-ramp.jpg"><img src="assets/uhaul-ramp.jpg" alt="The loaded U-Haul with its ramp extended at the storage facility." width="1152" height="2048" loading="lazy" decoding="async"></a>
-                  <a href="assets/motorcycle-after-unloading.jpg"><img src="assets/motorcycle-after-unloading.jpg" alt="My motorcycle inside the storage unit beside the furniture." width="1152" height="2048" loading="lazy" decoding="async"></a>
+                  <a href="assets/uhaul-moving-day.jpg"><img src="assets/uhaul-moving-day.jpg"
+                        alt="U-Haul parked under a tree with autumn leaves." width="1152" height="2048" loading="lazy"
+                        decoding="async"></a>
+                  <a href="assets/uhaul-ramp.jpg"><img src="assets/uhaul-ramp.jpg"
+                        alt="The loaded U-Haul with its ramp extended at the storage facility." width="1152"
+                        height="2048" loading="lazy" decoding="async"></a>
+                  <a href="assets/motorcycle-after-unloading.jpg"><img src="assets/motorcycle-after-unloading.jpg"
+                        alt="My motorcycle inside the storage unit beside the furniture." width="1152" height="2048"
+                        loading="lazy" decoding="async"></a>
                </div>
-               <figcaption>Moving day. The truck, the ramp, and the motorcycle that had some feelings about both. <em>Photos by Karina Taylor.</em></figcaption>
+               <figcaption>Moving day. The truck, the ramp, and the motorcycle that had some feelings about both.
+                  <em>Photos by Karina Taylor.</em></figcaption>
             </figure>
 
-            <p>Around the same stretch of time, my car broke down, I was settling into a new job, and someone in my immediate family had to go to the ER. School still had its own calendar. Usually I check a departure time twice and then check it again for sport. That Sunday, I skimmed the service description, saw the places I recognized, and went back to the other decisions I had to make. My usual double-checking routine had clocked out before I did.</p>
+            <p>Around the same stretch of time, my car broke down, I was settling into a new job, and someone in my
+               immediate family had to go to the ER. School still had its own calendar. Usually I check a departure time
+               twice and then check it again for sport. That Sunday, I skimmed the service description, saw the places I
+               recognized, and went back to the other decisions I had to make. My usual double-checking routine had
+               clocked out before I did.</p>
 
-            <p>In an earlier post, I described KarinaOS™ as a way to think about what happens when my brain has to keep several things going at once. Then I built a dashboard and started asking what someone could find on it without instructions. This time I was the person holding the phone. I had a specific question and enough attention to give the page a quick look. The people who designed the interface could see the whole service. I could see two town names, seven days, and a chance to move on with my afternoon.</p>
+            <p>In an earlier post, I described KarinaOS™ as a way to think about what happens when my brain has to keep
+               several things going at once. Then I built a dashboard and started asking what someone could find on it
+               without instructions. This time I was the person holding the phone. I had a specific question and enough
+               attention to give the page a quick look. The people who designed the interface could see the whole
+               service. I could see two town names, seven days, and a chance to move on with my afternoon.</p>
 
          </section>
 
          <section aria-labelledby="module-22-i-brought-a-mental-model-to-the-bus-stop">
             <h3 id="module-22-i-brought-a-mental-model-to-the-bus-stop">I brought a mental model to the bus stop</h3>
 
-            <p>A mental model is the picture I carry of how something works. It helps me decide what to look for and when I have enough information to act. I had ridden buses in Ellensburg before. In my experience, there was a schedule near the stop and I could look up the exact departure when I needed it. I carried that expectation over to the Connector. Once the website seemed to answer the question of whether the service operated on Sunday, I mentally filed the departure time under “check later.”</p>
+            <p>A mental model is the picture I carry of how something works. It helps me decide what to look for and
+               when I have enough information to act. I had ridden buses in Ellensburg before. In my experience, there
+               was a schedule near the stop and I could look up the exact departure when I needed it. I carried that
+               expectation over to the Connector. Once the website seemed to answer the question of whether the service
+               operated on Sunday, I mentally filed the departure time under “check later.”</p>
 
-            <p>Johnson (2021, Chapter 7) describes the limits of attention and memory that designers need to account for. I can see both in the way I used that page. I had to keep the return trip in mind while coordinating a truck, a move, and the rest of the day. I also had to notice that there were two separate questions. Does the service operate on Sunday? Does <strong>my route</strong> operate on Sunday? The summary let those questions feel like one. I separated them later, when the answer had become more expensive to act on.</p>
+            <p>Johnson (2021, Chapter 7) describes the limits of attention and memory that designers need to account
+               for. I can see both in the way I used that page. I had to keep the return trip in mind while coordinating
+               a truck, a move, and the rest of the day. I also had to notice that there were two separate questions.
+               Does the service operate on Sunday? Does <strong>my route</strong> operate on Sunday? The summary let
+               those questions feel like one. I separated them later, when the answer had become more expensive to act
+               on.</p>
 
-            <p>I could have opened the timetable before leaving. The timetable existed, and the website offered a way to reach it. I also think my reading of the summary was reasonable. Listing the towns together with one description gave me a reason to apply the same schedule to all of them. The design opportunity is to make the limit visible while there is still time to change the plan. I would have happily opened a schedule if the first screen had given me a reason to suspect that my route had different rules.</p>
+            <p>I could have opened the timetable before leaving. The timetable existed, and the website offered a way to
+               reach it. I also think my reading of the summary was reasonable. Listing the towns together with one
+               description gave me a reason to apply the same schedule to all of them. The design opportunity is to make
+               the limit visible while there is still time to change the plan. I would have happily opened a schedule if
+               the first screen had given me a reason to suspect that my route had different rules.</p>
 
          </section>
 
@@ -1573,30 +1644,64 @@
             <h3 id="module-22-give-me-something-i-can-recognize">Give me something I can recognize</h3>
 
             <figure class="module-22-figure module-22-hopesource">
-               <a href="assets/kcc-route-timetable.jpg"><img src="assets/kcc-route-timetable.jpg" alt="HopeSource timetable showing Sunday service on KCC West and Tuesday, Thursday, and Saturday service on KCC East." width="1319" height="2048" loading="lazy" decoding="async"></a>
-               <figcaption><strong>Figure 2.</strong> The timetable I consulted shows different operating days for KCC East and KCC West. <em>Image credit: HopeSource.</em></figcaption>
+               <a href="assets/kcc-route-timetable.jpg"><img src="assets/kcc-route-timetable.jpg"
+                     alt="HopeSource timetable showing Sunday service on KCC West and Tuesday, Thursday, and Saturday service on KCC East."
+                     width="1319" height="2048" loading="lazy" decoding="async"></a>
+               <figcaption><strong>Figure 2.</strong> The timetable I consulted shows different operating days for KCC
+                  East and KCC West. <em>Image credit: HopeSource.</em></figcaption>
             </figure>
 
-            <p>Johnson’s second principle is that recognizing information when it’s in front of us is easier than recalling it without a cue (2021, Chapter 9). That distinction helped me see a strength in the existing timetable. It labels the routes East and West in words as well as color, and it names stops and directions. Once I found the Kittitas row, I could see which days were listed. Someone who already knows their route has useful information there.</p>
+            <p>Johnson’s second principle is that recognizing information when it’s in front of us is easier than
+               recalling it without a cue (2021, Chapter 9). That distinction helped me see a strength in the existing
+               timetable. It labels the routes East and West in words as well as color, and it names stops and
+               directions. Once I found the Kittitas row, I could see which days were listed. Someone who already knows
+               their route has useful information there.</p>
 
-            <p>On the landing page, I would put the town names beside the matching route and its service days. A rider could recognize “Kittitas ↔ Ellensburg” right where they’re trying to decide whether to travel. The same route name and town pair could appear on the timetable link and in the schedule heading. That consistency matters because a rider coming from the overview should be able to recognize the same service in the next view. It also helps a person who remembers the town they need and has never heard anyone refer to it as KCC East.</p>
+            <p>On the landing page, I would put the town names beside the matching route and its service days. A rider
+               could recognize “Kittitas ↔ Ellensburg” right where they’re trying to decide whether to travel. The same
+               route name and town pair could appear on the timetable link and in the schedule heading. That consistency
+               matters because a rider coming from the overview should be able to recognize the same service in the next
+               view. It also helps a person who remembers the town they need and has never heard anyone refer to it as
+               KCC East.</p>
 
-            <p>This is where my experience of autism matters to the story. I read the sentence as applying to the towns it named. My exhaustion affected how much further I investigated. I can be the same person, with the same ability to read a timetable, and approach a website differently on different days. When I’m designing, I want to consider how the interface works in both situations. A clear route label is useful to me on a good day too. On a hard day, it may be the detail that keeps me from planning around the wrong bus.</p>
+            <p>This is where my experience of autism matters to the story. I read the sentence as applying to the towns
+               it named. My exhaustion affected how much further I investigated. I can be the same person, with the same
+               ability to read a timetable, and approach a website differently on different days. When I’m designing, I
+               want to consider how the interface works in both situations. A clear route label is useful to me on a
+               good day too. On a hard day, it may be the detail that keeps me from planning around the wrong bus.</p>
 
          </section>
 
          <section aria-labelledby="module-22-which-part-of-the-complexity-can-the-site-handle">
-            <h3 id="module-22-which-part-of-the-complexity-can-the-site-handle">Which part of the complexity can the site handle?</h3>
+            <h3 id="module-22-which-part-of-the-complexity-can-the-site-handle">Which part of the complexity can the
+               site handle?</h3>
 
-            <p>Tesler’s Law says that some complexity is inherent in a system (Yablonski, 2024, Chapter 9). Yablonski uses checkout as an example of how design can take on some of the work by reusing information people would otherwise enter again. The underlying transaction still needs those details. The customer gets to spend less effort supplying them every time.</p>
+            <p>Tesler’s Law says that some complexity is inherent in a system (Yablonski, 2024, Chapter 9). Yablonski
+               uses checkout as an example of how design can take on some of the work by reusing information people
+               would otherwise enter again. The underlying transaction still needs those details. The customer gets to
+               spend less effort supplying them every time.</p>
 
-            <p>The transit version is smaller. The two routes have different schedules. A one-line summary can make the page feel simpler while leaving riders to work out which days apply to which route. If the site shows both sets of days up front, the person maintaining the site takes on the work of keeping that summary aligned with the timetable. That introduces a maintenance responsibility. I’d prefer to have the summary and timetable use the same route information so a change in service days doesn’t leave two conflicting answers on the same site.</p>
+            <p>The transit version is smaller. The two routes have different schedules. A one-line summary can make the
+               page feel simpler while leaving riders to work out which days apply to which route. If the site shows
+               both sets of days up front, the person maintaining the site takes on the work of keeping that summary
+               aligned with the timetable. That introduces a maintenance responsibility. I’d prefer to have the summary
+               and timetable use the same route information so a change in service days doesn’t leave two conflicting
+               answers on the same site.</p>
 
-            <p>I would keep the full timetable. Someone who has decided to travel on Saturday still needs a stop and departure. I would give the landing page the job of answering the earlier question about service days, then let the timetable handle the details. In Design Challenge 1, I worked through this as a system with people and information moving across boundaries. Here, the part I keep thinking about is the moment before I handed over the truck. An accurate answer has more value while a person can still use it to change course.</p>
+            <p>I would keep the full timetable. Someone who has decided to travel on Saturday still needs a stop and
+               departure. I would give the landing page the job of answering the earlier question about service days,
+               then let the timetable handle the details. In Design Challenge 1, I worked through this as a system with
+               people and information moving across boundaries. Here, the part I keep thinking about is the moment
+               before I handed over the truck. An accurate answer has more value while a person can still use it to
+               change course.</p>
 
             <figure class="module-22-figure">
-               <a href="assets/kcc-route-cards-mockup.png"><img src="assets/kcc-route-cards-mockup.png" alt="Proposed route cards. KCC East serves Kittitas and Ellensburg on Tuesday, Thursday, and Saturday, with no service on Monday, Wednesday, Friday, or Sunday. KCC West is labeled daily service." width="2048" height="1536" loading="lazy" decoding="async"></a>
-               <figcaption><strong>Figure 3.</strong> Proposed layout based on the schedule shown in this case. Two route cards pair destinations with operating days and lead to their respective timetables. <em>Illustration concept by Karina Taylor.</em></figcaption>
+               <a href="assets/kcc-route-cards-mockup.png"><img src="assets/kcc-route-cards-mockup.png"
+                     alt="Proposed route cards. KCC East serves Kittitas and Ellensburg on Tuesday, Thursday, and Saturday, with no service on Monday, Wednesday, Friday, or Sunday. KCC West is labeled daily service."
+                     width="2048" height="1536" loading="lazy" decoding="async"></a>
+               <figcaption><strong>Figure 3.</strong> Proposed layout based on the schedule shown in this case. Two
+                  route cards pair destinations with operating days and lead to their respective timetables.
+                  <em>Illustration concept by Karina Taylor.</em></figcaption>
             </figure>
 
          </section>
@@ -1604,47 +1709,96 @@
          <section aria-labelledby="module-22-the-update-i-actually-needed">
             <h3 id="module-22-the-update-i-actually-needed">The update I actually needed</h3>
 
-            <p>A different kind of uncertainty was running in the background while I was trying to stay on top of school. I needed to change my enrollment and still remain full time. Turning my work at Multimodal Learning into an internship offered a way forward, but several approvals had to happen before I could count on it. While it was in progress, I kept thinking through backup plans. Every time there was progress, I still had to ask myself whether there was another step between that progress and being enrolled.</p>
+            <p>A different kind of uncertainty was running in the background while I was trying to stay on top of
+               school. I needed to change my enrollment and still remain full time. Turning my work at Multimodal
+               Learning into an internship offered a way forward, but several approvals had to happen before I could
+               count on it. While it was in progress, I kept thinking through backup plans. Every time there was
+               progress, I still had to ask myself whether there was another step between that progress and being
+               enrolled.</p>
 
-            <p>When the internship enrollment was finalized, I cried in relief. I had a concrete answer to the question I’d been carrying around. I could finally stop working out what I would do if the credits didn’t come through.</p>
+            <p>When the internship enrollment was finalized, I cried in relief. I had a concrete answer to the question
+               I’d been carrying around. I could finally stop working out what I would do if the credits didn’t come
+               through.</p>
 
-            <p>Nielsen (1994) describes visibility of system status as keeping people informed with timely feedback so they can understand what has happened and decide what to do next. I think of the difference between seeing that a request has been received, hearing that it has been approved, and knowing that enrollment is complete. Each is a meaningful update. Each supports a different decision. If I were designing that experience, I’d make the current step clear, say whether I needed to act, and tell me when I could finally close the tab. I would appreciate an interface that understands the emotional significance of being able to close a tab.</p>
+            <p>Nielsen (1994) describes visibility of system status as keeping people informed with timely feedback so
+               they can understand what has happened and decide what to do next. I think of the difference between
+               seeing that a request has been received, hearing that it has been approved, and knowing that enrollment
+               is complete. Each is a meaningful update. Each supports a different decision. If I were designing that
+               experience, I’d make the current step clear, say whether I needed to act, and tell me when I could
+               finally close the tab. I would appreciate an interface that understands the emotional significance of
+               being able to close a tab.</p>
 
-            <p>The bus website had a related problem at a different point in the trip. I needed a clear indication that the route I was considering didn’t serve my travel day. An interface that lets a rider choose a route and day could give a direct response such as “No KCC East service on Sunday,” along with a way to see the days it does run. I would test whether people can find that answer before deciding to travel. Then I’d ask them to find an actual Saturday departure so I could see whether the design also supports a trip that can happen.</p>
+            <p>The bus website had a related problem at a different point in the trip. I needed a clear indication that
+               the route I was considering didn’t serve my travel day. An interface that lets a rider choose a route and
+               day could give a direct response such as “No KCC East service on Sunday,” along with a way to see the
+               days it does run. I would test whether people can find that answer before deciding to travel. Then I’d
+               ask them to find an actual Saturday departure so I could see whether the design also supports a trip that
+               can happen.</p>
 
          </section>
 
          <section aria-labelledby="module-22-back-at-the-desk">
             <h3 id="module-22-back-at-the-desk">Back at the desk</h3>
 
-            <p>Living with fewer things at my tiny hotel has made me think about what I reach for first. If I need something every morning, I want it where I can see it when I’m getting ready. I’m starting to ask the same question about the Cybernetic Desk. When a task says <strong>Ready</strong>, what does that tell me I can do? If I open the planner after a long day and the first thing I see is a status that requires me to remember three other things, I’ve built another place to go looking for the timetable.</p>
+            <p>Living with fewer things at my tiny hotel has made me think about what I reach for first. If I need
+               something every morning, I want it where I can see it when I’m getting ready. I’m starting to ask the
+               same question about the Cybernetic Desk. When a task says <strong>Ready</strong>, what does that tell me
+               I can do? If I open the planner after a long day and the first thing I see is a status that requires me
+               to remember three other things, I’ve built another place to go looking for the timetable.</p>
 
-            <p>My next test would be to open an assignment I haven’t touched in a week and see whether I can pick it back up from what’s visible. A note like “read the prompt and pick one example” would give me a place to start. A clear confirmation when I save it would let me leave with some confidence that the note will be there when I return. I want to use the same words for that step wherever the assignment appears, so it still makes sense when I’m coming back to it from another screen.</p>
+            <p>My next test would be to open an assignment I haven’t touched in a week and see whether I can pick it
+               back up from what’s visible. A note like “read the prompt and pick one example” would give me a place to
+               start. A clear confirmation when I save it would let me leave with some confidence that the note will be
+               there when I return. I want to use the same words for that step wherever the assignment appears, so it
+               still makes sense when I’m coming back to it from another screen.</p>
 
-            <p>I’m learning that I can make a system more usable by paying attention to when I need the information and what decision I’m trying to make with it. Some days I’ll happily look through every detail. Other days I’ll need the next step to be right there. Let’s be honest. KarinaOS™ will have 500 tabs open nearly every dang day until graduation. After graduation, I assume we'll call it professional development. For some reason, the user of KarinaOS™ likes to overcomplicate everything. I’d like at least one of them to tell me something I can act on before I give back the truck.</p>
+            <p>I’m learning that I can make a system more usable by paying attention to when I need the information and
+               what decision I’m trying to make with it. Some days I’ll happily look through every detail. Other days
+               I’ll need the next step to be right there. Let’s be honest. KarinaOS™ will have 500 tabs open nearly
+               every dang day until graduation. After graduation, I assume we'll call it professional development. For
+               some reason, the user of KarinaOS™ likes to overcomplicate everything. I’d like at least one of them to
+               tell me something I can act on before I give back the truck.</p>
 
          </section>
          <section aria-labelledby="module-22-postscript">
             <h3 id="module-22-postscript">P.S. A very Pippi Longstocking kind of Sunday</h3>
-            <p>In hindsight, there was something a little Pippi Longstocking about this adventure. There was a motorcycle to wrestle, a foggy little town to wander through, and one piece of contraband with very small paws. Please direct all questions about the puppy to the puppy, who is currently under the impression that this was the best Sunday ever!</p>
+            <p>In hindsight, there was something a little Pippi Longstocking about this adventure. There was a
+               motorcycle to wrestle, a foggy little town to wander through, and one piece of contraband with very small
+               paws. Please direct all questions about the puppy to the puppy, who is currently under the impression
+               that this was the best Sunday ever!</p>
 
             <figure class="module-22-figure module-22-optional-photo">
                <div class="module-22-moving-photos">
-                  <a href="assets/kittitas-trailhead.jpg"><img src="assets/kittitas-trailhead.jpg" alt="Palouse to Cascades State Park Trail sign at the Kittitas trailhead." width="1152" height="2048" loading="lazy" decoding="async"></a>
-                  <a href="assets/downtown-kittitas.jpg"><img src="assets/downtown-kittitas.jpg" alt="The Kittitas post office and neighboring wooden storefront on a foggy day." width="1152" height="2048" loading="lazy" decoding="async"></a>
-                  <a href="assets/contraband-puppy.jpg"><img src="assets/contraband-puppy.jpg" alt="A small black-and-tan puppy asleep with its chin resting on a hand." width="1152" height="2048" loading="lazy" decoding="async"></a>
+                  <a href="assets/kittitas-trailhead.jpg"><img src="assets/kittitas-trailhead.jpg"
+                        alt="Palouse to Cascades State Park Trail sign at the Kittitas trailhead." width="1152"
+                        height="2048" loading="lazy" decoding="async"></a>
+                  <a href="assets/downtown-kittitas.jpg"><img src="assets/downtown-kittitas.jpg"
+                        alt="The Kittitas post office and neighboring wooden storefront on a foggy day." width="1152"
+                        height="2048" loading="lazy" decoding="async"></a>
+                  <a href="assets/contraband-puppy.jpg"><img src="assets/contraband-puppy.jpg"
+                        alt="A small black-and-tan puppy asleep with its chin resting on a hand." width="1152"
+                        height="2048" loading="lazy" decoding="async"></a>
                </div>
-               <figcaption>Detour souvenirs: the Kittitas trailhead, downtown in the fog, and one very sleepy contraband puppy.</figcaption>
+               <figcaption>Detour souvenirs: the Kittitas trailhead, downtown in the fog, and one very sleepy contraband
+                  puppy.</figcaption>
             </figure>
          </section>
 
          <footer class="article-footer" aria-labelledby="module-22-references">
             <h3 id="module-22-references">References</h3>
             <ol>
-               <li>HopeSource. (n.d.). <em>Kittitas County Connector</em>. <a href="https://www.hopesource.us/kcc">View source</a></li>
-               <li>Johnson, J. (2021). <em>Designing with the mind in mind: Simple guide to understanding user interface design guidelines</em> (3rd ed.). Morgan Kaufmann. <a href="https://www.sciencedirect.com/book/monograph/9780128182024/designing-with-the-mind-in-mind">View source</a></li>
-               <li>Nielsen, J. (1994, April 24). <em>10 usability heuristics for user interface design</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">View source</a></li>
-               <li>Yablonski, J. (2024). <em>Laws of UX: Using psychology to design better products &amp; services</em> (2nd ed.). O’Reilly Media. <a href="https://www.oreilly.com/library/view/laws-of-ux/9781098146955/">View source</a></li>
+               <li>HopeSource. (n.d.). <em>Kittitas County Connector</em>. <a href="https://www.hopesource.us/kcc">View
+                     source</a></li>
+               <li>Johnson, J. (2021). <em>Designing with the mind in mind: Simple guide to understanding user interface
+                     design guidelines</em> (3rd ed.). Morgan Kaufmann. <a
+                     href="https://www.sciencedirect.com/book/monograph/9780128182024/designing-with-the-mind-in-mind">View
+                     source</a></li>
+               <li>Nielsen, J. (1994, April 24). <em>10 usability heuristics for user interface design</em>. Nielsen
+                  Norman Group. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">View source</a>
+               </li>
+               <li>Yablonski, J. (2024). <em>Laws of UX: Using psychology to design better products &amp; services</em>
+                  (2nd ed.). O’Reilly Media. <a
+                     href="https://www.oreilly.com/library/view/laws-of-ux/9781098146955/">View source</a></li>
             </ol>
          </footer>
       </article>
@@ -1662,101 +1816,347 @@
          </header>
          <p class="module-31-content-note"><em>A brief mention of pet loss.</em></p>
 
-         <p>Keke was my koi betta, one of my four betta-babies. She kept me company in the wee hours while I did homework. I’d light my orange candle at my desk, and there she’d be, making that little mischievous face at me from her tank. I used to go over to the aquariums to check on everybody and stay because somebody was being weird. This is why I call fish water puppies.</p>
+         <p>Keke was my koi betta, one of my four betta-babies. She kept me company in the wee hours while I did
+            homework. I’d light my orange candle at my desk, and there she’d be, making that little mischievous face at
+            me from her tank. I used to go over to the aquariums to check on everybody and stay because somebody was
+            being weird. This is why I call fish water puppies.</p>
 
-         <p>Lately, between work, school, and a partial move to cut costs, I’ve had less time to linger. Even when I could step away, I’d tell myself I had one more thing to finish on the Cybernetic Desk. KarinaOS™ can apparently generate <em>one more thing</em> indefinitely. I appear to have built that feature myself.</p>
+         <p>Lately, between work, school, and a partial move to cut costs, I’ve had less time to linger. Even when I
+            could step away, I’d tell myself I had one more thing to finish on the Cybernetic Desk. KarinaOS™ can
+            apparently generate <em>one more thing</em> indefinitely. I appear to have built that feature myself.</p>
 
-         <p>When I realized something was wrong, I moved Keke into a hospital tank and tried my very best to save her. I still don’t know why she died. Part of me keeps wondering if I might have noticed something sooner. I miss turning toward her tank and seeing that little face looking back at me.</p>
+         <p>When I realized something was wrong, I moved Keke into a hospital tank and tried my very best to save her. I
+            still don’t know why she died. Part of me keeps wondering if I might have noticed something sooner. I miss
+            turning toward her tank and seeing that little face looking back at me.</p>
 
-         <p>I built the Cybernetic Desk because I kept sitting down at my actual desk and asking myself, <em>What needs my attention right now?</em> Most of the answers on its homepage are about school, because that’s what I built it to show me. Lately, I’ve been thinking it might be nice to see a little fishkeeping reminder there too. Something like <em>Check Professor Tinte’s tail next time you’re by the tank.</em> But first, I had a few internship deadlines to import. That’s when I ran into an assumption I’d built into the Desk.</p>
+         <p>I built the Cybernetic Desk because I kept sitting down at my actual desk and asking myself, <em>What needs
+               my attention right now?</em> Most of the answers on its homepage are about school, because that’s what I
+            built it to show me. Lately, I’ve been thinking it might be nice to see a little fishkeeping reminder there
+            too. Something like <em>Check Professor Tinte’s tail next time you’re by the tank.</em> But first, I had a
+            few internship deadlines to import. That’s when I ran into an assumption I’d built into the Desk.</p>
 
          <h3>The PDF was apparently the wrong kind of PDF</h3>
 
-         <p>My weekly internship assignments follow my work schedule, so I set my own planning deadlines. I put the assignments and the dates I’d worked out into a PDF, uploaded it to the Grade PDF Importer, and expected the usual review step.</p>
+         <p>My weekly internship assignments follow my work schedule, so I set my own planning deadlines. I put the
+            assignments and the dates I’d worked out into a PDF, uploaded it to the Grade PDF Importer, and expected the
+            usual review step.</p>
 
          <p>It came back with an error asking for a <strong>Canvas grades PDF</strong>.</p>
 
-         <p>Fair enough. The button did say <em>Grade PDF Importer</em>. I would like to speak to whoever designed this workflow, but unfortunately, I know her schedule and she’s fully booked.</p>
+         <p>Fair enough. The button did say <em>Grade PDF Importer</em>. I would like to speak to whoever designed this
+            workflow, but unfortunately, I know her schedule and she’s fully booked.</p>
 
          <figure class="module-31-figure">
             <a href="assets/module-31-internship-planning-pdf.png" aria-label="Open Figure 1 at full size">
-               <img src="assets/module-31-internship-planning-pdf.png" alt="Weeks 1 through 5 of the internship plan, with assignments and planned Friday due dates." width="1563" height="835" loading="lazy" decoding="async">
+               <img src="assets/module-31-internship-planning-pdf.png"
+                  alt="Weeks 1 through 5 of the internship plan, with assignments and planned Friday due dates."
+                  width="1563" height="835" loading="lazy" decoding="async">
             </a>
-            <figcaption><strong>Figure 1.</strong> My internship planning PDF with the weekly assignments and the dates I set for them.</figcaption>
+            <figcaption><strong>Figure 1.</strong> My internship planning PDF with the weekly assignments and the dates
+               I set for them.</figcaption>
          </figure>
 
-         <p>For my other coursework, I upload a PDF printed from Canvas’s Grades page. The importer knows where to look in that layout for assignment names, due dates, and other information. My internship PDF had the assignment names and dates I needed, arranged differently.</p>
+         <p>For my other coursework, I upload a PDF printed from Canvas’s Grades page. The importer knows where to look
+            in that layout for assignment names, due dates, and other information. My internship PDF had the assignment
+            names and dates I needed, arranged differently.</p>
 
-         <p>The error did one thing well. It named the file the importer expected, which gave me a place to start. That addresses part of Nielsen’s (1994) guidance on helping users understand and recover from errors. For someone who picked the wrong file by accident, switching files might solve the problem. In my case, the Canvas export had a blank Due column for those weekly assignments. The dates I needed were still in my planning PDF.</p>
+         <p>The error did one thing well. It named the file the importer expected, which gave me a place to start. That
+            addresses part of Nielsen’s (1994) guidance on helping users understand and recover from errors. For someone
+            who picked the wrong file by accident, switching files might solve the problem. In my case, the Canvas
+            export had a blank Due column for those weekly assignments. The dates I needed were still in my planning
+            PDF.</p>
 
          <figure class="module-31-figure module-31-error">
             <a href="assets/module-31-grade-import-error.png" aria-label="Open Figure 2 at full size">
-               <img src="assets/module-31-grade-import-error.png" alt="Could not identify a Canvas Grades table. Use Print Grades → Save as PDF, with selectable text." width="1089" height="210" loading="lazy" decoding="async">
+               <img src="assets/module-31-grade-import-error.png"
+                  alt="Could not identify a Canvas Grades table. Use Print Grades → Save as PDF, with selectable text."
+                  width="1089" height="210" loading="lazy" decoding="async">
             </a>
-            <figcaption><strong>Figure 2.</strong> Recreation of the error message shown after I uploaded the internship planning PDF.</figcaption>
+            <figcaption><strong>Figure 2.</strong> Recreation of the error message shown after I uploaded the internship
+               planning PDF.</figcaption>
          </figure>
 
          <h3>My homework needed a costume</h3>
 
-         <p>I asked ChatGPT to use my actual Canvas grades export as a template and put my planning dates into the Due column of a copy. Week 5 got December 11. Week 6 got January 8, after the break. I’d built a tool to save myself from entering assignments by hand. Anyway, I gave my homework a costume. It worked.</p>
+         <p>I asked ChatGPT to use my actual Canvas grades export as a template and put my planning dates into the Due
+            column of a copy. Week 5 got December 11. Week 6 got January 8, after the break. I’d built a tool to save
+            myself from entering assignments by hand. Anyway, I gave my homework a costume. It worked.</p>
 
          <figure class="module-31-figure">
             <a href="assets/module-31-canvas-style-internship-pdf.png" aria-label="Open Figure 3 at full size">
-               <img src="assets/module-31-canvas-style-internship-pdf.png" alt="A Canvas-style grades table with personal planning dates filled in under Due." width="2004" height="1135" loading="lazy" decoding="async">
+               <img src="assets/module-31-canvas-style-internship-pdf.png"
+                  alt="A Canvas-style grades table with personal planning dates filled in under Due." width="2004"
+                  height="1135" loading="lazy" decoding="async">
             </a>
-            <figcaption><strong>Figure 3.</strong> The Canvas-style planning copy that imported successfully, with my planning dates in the Due column.</figcaption>
+            <figcaption><strong>Figure 3.</strong> The Canvas-style planning copy that imported successfully, with my
+               planning dates in the Due column.</figcaption>
          </figure>
 
-         <p>What surprised me was that I knew what to try. I’d kept the upload steps the same and changed the document. Johnson (2021, Chapter 10) describes how practice makes familiar actions easier and how unfamiliar problems call for more deliberate effort. I could feel that switch. Uploading the file was routine. After the error, I had to figure out what the importer expected and how I could test my guess.</p>
+         <p>What surprised me was that I knew what to try. I’d kept the upload steps the same and changed the document.
+            Johnson (2021, Chapter 10) describes how practice makes familiar actions easier and how unfamiliar problems
+            call for more deliberate effort. I could feel that switch. Uploading the file was routine. After the error,
+            I had to figure out what the importer expected and how I could test my guess.</p>
 
-         <p>A while ago, I wouldn’t have expected to enjoy figuring this out. I’m an IT student, and most of my hands-on coding experience was a little Python on DataCamp in one of Dr. Ellen’s earlier classes and some dabbling on my own. Building the Desk with AI gave me somewhere to start. I could ask what happened after I clicked a button, change one step, and see what it did. Somewhere in there, I discovered that I actually <em>like</em> doing this. Which is mildly inconvenient, because now every time a piece of software annoys me, I wonder if I could build my own.</p>
+         <p>A while ago, I wouldn’t have expected to enjoy figuring this out. I’m an IT student, and most of my hands-on
+            coding experience was a little Python on DataCamp in one of Dr. Ellen’s earlier classes and some dabbling on
+            my own. Building the Desk with AI gave me somewhere to start. I could ask what happened after I clicked a
+            button, change one step, and see what it did. Somewhere in there, I discovered that I actually <em>like</em>
+            doing this. Which is mildly inconvenient, because now every time a piece of software annoys me, I wonder if
+            I could build my own.</p>
 
-         <p>I still like to understand the part I’m changing before I get my hands into the code. Now I have a specific question to investigate. <em>What does the importer look for immediately after I select a file?</em></p>
+         <p>I still like to understand the part I’m changing before I get my hands into the code. Now I have a specific
+            question to investigate. <em>What does the importer look for immediately after I select a file?</em></p>
 
          <h3>Give the exception somewhere to stand</h3>
 
-         <p>Postel’s Law helped me think about what the importer could accept. Yablonski (2024, Chapter 5) applies it to interfaces that handle variation in what people provide. The W3C Web Accessibility Initiative (2019) makes a similar point about form validation by encouraging designers to accept reasonable variations in how people enter the same information. I’d apply that idea to PDF imports by supporting a simple assignment table with a title and either a date or a week label. My internship schedule already had that much.</p>
+         <p>Postel’s Law helped me think about what the importer could accept. Yablonski (2024, Chapter 5) applies it to
+            interfaces that handle variation in what people provide. The W3C Web Accessibility Initiative (2019) makes a
+            similar point about form validation by encouraging designers to accept reasonable variations in how people
+            enter the same information. I’d apply that idea to PDF imports by supporting a simple assignment table with
+            a title and either a date or a week label. My internship schedule already had that much.</p>
 
-         <p>I’d explain the supported formats beside the upload control. On the review screen, I’d show the title, week label, and date side by side so I could check what the Desk found before saving. If I supplied only a week number, the row could say <strong>Needs a due date</strong> and offer a <strong>Set due date</strong> control. My internship pauses between quarters. A guess based on the previous deadline could give me a perfectly tidy calendar full of wrong answers.</p>
+         <p>I’d explain the supported formats beside the upload control. On the review screen, I’d show the title, week
+            label, and date side by side so I could check what the Desk found before saving. If I supplied only a week
+            number, the row could say <strong>Needs a due date</strong> and offer a <strong>Set due date</strong>
+            control. My internship pauses between quarters. A guess based on the previous deadline could give me a
+            perfectly tidy calendar full of wrong answers.</p>
 
-         <p>The Von Restorff Effect predicts that an item that differs from those around it is more likely to be remembered (Yablonski, 2024, Chapter 8). I think of the Minions box labeled <strong>CHAOS</strong> from my move. It was surrounded by a motorcycle, a desk, and half a household, and it was still the thing my brain silently chuckled about. That gave me a reason to try making the missing date stand out. If every row announces itself like the Minions box, I’m back to reading the whole screen to find the one thing I need to fix.</p>
+         <p>The Von Restorff Effect predicts that an item that differs from those around it is more likely to be
+            remembered (Yablonski, 2024, Chapter 8). I think of the Minions box labeled <strong>CHAOS</strong> from my
+            move. It was surrounded by a motorcycle, a desk, and half a household, and it was still the thing my brain
+            silently chuckled about. That gave me a reason to try making the missing date stand out. If every row
+            announces itself like the Minions box, I’m back to reading the whole screen to find the one thing I need to
+            fix.</p>
 
-         <p>I’d test the flow with someone who’s never used the Desk. Can they tell which files it accepts, recover after a rejection, and spot the assignment that needs a date before saving? I already know where I put everything, and I like my antique drawers enough that I might overlook some friction. The Aesthetic–Usability Effect helps explain why a design I like might also feel easier to use (Yablonski, 2024, Chapter 7). I’d watch someone try the task before asking what they think of the look.</p>
+         <p>I’d test the flow with someone who’s never used the Desk. Can they tell which files it accepts, recover
+            after a rejection, and spot the assignment that needs a date before saving? I already know where I put
+            everything, and I like my antique drawers enough that I might overlook some friction. The
+            Aesthetic–Usability Effect helps explain why a design I like might also feel easier to use (Yablonski, 2024,
+            Chapter 7). I’d watch someone try the task before asking what they think of the look.</p>
 
          <h3>What if there were fish on the homepage?</h3>
 
-         <p>I knew when Week 5 was due. I still had to reread a whole conversation to remember what I wanted to check on Professor Tinte, my pastel blue, double-tailed betta.</p>
+         <p>I knew when Week 5 was due. I still had to reread a whole conversation to remember what I wanted to check on
+            Professor Tinte, my pastel blue, double-tailed betta.</p>
 
-         <p>When I moved him into a hospital tank for suspected fin rot, I wrote down that I’d fed him and changed his water, that he started swimming around afterward, and that he later draped himself over a decoration. Those details are easy to hold in my head while I’m looking right at him. After a shift at work and a few hours of coursework, I’d like to be able to pick up where I left off.</p>
+         <p>When I moved him into a hospital tank for suspected fin rot, I wrote down that I’d fed him and changed his
+            water, that he started swimming around afterward, and that he later draped himself over a decoration. Those
+            details are easy to hold in my head while I’m looking right at him. After a shift at work and a few hours of
+            coursework, I’d like to be able to pick up where I left off.</p>
 
-         <p>I’d like to try one small fishkeeping card on the homepage. It would show the fish’s name, my last dated observation, and <strong>Next thing to check</strong> when I’ve left myself a follow-up. For Professor Tinte, that might be a note to look at his tail. Like the missing date in the importer, it’s the detail that might change what I do next, so I’d give it a little more visual weight.</p>
+         <p>I’d like to try one small fishkeeping card on the homepage. It would show the fish’s name, my last dated
+            observation, and <strong>Next thing to check</strong> when I’ve left myself a follow-up. For Professor
+            Tinte, that might be a note to look at his tail. Like the missing date in the importer, it’s the detail that
+            might change what I do next, so I’d give it a little more visual weight.</p>
 
-         <p>I’d add an <strong>Add a note or photo</strong> control and show the fish’s name and date before saving. When I’m standing at the tank with my phone, I might have a useful photo and exactly zero interest in filling out a form. I’d let myself save the photo and add context later.</p>
+         <p>I’d add an <strong>Add a note or photo</strong> control and show the fish’s name and date before saving.
+            When I’m standing at the tank with my phone, I might have a useful photo and exactly zero interest in
+            filling out a form. I’d let myself save the photo and add context later.</p>
 
          <figure class="module-31-figure">
             <a href="assets/module-31-fishkeeping-card-kaiju.png" aria-label="Open Figure 4 at full size">
-               <img src="assets/module-31-fishkeeping-card-kaiju.png" alt="The fishkeeping card highlights Kaiju No. 4’s next check, cleaning the tank and changing 50% of the water." width="1923" height="748" loading="lazy" decoding="async">
+               <img src="assets/module-31-fishkeeping-card-kaiju.png"
+                  alt="The fishkeeping card highlights Kaiju No. 4’s next check, cleaning the tank and changing 50% of the water."
+                  width="1923" height="748" loading="lazy" decoding="async">
             </a>
-            <figcaption><strong>Figure 4.</strong> The fishkeeping card showing Kaiju No. 4’s last dated observation, a highlighted follow-up, and controls for switching fish or adding a note or photo.</figcaption>
+            <figcaption><strong>Figure 4.</strong> The fishkeeping card showing Kaiju No. 4’s last dated observation, a
+               highlighted follow-up, and controls for switching fish or adding a note or photo.</figcaption>
          </figure>
 
-         <p>I’d test the card on my phone with one question. <em>What did I want to look at next time I checked on Professor Tinte?</em> I’d ask someone else to find the follow-up too. If we both spend our first few seconds admiring a tiny fish icon and miss the note, I will have made a cute fish icon. I know myself well enough to say I’d probably keep it. I’d still have to fix the layout.</p>
+         <p>I’d test the card on my phone with one question. <em>What did I want to look at next time I checked on
+               Professor Tinte?</em> I’d ask someone else to find the follow-up too. If we both spend our first few
+            seconds admiring a tiny fish icon and miss the note, I will have made a cute fish icon. I know myself well
+            enough to say I’d probably keep it. I’d still have to fix the layout.</p>
 
-         <p>The card is for the moment I need to remember something. The part I’ve missed most is what happens when I’ve put the phone down and I’m still there, watching.</p>
+         <p>The card is for the moment I need to remember something. The part I’ve missed most is what happens when I’ve
+            put the phone down and I’m still there, watching.</p>
 
-         <p>I’ve been troubleshooting KarinaOS™ too, and it has taken me until week eight to figure out she really, really needs to unplug. I spend all day looking at screens and then open another one for fun. But when I think about closing the laptop, it feels like everything might fall apart the second I stop holding it together. Tonight I think I’ll light the orange candle, sit by the aquariums, and let the fish do absolutely nothing while they remind me how to be human again for a bit.</p>
+         <p>I’ve been troubleshooting KarinaOS™ too, and it has taken me until week eight to figure out she really,
+            really needs to unplug. I spend all day looking at screens and then open another one for fun. But when I
+            think about closing the laptop, it feels like everything might fall apart the second I stop holding it
+            together. Tonight I think I’ll light the orange candle, sit by the aquariums, and let the fish do absolutely
+            nothing while they remind me how to be human again for a bit.</p>
 
          <footer class="article-footer" aria-labelledby="module-31-references">
             <h3 id="module-31-references">References</h3>
             <ol>
-               <li>Johnson, J. (2021). <em>Designing with the mind in mind: Simple guide to understanding user interface design guidelines</em> (3rd ed.). Morgan Kaufmann. <a href="https://doi.org/10.1016/B978-0-12-818202-4.00010-6">Chapter 10</a></li>
-               <li>Nielsen, J. (1994, April 24). <em>10 usability heuristics for user interface design</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/?utm_source=chatgpt.com">Article</a></li>
-               <li>W3C Web Accessibility Initiative. (2019, July 27). <em>Validating input</em>. <a href="https://www.w3.org/WAI/tutorials/forms/validation/?utm_source=chatgpt.com">Forms tutorial</a></li>
-               <li>Yablonski, J. (2024). <em>Laws of UX: Using psychology to design better products &amp; services</em> (2nd ed.). O’Reilly Media. <a href="https://www.oreilly.com/library/view/laws-of-ux/9781098146955/?utm_source=chatgpt.com">Book</a></li>
+               <li>Johnson, J. (2021). <em>Designing with the mind in mind: Simple guide to understanding user interface
+                     design guidelines</em> (3rd ed.). Morgan Kaufmann. <a
+                     href="https://doi.org/10.1016/B978-0-12-818202-4.00010-6">Chapter 10</a></li>
+               <li>Nielsen, J. (1994, April 24). <em>10 usability heuristics for user interface design</em>. Nielsen
+                  Norman Group. <a
+                     href="https://www.nngroup.com/articles/ten-usability-heuristics/?utm_source=chatgpt.com">Article</a>
+               </li>
+               <li>W3C Web Accessibility Initiative. (2019, July 27). <em>Validating input</em>. <a
+                     href="https://www.w3.org/WAI/tutorials/forms/validation/?utm_source=chatgpt.com">Forms tutorial</a>
+               </li>
+               <li>Yablonski, J. (2024). <em>Laws of UX: Using psychology to design better products &amp; services</em>
+                  (2nd ed.). O’Reilly Media. <a
+                     href="https://www.oreilly.com/library/view/laws-of-ux/9781098146955/?utm_source=chatgpt.com">Book</a>
+               </li>
             </ol>
          </footer>
       </article>
       <!-- Module 3.1 Blog Ends Here -->
+      <article id="module-3-2" data-view aria-labelledby="module-32-title">
+         <nav aria-label="Portfolio navigation">
+            <a href="#portfolio-home">&larr; Back to portfolio</a>
+            &middot;
+            <a href="#module-3-1">Previous post: KarinaOS&trade; Has Imported the Chaos. Now What?</a>
+         </nav>
+         <header class="article-header">
+            <p class="field-label">KarinaOS™ / Field notes / 06</p>
+            <h2 id="module-32-title">Poetical Science, Profanity, and the Human Experience</h2>
+            <p class="field-label">MODULE 3.2 · INTERACTION PATTERNS · END OF QUARTER</p>
+         </header>
+         <p><strong>KARINAOS™ INTERNAL DOCUMENTATION</strong><br>Current investigation: Human-computer interaction<br>Research activities: Victorian mathematics, existential questioning, and cussing out Verizon<br>Methodology: Questionable<br>Researcher status: Having a marvelous time, with one notable exception</p>
+         <h3>Down the Rabbit Hole</h3>
+         <p>This whole thing started because I asked ChatGPT to tell me ten weird facts about myself. Apparently, I'm a very specific kind of nerd.</p>
+         <p>I have developed lore for my own brain, my fish have ongoing interpersonal drama, and my EVE Online characters are girlfriends with an elaborate economic backstory in which one funds the other's entrepreneurial endeavors. Lesbian space capitalism, if you will. I also name my spaceships things like <em>Rock Bottom</em>, <em>Emotional Damage</em>, <em>Les Go U-Haul</em>, and <em>Below Zero Profit</em>. At least my financial losses are entertaining.</p>
+         <p>I thought it might make a fun LinkedIn post. Then I started wondering why I felt the need to hide some of the more interesting things about myself in professional environments. If we're entering an age in which machines can perform an increasing number of our professional tasks, shouldn't the wonderfully weird things about being human become more valuable? Our personalities? Our experiences? Our imaginations? Our ability to ask ridiculous questions?</p>
+         <p>Anyway, I'm reading about Victorian mathematics now. Send help.</p>
+         <p>Please understand that I did not wake up intending to develop a philosophy of human-computer interaction. I wanted ten weird facts about myself. I have no idea how many tabs CuriosityService.exe opened during this operation, but the fan is running.</p>
+         <p>I tend to process information from the bottom up. I collect little pieces of information, notice relationships between them, and eventually figure out what the hell I've been trying to articulate. One of the things I've enjoyed about conversational AI is having somewhere to put those pieces while I'm still figuring out what they mean. I don't necessarily need an answer yet. Sometimes I just need somewhere to go with the next question.</p>
+         <p>I've come to suspect that curiosity is a notoriously inefficient means of arriving at a predetermined destination, but a rather magnificent means of discovering destinations one hadn't previously considered.</p>
+         <p>And down the rabbit hole I went.</p>
+         <h3>The Enchantress of Numbers</h3>
+         <p>I have developed a bit of an intellectual crush on Ada Lovelace. At approximately twelve years old, Ada became interested in mechanical flight. She studied birds, investigated potential materials for wings, and developed ideas for a flying apparatus. She planned to write a book called <em>Flyology</em>. Among her ideas was a flying horse powered by steam (Hollings et al., 2017a).</p>
+         <p>A STEAM-POWERED VICTORIAN PEGASUS. I would have liked to see where that particular rabbit hole went.</p>
+         <p>Ada's mother, Lady Byron, encouraged her education in mathematics and rational thinking, partly out of concern that Ada might inherit the temperament of her famously unconventional father, Lord Byron. Ada proceeded to combine mathematics with imagination.</p>
+         <p>Task failed successfully.</p>
+         <p>She called her approach <em>poetical science</em>, which I think is a rather lovely way of describing the relationship between imagination and scientific inquiry. In 1843, while writing her notes on Charles Babbage's proposed Analytical Engine, Ada considered the possibility that computational machinery could do more than perform numerical calculations. If other things could be represented through appropriate symbolic relationships, perhaps a machine could manipulate those things, too. She even considered the possibility of composing music (Lovelace, 1843).</p>
+         <p>The machine hadn't even been completed, and Ada was already wondering what else she could make the thing do. I love that.</p>
+         <p>I've started reading Jennifer Chiaverini's historical novel <em>Enchantress of Numbers</em> (Chiaverini, 2017) because I wanted to spend a little more time with the human being behind the mathematics. I'm treating the novel as historical fiction rather than evidence, but it has certainly encouraged me to investigate.</p>
+         <p>What made Marie Curie laugh? What pissed off Louis Pasteur? Did Alexander Fleming occasionally have a spectacularly unproductive Tuesday? What would Einstein have named his spaceships?</p>
+         <p>We tend to remember these people for the things they accomplished. I want to know a little more about the people who accomplished them.</p>
+         <figure class="ada-portrait">
+            <img src="assets/Ada_Lovelace.jpg" alt="Painted portrait of Ada Lovelace in a white gown with a red sash, standing beside a staircase." width="224" height="355" loading="lazy" decoding="async">
+            <figcaption>Figure 1. Ada Lovelace, mathematician and aspiring Victorian aviation enthusiast.<br>Portrait by Margaret Sarah Carpenter (1836), Government Art Collection. <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/354077">Public domain via Wikimedia Commons</a>.</figcaption>
+         </figure>
+         <h3>Unfortunately, the Enchantress of Numbers Had a Body</h3>
+         <p>I have some grievances with this particular hardware configuration myself.</p>
+         <p>Ada experienced serious illness as a child and continued to struggle with her health throughout her life. In her adult correspondence, she discussed limitations on how much time she could spend studying mathematics and expressed concern about the effects of excessive intellectual exertion on her health (Huskey &amp; Huskey, 1980).</p>
+         <p>Well, shit.</p>
+         <p>I know what it's like to be absolutely fascinated by something while my body is busy filing complaints about the proposed activity. Apparently, my fascination with the antique Victorian scholar aesthetic does not end with the furniture. I have chronic pain, and there are days when I would quite happily spend hours investigating something if my joints would kindly cooperate. They have their own opinions.</p>
+         <p>This made me think about Johnson's (2021) discussion of hand-eye coordination and Fitts's Law. The size of a target and the distance we have to move to reach it influence how quickly we can select it. That might sound like a fairly small consideration when designing an interface, but what happens when someone has to perform that action hundreds of times? What if they're already in pain? What if their physical capabilities fluctuate throughout the day?</p>
+         <p>My little antique-cabinet-inspired interface would become considerably less charming if opening every drawer required the motor precision of a Victorian watchmaker. A person can understand exactly how an interface works and still struggle to use it comfortably.</p>
+         <p>I'm not suggesting that Ada and I have the same medical experiences. I just appreciate seeing an example of someone whose intellectual ambitions and physical capabilities didn't always cooperate.</p>
+         <p>Accommodating human limitations is not the same as imposing limitations on human potential.</p>
+         <h3>Ada Lovelace Had Homework, Too</h3>
+         <p>Another thing I love about Ada is that she got things wrong. Her correspondence with mathematician Augustus De Morgan reveals a student working through mathematical problems, asking questions, misunderstanding things, and trying again (Hollings et al., 2017b). She wasn't born knowing how to do all this shit. What a relief.</p>
+         <p>I've had a similar experience developing the Cybernetic Desk this quarter. AI can generate code much faster than I can understand it, and sometimes I have to interrupt the proceedings to ask what the hell just happened. I would prefer to participate in the intellectual activity occurring on my own computer, thank you.</p>
+         <p>Sometimes I know what I want a system to do before I know the terminology for the thingy that makes it do that. Sometimes I have to see something working before I understand why it works. Sometimes I ask another question because I know there's a piece missing, even if I can't quite identify the piece yet. Having an opportunity to ask those questions has made software development much more approachable for me.</p>
+         <p>I'm not comparing my little productivity website to Ada's contributions to mathematics, nor am I suggesting that ChatGPT is Augustus De Morgan in a trench coat. I just think there's something valuable about having room to be a learner.</p>
+         <figure>
+            <img src="assets/Ada-lovelace-calculus-letter-large.png" alt="Two manuscript pages filled with Ada Lovelace’s handwritten calculus equations and notes." width="800" height="489" loading="lazy" decoding="async">
+            <figcaption>Figure 2. Ada Lovelace's mathematical correspondence. Even the Enchantress of Numbers had questions.<br>Ada Lovelace. <a href="https://commons.wikimedia.org/wiki/File:Ada-lovelace-calculus-letter-large.png">Public domain via Wikimedia Commons</a>.</figcaption>
+         </figure>
+         <h3>I Kept the Tools. I Reconsidered the Specifications.</h3>
+         <p>I suspect my fascination with Ada Lovelace is somewhat autobiographical. I was handed some pretty useful tools growing up:</p>
+         <ul>
+            <li>Don't believe the lies of the world, daughter.</li>
+            <li>Food doesn't put itself on the table, daughter.</li>
+            <li>Respect is earned through your actions and behavior, daughter.</li>
+         </ul>
+         <p>Well, I took those lessons to heart. I may have applied them a little more broadly than originally intended.</p>
+         <p>Oops.</p>
+         <p>I was taught to question things presented to me as truth, to work hard for the things that mattered, and to evaluate people by their actions. These are values I still hold, even though the people who instilled them in me and I have arrived at rather different conclusions about the world. I was given intellectual tools within an environment that had fairly established expectations about the kind of woman I would become.</p>
+         <p>I kept the tools. I reconsidered the specifications.</p>
+         <p>Perhaps that's part of what I find so endearing about Ada. Her mother gave her mathematical tools that were intended, at least in part, to temper her imagination. Instead, Ada acquired an entirely new medium through which to exercise it. She had opinions. She asked questions. She was ambitious, sometimes abrasive, and apparently not terribly interested in keeping her imagination within its designated enclosure. She accomplished an extraordinary amount before dying at just thirty-six years old.</p>
+         <p>I wonder how often we mistake curiosity for disobedience, persistence for obstinacy, or an inconvenient question for a behavioral problem. How many interesting ideas have been abandoned because somebody was told to be more realistic, more agreeable, or more productive?</p>
+         <p>And now that we're developing technologies that can give people access to all sorts of intellectual tools, are we prepared for them to use those tools in ways we didn't anticipate? There's a difference between giving somebody a capability and deciding what they're allowed to do with it. I think that's worth considering as we design digital environments.</p>
+         <p>Fortunately, I've recently had the opportunity to experience two rather different approaches to human-computer interaction. One led me to Victorian mathematics and intellectual self-discovery. The other led me to discover the upper limits of my telecommunications-related profanity.</p>
+         <h3>Exhibit A: VerizonGate</h3>
+         <p>I would like to formally acknowledge that my enthusiasm for human-computer collaboration does not extend to every computer I have collaborated with.</p>
+         <p>I've been trying to resolve an issue with my Verizon account for over a month. My phone is paid off. I want to make changes to the associated line. Unfortunately, there's an apparently unfulfilled order stuck in Verizon's system that prevents me from doing so. Naturally, I attempted to resolve the issue through their automated customer service.</p>
+         <p>Spoiler alert.</p>
+         <p><strong>KARINAOS™ INCIDENT REPORT</strong><br>Error: Pending order<br>Apparent origin: Not Karina<br>Resolution: LOL<br>Automated assistance: Repetitive<br>Human escalation: Apparently a closely guarded secret<br>Language employed by researcher: Colorful<br>CuriosityService.exe: No longer curious</p>
+         <p>I have now cussed out both a text-based chatbot and a remarkably human-sounding automated telephone assistant. Neither has fixed my problem. One minute I'm contemplating the possibilities of human-computer symbiosis. The next I'm verbally abusing a telecommunications algorithm. Both experiences are informing my education.</p>
+         <h3>Congratulations on Your Extremely Fast Useless Response</h3>
+         <p>Johnson (2021) discusses how the timing of system responses affects our ability to maintain attention and continue interacting with a system. Yablonski (2024) also discusses the Doherty Threshold, which connects rapid system feedback with maintaining a productive flow of interaction.</p>
+         <p>I experienced this during my little Victorian mathematics adventure. I could ask a question, investigate an answer, notice another interesting thing, and keep going without losing my train of thought. Verizon's bots also respond quite quickly. Unfortunately, they keep responding with shit that doesn't help me.</p>
+         <p>Remember my Power Automate experiment from earlier this quarter? The automation successfully created an assignment in SharePoint but failed to return the information necessary to complete the workflow. Something happened. That did not mean the right thing happened.</p>
+         <p>I think there's an important distinction between a system being responsive and a system helping somebody make progress. If we're measuring the success of an automated customer service interaction, response time alone isn't going to tell us whether the customer's problem was actually resolved.</p>
+         <p>Congratulations, Verizon. Your machine has wasted my time at remarkable computational speeds.</p>
+         <h3>The Uncanny Valley of Customer Service</h3>
+         <p>The telephone bot sounds remarkably human. Might I suggest investing in making it useful?</p>
+         <p>The human-sounding voice influences my mental model of the interaction. I expect something that sounds conversational to be capable of recognizing when a conversation isn't going anywhere. Apparently, this expectation was a little optimistic.</p>
+         <p>Johnson (2021) discusses how interface design can contribute to errors and how systems can help people recover from them. Nielsen's (1994) usability heuristics similarly emphasize making system status visible, giving users control, and helping them recognize and recover from errors. But what happens when the problem isn't something the user can fix?</p>
+         <p>The pending order exists somewhere in Verizon's system. I can't mark it fulfilled. I can't remove it. I can't independently correct the problem. The automated system keeps sending me around the same little conversational roundabout.</p>
+         <p>In my previous blog, I talked about what happens when information arrives in a format that my importer doesn't expect. Rather than forcing everything through the same process, I wanted to give exceptions somewhere to go. Verizon, I have a suggestion.</p>
+         <p>A customer should not have to become a systems engineer to cancel a phone line. I don't need the machine to pretend it understands my frustration. I need it to understand that the pending order is still pending.</p>
+         <h3>The System Is Working Exactly as Designed. Unfortunately. (Again.)</h3>
+         <p>The thing that really got me thinking was how resistant the bots seemed to transferring me to a human. The machines were apparently reluctant to relinquish custody of me.</p>
+         <p>I am an exceptionally obstinate little creature when sufficiently irritated. But what about someone who isn't? What about somebody who's exhausted, sick, overwhelmed, or simply doesn't have the time to spend arguing with a machine? How many people would give up and continue paying for something they don't want?</p>
+         <p>The Federal Trade Commission (2022) discusses obstructive cancellation processes as one example of dark patterns, which are design practices that can interfere with a consumer's ability to make choices. Yablonski (2024) also addresses the ethical responsibility designers have when using psychological principles to influence human behavior.</p>
+         <p>I don't know whether Verizon deliberately designed its system to discourage cancellation. I don't have access to its internal design decisions. But I can certainly question who benefits from the situation. I'm still paying for the line, and I'm still responsible for finding the time and energy to resolve a problem I can't fix myself.</p>
+         <p>A reduction in live-agent transfers might look wonderful on a departmental performance report. I'd be interested to know how many of those avoided transfers represent successfully resolved problems and how many represent customers who simply gave up. Those are two very different outcomes wearing the same little green checkmark.</p>
+         <p>At the beginning of this quarter, I was investigating what happens when a system functions according to its specifications but fails to accomplish what the human needs it to accomplish. Now I have another question.</p>
+         <p>Whose specifications?</p>
+         <h3>The Human Will Remember This</h3>
+         <p>The Peak-End Rule describes how the most emotionally intense parts of an experience and its ending can disproportionately influence how we remember it (Yablonski, 2024). When I think about my interactions with Verizon, I don't remember the individual response times or how convincingly human the telephone bot sounded.</p>
+         <p>I remember being pissed off.</p>
+         <p>Every time I end another unsuccessful support interaction, that experience becomes part of what I associate with Verizon. Meanwhile, when I think about the conversation that started with ten weird facts, I remember laughing, getting excited about Ada Lovelace, and discovering things about my own interests.</p>
+         <p>One interaction encouraged me to investigate Victorian mathematics. The other encouraged me to investigate alternative telecommunications providers.</p>
+         <p>Obviously, these aren't two controlled experiments. I was using different systems for very different purposes. But they do make me think about what we're measuring when we evaluate an interaction. How did the human feel? Did they accomplish what they needed to accomplish? Do they trust the system enough to come back? Are they excited to use it again, or are they dreading it?</p>
+         <p>The human does not reset to factory settings between sessions.</p>
+         <h3>Not All Friction Is Bad</h3>
+         <p>I don't necessarily want technology to make everything easy. Ada's mathematical studies involved a lot of effort. She had questions, made mistakes, and worked through things she didn't understand. That's part of learning, and some of my favorite experiences with the Cybernetic Desk have involved discovering something I didn't understand and deciding that I wanted to understand it.</p>
+         <p>There are also times when I deliberately want a system to slow me down. In my previous blog, I wanted my PDF importer to flag ambiguous assignment dates for review rather than confidently inventing a due date.</p>
+         <p>I have enough problems without automating the creation of additional ones.</p>
+         <p>I've started thinking about friction in three different ways:</p>
+         <ul>
+            <li><strong>Productive friction:</strong> The effort involved in learning, creating, or doing something worthwhile.</li>
+            <li><strong>Protective friction:</strong> A moment of interruption that helps prevent mistakes or encourages an informed decision.</li>
+            <li><strong>Obstructive friction:</strong> The stuff that makes accomplishing something unnecessarily difficult.</li>
+         </ul>
+         <p>This is my own little working framework, not a taxonomy I'm borrowing directly from the readings. I want technology to help me spend less energy on the third kind so that I have more energy for the first two.</p>
+         <p>There's a difference between being challenged and being obstructed. I'm rather fond of the former. Verizon has given me an extensive opportunity to study the latter.</p>
+         <h3>Please Stop Optimizing My Humanity</h3>
+         <p>This past summer, I started thinking more seriously about how humans and AI might collaborate without the machine taking over the intellectual contributions of the humans involved. The Cybernetic Desk has become my own little experimental playground for some of those ideas. I wanted something to help me manage my homework. I accidentally discovered that I enjoy software development. And now I'm reading about Ada Lovelace.</p>
+         <p>Things have escalated.</p>
+         <p>One of the things that interests me about persuasive design is that I could use it to make the Cybernetic Desk a particularly effective little tyrant. I could introduce aggressive reminders, productivity streaks, and little notifications reminding me of everything I haven't accomplished. I could probably make KarinaOS™ extremely effective at making Karina feel like shit. But why would I want to?</p>
+         <p>Yablonski's (2024) discussion of ethical design is particularly relevant here. Understanding how to influence human behavior doesn't automatically tell us which behaviors we ought to encourage or whose interests we're serving.</p>
+         <p>If AI saves me an hour and forty minutes of work, do I get to spend some of that time being a human being? Can I investigate a weird Victorian invention? Sit with my fish? Have a snack? Take a nap? Or have I just demonstrated that I can be assigned another five tasks?</p>
+         <p>Ada had intellectual ambitions that sometimes exceeded her physical capacity. Imagine what it might have meant for her to have tools that reduced some of the effort involved in pursuing those interests. Now imagine somebody responding to that increased capacity by simply assigning her more work.</p>
+         <p>Those are two very different visions of technological progress. I have a rather strong preference for one of them.</p>
+         <h3>I Refuse to Choose a Character Class</h3>
+         <p>I'm a woman, a lesbian, a disabled person, a neurodivergent person, a university student, and apparently an enthusiast of fictional lesbian space capitalism. I can troubleshoot my own car, wear a backwards Sum 41 SnapBack, discuss the ethical implications of artificial intelligence, and subsequently decide that the evening calls for black velvet, dramatic red lipstick, and five-inch heels.</p>
+         <p>I refuse to choose a character class.</p>
+         <figure class="system-memo character-class-photos">
+            <div class="character-class-photo-grid">
+               <img src="assets/karina-viv.JPG" alt="Two people posing together outdoors at night beneath flowering branches." width="144" height="192" loading="lazy" decoding="async">
+               <img src="assets/karina-motorcycle-rimrock.jpg" alt="A person in a black cap standing beside a motorcycle outside Rimrock Grocery." width="144" height="180" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Figure 3. A night out with Viv and a stop at Rimrock with my motorcycle.</figcaption>
+         </figure>
+         <p>For a long time, I've felt pressure to make myself more palatable in professional environments. I don't think I want to spend the rest of my life doing that. There are plenty of excellent reasons to standardize documentation, data structures, and organizational processes. I'm considerably less enthusiastic about standardizing personalities.</p>
+         <p>I want my career to be an extension of the things I enjoy about being me. I don't want being me to become something I have to do exclusively outside of business hours. And if I eventually find myself in a position to influence how other people work, learn, or interact with technology, I'd like to remember that they're human beings with their own weird little collections of interests, experiences, and ideas.</p>
+         <p>Would twelve-year-old Ada's investigations into mechanical flight have satisfied a contemporary productivity metric? Would her steam-powered Pegasus have survived a quarterly performance review? Would somebody have told her to stop messing around and get back to mathematics? What a shame that would have been.</p>
+         <p>Sometimes curiosity leads somewhere useful. Sometimes it's just fun. I think both are worth making room for.</p>
+         <h3>KarinaOS™: End-of-Quarter Review</h3>
+         <p>At the beginning of this quarter, I wanted to understand why I struggled to function within certain systems. I started examining the relationships between the different parts of those systems. I learned that I couldn't necessarily patch my way out of a bad life cycle.</p>
+         <p>I started paying attention to how interfaces influence the way I perceive, remember, and interact with information. I discovered that information being technically available doesn't mean it's particularly useful. Just ask the bus schedule. I learned that reality doesn't always arrive in the format I was expecting. Sometimes I have to give my homework a costume.</p>
+         <p>And now I've spent a considerable amount of time thinking about what happens to the human being on the other side of an interface. Somewhere along the way, my original question changed. I started out wondering why I couldn't make myself work within certain systems. Now I'm wondering what responsibility we have to design systems that work with human beings.</p>
+         <p>Ada Lovelace looked at a proposed piece of computational machinery and wondered what else it might make possible. Nearly two centuries later, I think that's still a pretty good question. What do we want our technology to make possible for human beings?</p>
+         <p>Perhaps the goal shouldn't be to make machines more convincingly human, but to make our interactions with machines more humane.</p>
+         <p>KarinaOS™ was never intended to become Karina. It's a model that helps me understand myself. The Cybernetic Desk is a tool that helps me experiment with supporting myself. AI is another tool that helps me investigate, create, question, and learn. I still get to decide what I want to do with those tools.</p>
+         <p>And I have no intention of submitting a change request for my personality.</p>
+         <p><strong>KARINAOS™ END-OF-QUARTER RELEASE NOTES</strong><br>Systems thinking: Installed<br>Life cycle management: Improved<br>Interface: Under continuous review<br>Exception handling: Increasingly appreciated<br>Unexpected interest in software development: Discovered<br>Victorian mathematics rabbit hole: Opened<br>Steam-powered Pegasus: Pending feasibility assessment<br>VerizonGate: For the love of God.<br>Professional personality standardization update: Declined<br>Humanity: Feature, not bug</p>
+         <p>Life has bugs.<br>Someone leaked the logs.<br><br>Thank you for reading them.</p>
+         <footer class="article-footer" aria-labelledby="module-32-references">
+            <h3 id="module-32-references">References</h3>
+            <p>Chiaverini, J. (2017). <em><a href="https://www.penguinrandomhouse.com/books/540335/enchantress-of-numbers-by-jennifer-chiaverini/">Enchantress of numbers: A novel of Ada Lovelace</a></em>. Dutton.</p>
+            <p>Federal Trade Commission. (2022, September). <em><a href="https://www.ftc.gov/reports/bringing-dark-patterns-light">Bringing dark patterns to light</a></em> [Staff report].</p>
+            <p>Hollings, C., Martin, U., &amp; Rice, A. (2017a). <a href="https://doi.org/10.1080/17498430.2017.1325297">The early mathematical education of Ada Lovelace</a>. <em>BSHM Bulletin: Journal of the British Society for the History of Mathematics, 32</em>(3), 221–234.</p>
+            <p>Hollings, C., Martin, U., &amp; Rice, A. (2017b). <a href="https://doi.org/10.1016/j.hm.2017.04.001">The Lovelace–De Morgan mathematical correspondence: A critical re-appraisal</a>. <em>Historia Mathematica, 44</em>(3), 202–231.</p>
+            <p>Huskey, V. R., &amp; Huskey, H. D. (1980). <a href="https://doi.org/10.1109/MAHC.1980.10042">Lady Lovelace and Charles Babbage</a>. <em>Annals of the History of Computing, 2</em>(4), 299–329.</p>
+            <p>Johnson, J. (2021). <em><a href="https://www.sciencedirect.com/book/monograph/9780128182024/designing-with-the-mind-in-mind">Designing with the mind in mind: Simple guide to understanding user interface design guidelines</a></em> (3rd ed.). Morgan Kaufmann.</p>
+            <p>Lovelace, A. A. (1843). <a href="https://www.gutenberg.org/ebooks/75107">Notes A–G to L. F. Menabrea’s <em>Sketch of the Analytical Engine invented by Charles Babbage, Esq.</em></a> <em>Scientific Memoirs, 3</em>, 691–731.</p>
+            <p>Nielsen, J. (1994, April 24). <em><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">10 usability heuristics for user interface design</a></em>. Nielsen Norman Group.</p>
+            <p>Yablonski, J. (2024). <em><a href="https://www.oreilly.com/library/view/laws-of-ux/9781098146955/">Laws of UX: Using psychology to design better products &amp; services</a></em> (2nd ed.). O’Reilly Media.</p>
+         </footer>
+      </article>
    </main>
    <footer class="page-footer">
       <p>Copyright &copy; Karina Taylor 2026</p>
@@ -1777,16 +2177,13 @@
             views.forEach(view => { view.hidden = view !== active; });
             const heading = active.querySelector('h2');
             document.title = active === home ? originalTitle : `${heading.textContent.trim()} | Karina Taylor`;
-            if (moveFocus && heading) {
-               heading.setAttribute('tabindex', '-1');
-               heading.focus({ preventScroll: true });
-               window.scrollTo(0, 0);
-            }
+           if (moveFocus) {
+   active.setAttribute('tabindex', '-1');
+   active.focus({ preventScroll: true });
+   window.scrollTo(0, 0);
+}
          }
          window.addEventListener('hashchange', () => showView(true));
          showView();
       })();
    </script>
-</body>
-
-</html>
