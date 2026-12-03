@@ -389,24 +389,52 @@ figcaption {
     display: flow-root;
 }
 
-/* KarinaOS Internal Review Memos */
+/* KarinaOS callout cards */
 
 .system-memo,
-#module-2-2 section[aria-labelledby="module-22-postscript"] {
-    background-color: var(--charcoal);
+#module-2-2 section[aria-labelledby="module-22-postscript"],
+#module-3-2 > p:has(> strong:first-child + br) {
+    background: var(--charcoal);
     color: var(--cream);
-    border-left: 0.4rem solid var(--gold);
-    padding: 1.25rem;
+    border-inline-start: 0.4rem solid var(--gold);
     margin: 1.5rem 0;
+    padding: clamp(1rem, 3vw, 1.75rem) clamp(1rem, 3.5vw, 1.5rem);
+    overflow-wrap: anywhere;
 }
 
-.memo-title,
-#module-22-postscript {
+.system-memo > .memo-title,
+#module-2-2 section[aria-labelledby="module-22-postscript"] > h3,
+#module-3-2 > p:has(> strong:first-child + br) > strong:first-child {
+    color: var(--gold);
     font-family: Oswald, sans-serif;
     font-size: 1.25rem;
+    font-weight: 400;
     letter-spacing: 0.05rem;
+    line-height: 1.35;
     margin: 0 0 1rem;
-    color: var(--gold);
+}
+
+.system-memo > p:last-child,
+#module-2-2 section[aria-labelledby="module-22-postscript"] > :last-child {
+    margin-bottom: 0;
+}
+
+#module-3-2 > p:has(> strong:first-child + br) > strong:first-child {
+    display: block;
+}
+
+#module-3-2 > p:has(> strong:first-child + br) > strong:first-child + br {
+    display: none;
+}
+
+.system-memo a,
+#module-2-2 section[aria-labelledby="module-22-postscript"] a {
+    color: #f1ca83;
+}
+
+article[data-view] .system-memo a:focus-visible,
+#module-2-2 section[aria-labelledby="module-22-postscript"] a:focus-visible {
+    outline-color: #f1ca83;
 }
 
 /* Module 2.1 */
@@ -584,5 +612,328 @@ figcaption {
     #portfolio-home,
     article > nav {
         display: none !important;
+    }
+}
+
+/* Module 3.1 figures and references */
+.blog-card[aria-labelledby="blog-31-heading"] {
+    border-top-color: var(--blue-gray);
+}
+
+#module-3-1 .module-31-content-note {
+    color: var(--muted-text);
+}
+
+#module-3-1 .module-31-figure {
+    margin: 2rem 0;
+}
+
+#module-3-1 .module-31-error {
+    max-width: 55rem;
+}
+
+#module-3-1 .module-31-figure a {
+    display: block;
+}
+
+#module-3-1 .module-31-figure img {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+}
+
+#module-3-1 .article-footer li {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    #module-3-1 .module-31-figure {
+        margin: 1.5rem 0;
+    }
+}
+
+
+/* Module 3.2: Interaction Patterns */
+
+.blog-card[aria-labelledby="blog-32-heading"] {
+    border-top-color: var(--green);
+}
+
+#module-3-2 {
+    max-width: 48rem;
+    margin-inline: auto;
+}
+
+#module-3-2 .article-header {
+    margin-bottom: 1.75rem;
+}
+
+#module-3-2 .article-header > p:last-child {
+    color: var(--muted-text);
+    font-size: 0.875rem;
+}
+
+#module-3-2 > h3 {
+    margin-top: 2rem;
+    color: var(--green);
+    line-height: 1.3;
+}
+
+#module-3-2 figure > p:first-child {
+    margin: 0;
+    padding: 1rem;
+    border: 1px dashed var(--gold);
+    border-radius: 4px;
+    text-align: center;
+    color: var(--muted-text);
+}
+
+#module-3-2 .article-footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gold);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+/* Cybernetic Desk-inspired portfolio theme */
+
+:root {
+    --desk-night: #101c21;
+    --desk-green: #17382e;
+    --desk-paper: #f7eedb;
+    --desk-brass: #bc9257;
+    --desk-light: #f5e6c7;
+    --desk-serif: Georgia, "Times New Roman", serif;
+}
+
+html {
+    background: radial-gradient(ellipse at 15% 0%, #204438, var(--desk-night) 65%) fixed;
+}
+
+body {
+    background: transparent;
+}
+
+.page-header {
+    margin-top: 1rem;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    border: 1px solid var(--desk-brass);
+    border-radius: 8px;
+    background: linear-gradient(110deg, #35231a, #59402a 50%, #302218);
+    box-shadow: inset 0 0 0 3px #302218, inset 0 0 0 4px #a37947;
+}
+
+.page-header h1,
+.page-header p,
+.page-footer {
+    color: var(--desk-light);
+}
+
+.page-header h1,
+.article-header h2,
+article[data-view] h3 {
+    font-family: var(--desk-serif);
+}
+
+#portfolio-heading,
+.collection-heading h3 {
+    color: var(--desk-light);
+}
+
+#portfolio-home .field-label,
+.landing-subtitle {
+    color: #eac78c;
+}
+
+.landing-description,
+.landing-aside,
+.collection-heading span,
+.notebook-note {
+    color: #dfd9c8;
+}
+
+.collection-heading {
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--desk-brass);
+}
+
+.landing-accent {
+    border-color: var(--desk-brass);
+    box-shadow: 0 0 0 3px #172c27, 0 0 0 4px #846741, 0 12px 28px #101c21;
+}
+
+.blog-card {
+    border-radius: 8px;
+    background: linear-gradient(145deg, #fff7e6, #eee0c3);
+    box-shadow: inset 0 0 0 3px #f7ecd6, inset 0 0 0 4px #cbb58d,
+        0 6px 16px rgba(0, 0, 0, 0.23);
+}
+
+.blog-card:focus-within,
+.blog-card:hover {
+    box-shadow: inset 0 0 0 3px #fff7e6, inset 0 0 0 4px #98733f,
+        0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card-module {
+    color: #675335;
+    margin-bottom: 0.7rem;
+}
+
+.blog-card a:focus-visible,
+article[data-view] a:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+article[data-view] {
+    box-sizing: border-box;
+    margin: 1.5rem auto;
+    padding: clamp(1rem, 4vw, 3rem);
+    border: 1px solid var(--desk-brass);
+    border-radius: 8px;
+    background: var(--desk-paper);
+    box-shadow: inset 0 0 0 3px #fbf4e4, inset 0 0 0 4px #d4bd94,
+        0 12px 32px rgba(0, 0, 0, 0.26);
+}
+
+#module-3-2 {
+    max-width: 54rem;
+}
+
+article[data-view] .article-header {
+    padding-block: 1rem 1.25rem;
+    border-block: 3px double var(--desk-brass);
+    margin-bottom: 1.75rem;
+}
+
+.article-header h2 {
+    margin-block: 0.45em 0.25em;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    overflow-wrap: anywhere;
+}
+
+article[data-view] h3 {
+    color: var(--desk-green);
+}
+
+article[data-view] > nav {
+    margin-top: 0;
+    line-height: 1.9;
+}
+
+article[data-view] figure img {
+    outline: 1px solid #b28e58;
+    outline-offset: -1px;
+    border-radius: 4px;
+}
+
+article[data-view] .article-footer {
+    border-top: 3px double var(--desk-brass);
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    overflow-wrap: anywhere;
+}
+
+@media print {
+    html,
+    article[data-view],
+    .page-header,
+    .system-memo,
+    #module-2-2 section[aria-labelledby="module-22-postscript"],
+    #module-3-2 > p:has(> strong:first-child + br) {
+        background: #fff;
+        color: var(--charcoal);
+        box-shadow: none;
+    }
+
+    .page-header h1,
+    .page-header p,
+    .page-footer {
+        color: #1d2326;
+    }
+
+    article[data-view] {
+        max-width: none;
+        padding: 0;
+        border: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@media print {
+    .system-memo > .memo-title,
+    .system-memo a,
+    #module-2-2 section[aria-labelledby="module-22-postscript"] > h3,
+    #module-2-2 section[aria-labelledby="module-22-postscript"] a,
+    #module-2-2 section[aria-labelledby="module-22-postscript"] figcaption,
+    #module-3-2 > p:has(> strong:first-child + br) > strong:first-child {
+        color: var(--charcoal);
+    }
+}
+
+/* Blog 3.2 character class photos */
+#module-3-2 .character-class-photos {
+    box-sizing: border-box;
+    width: min(100%, 21rem);
+}
+
+@media screen and (min-width: 48rem) {
+    #module-3-2 .character-class-photos {
+        float: left;
+        width: min(44%, 21rem);
+        margin: 0.25rem 1.5rem 1rem 0;
+    }
+
+    #module-3-2 .character-class-photos ~ h3 {
+        clear: both;
+    }
+}
+
+#module-3-2 .character-class-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.75rem;
+}
+
+#module-3-2 .character-class-photo-grid img {
+    width: 100%;
+    height: auto;
+}
+
+#module-3-2 .character-class-photos figcaption {
+    color: inherit;
+    font-style: normal;
+}
+
+
+/* Blog 3.2 portrait */
+#module-3-2 .ada-portrait {
+    float: left;
+    width: min(32%, 14rem);
+    margin: 0.35rem 1.5rem 1rem 0;
+}
+
+#module-3-2 .ada-portrait img {
+    width: 100%;
+}
+
+#module-3-2 .ada-portrait ~ figure {
+    clear: both;
+}
+
+@media (max-width: 640px), print {
+    #module-3-2 .ada-portrait {
+        float: none;
+        width: min(100%, 14rem);
+        margin: 1.5rem auto;
     }
 }
