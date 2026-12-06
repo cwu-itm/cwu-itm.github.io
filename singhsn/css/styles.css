@@ -1,8 +1,12 @@
-/* Importing Fonts */
+/* Importing Fonts  */
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 /* Global Styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 html {
     font-size: 16px;
     color: #333;
@@ -11,7 +15,7 @@ html {
 }
 
 body {
-    background-color: #FFF;
+    background-color: #fff;
     margin: 1% auto;
     width: 90%;
     max-width: 57rem;
@@ -21,34 +25,174 @@ body {
 }
 
 main {
-
-    margin-bottom:3rem;
-
+    margin-bottom: 3rem;
 }
 
 h1 {
-
-font-family: Oswald, sans-serif;
-font-size:4rem;
-
+    font-family: Oswald, sans-serif;
+    font-size: 4rem;
 }
 
 h2 {
-
     font-family: Oswald, sans-serif;
-    font-size:2rem;
-
+    font-size: 2rem;
 }
+
 h3 {
-    font-size:1.5rem;
-    margin-bottom:.5rem;
+    font-size: 1.5rem;
+    margin-bottom: .5rem;
 }
 
 ol {
-
-    margin-top:0;
-    padding-left:0;
+    margin-top: 0;
+    padding-left: 0;
     list-style-type: none;
-    font-size:.875rem;
+    font-size: .875rem;
+}
 
+
+.page-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: .75rem;
+    border-bottom: .125rem solid #244763;
+}
+
+.page-header h1 {
+    margin: 0;
+}
+
+.page-footer {
+    border-top: 1px solid #d6dde2;
+    padding-top: .75rem;
+}
+
+article {
+    background-color: #fff;
+    border: 1px solid #d6dde2;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+}
+
+
+article > .article-header {
+    background-color: #244763;
+    color: #fff;
+    padding: 1rem;
+}
+
+article > .article-header h2 {
+    margin: 0;
+    color: inherit;
+    line-height: 1.3;
+}
+
+
+article > :not(.article-header) {
+    padding: 0 1rem;
+}
+
+article > h3 {
+    margin-top: 1.25rem;
+    margin-bottom: .5rem;
+}
+
+article > h4 {
+    margin-top: 1.35rem;
+    margin-bottom: .4rem;
+    font-size: 1.125rem;
+}
+
+article > h5 {
+    margin-top: 1rem;
+    margin-bottom: .4rem;
+    font-size: 1rem;
+}
+
+
+p, ul, ol, li, figcaption {
+    font-size: .875rem;
+    font-weight: 300;
+    line-height: 1.65;
+}
+
+article > p {
+    margin-top: .65rem;
+    margin-bottom: .95rem;
+}
+
+article > ul {
+    list-style-position: inside;
+    margin-top: .5rem;
+    margin-bottom: 1rem;
+}
+
+article li {
+    margin-bottom: .35rem;
+}
+
+
+article img {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+}
+
+article > figure {
+    margin: 1.25rem 0;
+}
+
+article figcaption {
+    margin-top: .5rem;
+    color: #4b5963;
+    overflow-wrap: anywhere;
+}
+
+article > .article-footer {
+    margin-top: 1.5rem;
+    border-top: 1px solid #d6dde2;
+}
+
+.article-footer h3 {
+    margin-top: .75rem;
+    margin-bottom: .5rem;
+    font-size: 1.25rem;
+}
+
+.article-footer h4 {
+    margin-bottom: .4rem;
+    font-size: 1rem;
+}
+
+.article-footer p,
+.article-footer li {
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: #155985;
+    text-underline-offset: .15rem;
+}
+
+a:hover {
+    color: #103e5d;
+}
+
+a:focus-visible {
+    outline: .1875rem solid #a65b00;
+    outline-offset: .1875rem;
+}
+
+@media (max-width: 38rem) {
+    body {
+        width: 94%;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    article > .article-header h2 {
+        font-size: 1.65rem;
+    }
 }
