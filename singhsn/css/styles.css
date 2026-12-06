@@ -196,3 +196,159 @@ a:focus-visible {
         font-size: 1.65rem;
     }
 }
+
+/* 
+   Photo credit and source link appear in the page footer. */
+.page-header {
+    background-color: #142c43;
+    background-image: linear-gradient(90deg, rgba(12, 35, 56, .95), rgba(15, 45, 65, .78)),
+                      url('https://upload.wikimedia.org/wikipedia/commons/f/f6/Keyboard_Close_Up.jpg');
+    background-size: cover;
+    background-position: center;
+    border-bottom: .25rem solid #68b7cf;
+    border-radius: .25rem;
+    padding: 1rem;
+    color: #fff;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.site-logo {
+    color: #fff;
+    font-family: Oswald, sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: .075rem;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.logo-accent { color: #98e7f2; }
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .3rem .65rem;
+}
+
+.site-nav a {
+    color: #fff;
+    display: inline-block;
+    font-size: .875rem;
+    font-weight: 500;
+    padding: .45rem .55rem;
+    text-decoration: none;
+    border-radius: .2rem;
+}
+
+.site-nav a:hover, .site-nav a:focus-visible {
+    color: #142c43;
+    background-color: #e6f5fa;
+}
+
+.module-3-2 > .image-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: .9rem;
+    background: #173b54;
+    color: #fff;
+    margin: 1.25rem 1rem;
+    padding: 1rem;
+    border-radius: .25rem;
+}
+
+.module-3-2 .image-bar figure {
+    min-width: 0;
+    padding: .55rem;
+    margin: 0;
+    background: #fff;
+    border-radius: .2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.module-3-2 .image-bar img {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    height: 10.5rem;
+    object-fit: contain;
+    background: #f0f3f6;
+}
+
+.module-3-2 .image-bar figcaption {
+    margin: .6rem 0 0;
+    color: #263747;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+.module-3-2 .reduced-motion-description {
+    display: none;
+    font-size: .875rem;
+    color: #263747;
+    padding: .75rem;
+}
+
+.module-3-2 > .content-columns {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 0 1rem;
+}
+
+.module-3-2 .content-column {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.module-3-2 .content-column h4 {
+    font-size: 1.075rem;
+    color: #173b54;
+    margin: 1.4rem 0 .4rem;
+    line-height: 1.4;
+}
+
+.module-3-2 .content-column p {
+    margin: .55rem 0 .85rem;
+}
+
+.module-3-2 .content-column ul {
+    padding-left: 1.15rem;
+    margin: .3rem 0 1rem;
+}
+
+.module-3-2 .content-column li {
+    margin-bottom: .35rem;
+}
+
+.module-3-2 .article-footer p {
+    margin: .5rem 0 1rem;
+}
+
+@media (max-width: 46rem) {
+    .page-header .header-flex { align-items: flex-start; }
+    .site-nav { justify-content: flex-start; }
+    .module-3-2 > .content-columns { flex-direction: column; gap: 0; }
+    .module-3-2 > .image-bar { grid-template-columns: 1fr; }
+    .module-3-2 .image-bar img { height: auto; max-height: 15rem; }
+}
+
+@media (min-width: 46.001rem) and (max-width: 60rem) {
+    .module-3-2 > .image-bar { gap: .5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .module-3-2 .motion-demo { display: none; }
+    .module-3-2 .reduced-motion-description { display: block; }
+}
