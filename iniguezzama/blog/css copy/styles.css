@@ -1,0 +1,198 @@
+/* Importing Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Global Styles */
+html {
+font-size: 16px;
+  color: #b8c2cc;
+font-family: Roboto, sans-serif;
+    scroll-behavior: smooth;
+background-color: #162638;
+}
+
+body {
+  background-color: #162638;
+margin: 3rem auto;
+padding: 0 2rem;
+  width: 90%;
+max-width: 54rem;
+    font-weight: 300;
+font-size: 1rem;
+  line-height: 1.65;
+}
+
+main {
+margin-bottom: 3rem;
+}
+
+h1 {
+  font-family: Oswald, sans-serif;
+font-size: 4.25rem;
+  font-weight: 700;
+line-height: 1.05;
+  color: #cfd6dd;
+margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.article-header h2,
+article h3 {
+background-color: #21354b;
+  color: #e2e8f0;
+padding: 0.75rem 1rem;
+  border-left: 4px solid #7f9bb3;
+}
+
+.article-header h2 {
+font-family: Oswald, sans-serif;
+  font-size: 2rem;
+}
+
+h2 {
+  font-family: Oswald, sans-serif;
+font-size: 2.35rem;
+  font-weight: 700;
+line-height: 1.15;
+  color: #cfd6dd;
+margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+font-size: 1.5rem;
+  margin-bottom: .5rem;
+color: #cfd6dd;
+}
+
+article > p,
+article > ul,
+article > ol,
+article > figure,
+.article-footer ol {
+  padding: 0 1rem;
+}
+
+img {
+width: 100%;
+  max-width: 30rem;
+height: auto;
+}
+
+p, ul, ol, figcaption {
+  font-weight: 300;
+font-size: 1.05rem;
+  color: #b8c2cc;
+}
+
+ol {
+margin-top: 0;
+  padding-left: 0;
+list-style-type: none;
+}
+
+/* Links & 3-column list like the screenshot */
+a {
+color: #cfd6dd;
+  text-decoration: underline;
+text-underline-offset: 4px;
+}
+
+a:hover {
+  color: #ffffff;
+}
+
+nav ul,
+.link-grid {
+display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 1rem 2.5rem;
+  list-style: none;
+padding-left: 1rem;
+  margin-top: 2rem;
+}
+
+nav li::before,
+.link-grid li::before {
+content: "▪";
+  color: #8fa3b8;
+font-size: 0.7rem;
+  margin-right: 0.65rem;
+vertical-align: middle;
+}
+
+/* Main Page Header */
+.main-header {
+background-image: linear-gradient(rgba(22, 38, 56, 0.85), rgba(22, 38, 56, 0.85)), url('header-bg.jpg');
+  background-size: cover;
+background-position: center;
+  min-height: 200px;
+padding: 1.5rem 0;
+  color: #cfd6dd;
+margin-bottom: 1.5rem;
+}
+
+/* Navigation Menu */
+.navbar {
+  display: flex;
+justify-content: space-between;
+  align-items: center;
+background-color: #1d3147;
+  padding: 0.75rem 1.25rem;
+margin-bottom: 2rem;
+}
+
+.logo {
+font-family: Oswald, sans-serif;
+  font-size: 1.5rem;
+font-weight: 700;
+  color: #cfd6dd;
+text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+gap: 1.5rem;
+  list-style-type: none;
+margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+font-size: 1rem;
+  color: #cfd6dd;
+text-decoration: underline;
+  padding: 0.25rem 0.5rem;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+/* Two-Column Flexbox Layout */
+.two-columns {
+display: flex;
+  gap: 2rem;
+margin: 2rem 0;
+}
+
+.two-columns .column {
+  flex: 1;
+background-color: #1c2f44;
+  padding: 1.25rem;
+border: 1px solid #2b435e;
+}
+
+/* Three-Image Grid Bar */
+.image-bar {
+  display: grid;
+grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+background-color: #1d3147;
+  padding: 1.5rem;
+margin: 2rem 0;
+}
+
+.image-bar img {
+display: block;
+}
