@@ -1,350 +1,105 @@
-/* Importing Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-
-/* Global Styles */
-html {
-    font-size: 16px;
-    color: #333;
-    font-family: Roboto, sans-serif;
-    scroll-behavior: smooth;
+* {
+    box-sizing: border-box;
 }
 
 body {
-    background-color: #FFF;
-    margin: 1% auto;
-    width: 90%;
-    max-width: 57rem;
-    font-weight: 400;
-    font-size: 1rem;
-    line-height: 1.3;
+    margin: 0;
+    padding: 0;
+    background-color: #10243b;
+    color: #e2e8f0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
 }
 
-main {
+.portfolio {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 70px 30px;
+}
 
-    margin-bottom:3rem;
-
+.subtitle {
+    color: #82d9cc;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
 h1 {
-
-font-family: Oswald, sans-serif;
-font-size:4rem;
-
+    font-size: 44px;
+    color: #ffffff;
+    line-height: 1.2;
+    margin: 20px 0;
 }
 
 h2 {
-
-    font-family: Oswald, sans-serif;
-    font-size:2rem;
-
-}
-h3 {
-    font-size:1.5rem;
-    margin-bottom:.5rem;
-}
-
-ol {
-
-    margin-top:0;
-    padding-left:0;
-    list-style-type: none;
-    font-size:.875rem;
-
-}
-
-/* Module 3.1 Blog Styling */
-
-.module31-blog {
-    margin: 2rem 0;
-    line-height: 1.7;
-    overflow-wrap: break-word;
-}
-
-.module31-heading {
-    background-color: #24577a;
+    font-size: 30px;
     color: #ffffff;
-    padding: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 15px;
 }
 
-.module31-content {
-    padding: 0 1rem;
+p {
+    font-size: 17px;
+    margin-bottom: 20px;
 }
 
-.module31-content h3 {
-    color: #24577a;
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
+header {
+    padding-bottom: 30px;
+    border-bottom: 1px solid #385069;
 }
 
-img,
-.module31-image {
-    width: 100%;
-    max-width: 30rem;
-    height: auto;
+section {
+    margin-top: 35px;
 }
 
-p, ul, ol, li, figcaption {
-    font-weight: 300;
-    font-size: 0.875rem;
-}
-
-.module31-content p {
-    margin-bottom: 1rem;
-}
-
-.module31-content figure {
-    margin: 1.5rem 0;
-    text-align: center;
-}
-
-.module31-image {
-    display: block;
-    margin: 0 auto;
-}
-
-.module31-content figcaption {
-    margin-top: 0.5rem;
-    font-style: italic;
-    color: #444444;
-}
-
-.module31-references {
-    border-top: 1px solid #cccccc;
-    margin-top: 2rem;
-    padding-top: 1rem;
-}
-
-.module31-references p {
-    padding-left: 1.5rem;
-    text-indent: -1.5rem;
-}
-
-.module31-references a {
-    color: #24577a;
-    text-decoration: underline;
-    overflow-wrap: anywhere;
-}
-
-.module31-blog a:focus-visible {
-    outline: 2px solid #24577a;
-    outline-offset: 4px;
-}
-
-/* End of Module 3.1 Styling */
-
-/* ==================================
-   Module 3.2 - Interaction That Matters
-   ================================== */
-
-.m32-site-header {
-    background-color: #14263d;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='300'%3E%3Crect width='800' height='300' fill='%2314263d'/%3E%3Ccircle cx='700' cy='30' r='180' fill='%23233f60'/%3E%3Ccircle cx='100' cy='290' r='150' fill='%231c3552'/%3E%3C/svg%3E");
-    background-size: cover;
-    background-position: center;
-    padding: 1rem;
-    color: #ffffff;
-}
-
-.m32-header-layout {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.m32-logo {
-    font-family: Arial, sans-serif;
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: #ffffff;
-}
-
-.m32-logo span {
-    font-size: 1.1rem;
-    color: #b9dcff;
-}
-
-.m32-navigation {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.m32-navigation a {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 0.95rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 4px;
-}
-
-.m32-navigation a:hover,
-.m32-navigation a:focus-visible {
-    background-color: #ffffff;
-    color: #14263d;
-}
-
-.m32-navigation a:focus-visible {
-    outline: 3px solid #b9dcff;
-    outline-offset: 3px;
-}
-
-.module32 {
-    max-width: 1200px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background-color: #ffffff;
-    color: #263238;
-    font-family: Arial, sans-serif;
-    font-size: 1rem;
-    line-height: 1.8;
-    border: 1px solid #dce3eb;
-    border-radius: 8px;
-}
-
-.module32 h2 {
-    color: #14263d;
-    font-size: 2rem;
-    line-height: 1.3;
-    margin-bottom: 0.5rem;
-}
-
-.module32 h3 {
-    color: #214f78;
-    font-size: 1.35rem;
-    line-height: 1.4;
-    margin-top: 1.8rem;
-    margin-bottom: 0.75rem;
-}
-
-.module32 p {
-    margin-bottom: 1rem;
-}
-
-.m32-author {
-    color: #546475;
-    font-size: 0.9rem;
-    padding-bottom: 1rem;
-    border-bottom: 2px solid #dce3eb;
-}
-
-.m32-intro {
-    margin-bottom: 2rem;
-}
-
-.m32-columns {
-    display: flex;
-    align-items: flex-start;
-    gap: 2rem;
-    margin: 2rem 0;
-}
-
-.m32-column {
-    flex: 1;
-    min-width: 0;
-}
-
-.m32-image-grid {
+.portfolio-links {
+    list-style: none;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    padding: 1.5rem;
-    background-color: #14263d;
-    border-radius: 8px;
-    margin: 2rem 0;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 30px;
 }
 
-.m32-image-grid figure {
-    margin: 0;
-    padding: 0.75rem;
-    background-color: #ffffff;
-    border-radius: 8px;
-}
-
-.m32-image-grid svg {
-    width: 100%;
-    height: auto;
+.portfolio-links a {
     display: block;
-    border-radius: 6px;
+    padding: 22px;
+    background-color: #1d3853;
+    color: #82d9cc;
+    border: 1px solid #385069;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s;
 }
 
-.m32-image-grid figcaption {
-    color: #374151;
-    font-size: 0.85rem;
-    line-height: 1.5;
-    padding-top: 0.75rem;
-}
-
-.m32-reflection {
-    margin: 2rem 0;
-}
-
-.m32-references {
-    background-color: #edf2f7;
-    color: #263238;
-    padding: 1.5rem;
-    border-left: 4px solid #214f78;
-    margin-top: 2rem;
-    border-radius: 4px;
-}
-
-.m32-references p {
-    font-size: 0.95rem;
-    padding-left: 1.5rem;
-    text-indent: -1.5rem;
-    overflow-wrap: anywhere;
-}
-
-.module32 a {
-    color: #1559a0;
+.portfolio-links a:hover,
+.portfolio-links a:focus-visible {
+    background-color: #2c506d;
+    color: #ffffff;
     text-decoration: underline;
 }
 
-.module32 a:hover {
-    color: #14263d;
+footer {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #385069;
 }
 
-@media (max-width: 768px) {
+footer p {
+    font-size: 13px;
+    color: #b7c9da;
+}
 
-    .m32-columns {
-        flex-direction: column;
-        gap: 0.5rem;
+@media (max-width: 600px) {
+    .portfolio {
+        padding: 35px 20px;
     }
 
-    .m32-image-grid {
+    h1 {
+        font-size: 32px;
+    }
+
+    .portfolio-links {
         grid-template-columns: 1fr;
     }
-
-    .m32-header-layout {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .module32 {
-        padding: 1rem;
-        margin: 1rem auto;
-    }
-
-    .module32 h2 {
-        font-size: 1.5rem;
-    }
-
 }
-
-@media (prefers-reduced-motion: reduce) {
-
-    .module32 *,
-    .m32-site-header * {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-    }
-
-}
-
-/* End of Module 3.2 CSS */
-/* End of Module 3.2 CSS */
