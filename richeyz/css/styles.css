@@ -3,6 +3,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 /* Global Styles */
+
 html {
     font-size: 16px;
     color: #333;
@@ -21,34 +22,79 @@ body {
 }
 
 main {
-
-    margin-bottom:3rem;
-
+    margin-bottom: 3rem;
 }
 
 h1 {
-
-font-family: Oswald, sans-serif;
-font-size:4rem;
-
+    font-family: Oswald, sans-serif;
+    font-size: 4rem;
 }
 
 h2 {
-
     font-family: Oswald, sans-serif;
-    font-size:2rem;
-
+    font-size: 2rem;
 }
+
 h3 {
-    font-size:1.5rem;
-    margin-bottom:.5rem;
+    font-size: 1.5rem;
+    margin-bottom: .5rem;
 }
 
 ol {
-
-    margin-top:0;
-    padding-left:0;
+    margin-top: 0;
+    padding-left: 0;
     list-style-type: none;
-    font-size:.875rem;
+    font-size: .875rem;
+}
 
+.page-header {
+    background-image: img src="images/Banner Logo.png" width="900" height="400" alt="Banner";
+    background-size: cover;
+    background-position: center;
+    padding: 1rem; /* 16px */
+    text-align: center;
+
+    <section class="image-bar">
+        <img src="images/image1.jpg" alt="Image 1">
+        <img src="images/image2.jpg" alt="Image 2">
+        <img src="images/image3.jpg" alt="Image 3">
+    </section>
+}
+
+.page-header img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+/* BUTTONS */
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav li {
+    margin: 0;
+    margin-top: 2rem;
+}
+
+nav a {
+    background-color: #616161;
+    color: white;
+    text-decoration: none;
+    padding: .75rem 1rem;
+    border-radius: .25rem;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background-color: #979797;
 }
