@@ -4,20 +4,107 @@
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <link href="css/styles.css" rel="stylesheet">
-      <link href="css/styles.css" rel="stylesheet"
       <title>Nziya Jake | Portfolio</title>
    </head>
    <body>
+
 <!-- Page Header  -->
-      <header class="page-header">
+      <header class="hero" id="Home">
+
+    <!-- Hero Section  -->  
+
+         <div class="hero-content"></div>
+         <p class="eyebrow">
+            Central Washinton University | Academic Portfolio
+         </p>
+
+         <!--Botton that takes users to the coursework section-->
+         <a class="hero-button" href="#modules">Explore my work</a>
+
+         <h1> Designing better digital experience.</h1>
          <h1>Portfolio</h1>
+
       </header>
+
+<!-- Module table content-->
+ <section class="module-index" id="modules">
+
+  <h2>Coursework &amp; Reflection</h2>
+
+  <p>Six Blog post exploring technology, people, and design.</p>
+
+  <div class="module-grid">
+  <!--Module 1.1-->
+  <a class="module-card" href="#module-1-1">
+
+    <span>Module 1.1</span>
+    <strong>Systems Thinking</strong>
+
+  </a>
+
+   <!--Module 1.2-->
+  <a class="module-card" href="#module-1-2">
+
+    <span>Module 1.2</span>
+    <strong>Thinking in Life Cycles</strong>
+
+ </a> 
+
+    <!--Module 2.1-->
+  <a class="module-card" href="#module-2-1">
+
+    <span>Module 2.1</span>
+    <strong>Human First</strong>
+
+ </a> 
+
+    <!--Module 2.2-->
+  <a class="module-card" href="#module-2-2">
+
+    <span>Module 2.2</span>
+    <strong>Supporting User Thinking</strong>
+
+ </a> 
+
+    <!--Module 3.1-->
+  <a class="module-card" href="#module-3-1">
+
+    <span>Module 3.1</span>
+    <strong>Designing for Flow</strong>
+
+ </a> 
+    
+    <!--Module 3.2-->
+  <a class="module-card" href="#module-3-2">
+
+    <span>Module 3.2</span>
+    <strong>Interaction That Matter</strong>
+
+ </a> 
+
+  </div>
+
+ </section>
+
+
+
 <!-- Main Content Area  -->
       <main>
+
+
+
+
          <!-- Module 1.1 Blog Post Starts Here-->
-         <article class="blog-post">
-            <header>
+         <article class="blog-post" id="module-1-1">
+
+            <header class="blog-header">
+
+               <span class="module-label">
+                  module 1.1
+               </span>
+
                <h2>Module 1.1 Blog Post: Systems Thinking</h2>
+
             </header>
 
             <section>
@@ -112,7 +199,7 @@
                <p>The most important lesson for me is that working parts do not automatically create a successful system. Their connections and effects on people also matter. Systems thinking helps us understand these relationships. A model-based approach gives us a practical way to discuss and test them. Together, they support digital systems that are easier to understand, maintain, and use.</p>
             </section>
 
-            <section>
+            <section class="references">
                <h3>References</h3>
                <p>Holt, J. (2021). <cite>Systems engineering demystified: A practioner's handbook for developing complex systems using a model-based approach.</cite> Packt Publishing.</p>
                <ul>
@@ -128,9 +215,17 @@
 
 
           <!-- Module 1.2 Blog Post Starts here -->
-          <article class="blog-post">
-            <header>
+
+         <article class="blog-post" id="module-1-2">
+
+            <header class="blog-header">
+               
+               <span class="module-label">
+                  module 1.2
+               </span>
+
                   <h2>Module 1.2 Blog Post: Thinking in Life Cycles</h2>
+
             </header>
 
             </section>
@@ -212,7 +307,7 @@
              <p>Digital systems need maintenance, security, updates,new features, and improvements. Thinking about the full life cycle can help engineers build systems that are more useful, secure, sustainable , and easier to manage over time</P>
             </section>
 
-            <section>
+            <section class="references">
             <h3>References</h3>
              <p>Holt, J(2021).<cite> System engineering demystified: A practitioner's handbook for developing complex systems using a model-based approach.</cite> Packt Publishing.</p>
              <p>National Aeronautics and Space Administration.(2017).<cite> NASA systems engineering handbook </cite>(NASA/SP-2016-6105 Rev.2)</p>
@@ -227,9 +322,16 @@
 
 
          <!-- Module 2.1 Blog Post Starts here -->
-           <article class="blog-post">
-             <header>
+           <article class="blog-post" id="module-2-1">
+
+            <header class="blog-header">
+               
+               <span class="module-label">
+                  module 2.1
+               </span>
+
                    <h2>Module 2.1 Blog Post: Human First</h2> 
+
              </header>
 
          <section>
@@ -312,7 +414,7 @@
          </section>
 
 
-         <section>
+         <section class="references">
             <h3>References</h3>
             
             <p>Budiu, R (2022, July 31).
@@ -362,9 +464,16 @@
 
 
          <!-- Module 2.2 Blog Post Starts here -->
-          <article class="blog-post">
-            <header>
+          <article class="blog-post" id="module-2-2">
+            
+             <header class="blog-header">
+               
+               <span class="module-label">
+                  module 2.2
+               </span>
+
                   <h2>Module 2.2 Blog Post: Support User thinking</h2>
+
             </header>
 
          <section>
@@ -390,6 +499,7 @@
          <figure>
             <img src="image/R.png" alt="multiple files uploaded"
             style="width:700px; height:400px">
+
          </figure>
       </section>
 
@@ -401,7 +511,7 @@
       <p>The GitHub workflow in this assignment provides a useful examples. Saving a document, committing changes, pushing a branch, and creating a pull request are different steps. Someone who is used to automatic cloud saving might assume that saving an HTML file makes it available to the instructor immediately.</p>
       <p>That expectation is  understandable, but it does not explain the full workflow. I will explain these steos through their results: saving updates the local files, committing records a version, pushing uploads the branch, and opening a pull request ask for review.</p>
       <p>This explanation connects the technical terms to the user's  goals. It also show why designers should not assume  thate everyone understood the system in the same way.</p> 
-   </sections>
+   </section>
 
    <section>
       <h3>Consistency helps People Build usefull habits</h3>
@@ -445,7 +555,7 @@
    </section>
 
 
- <section>
+    <section>
          <figure>
             <img src="image/amelie-mourichon-sv8oOQaUb-o-unsplash.jpg" alt="UX data visualization"
             style="width:700px; height:400px">
@@ -467,7 +577,7 @@
 
 
 
-<section>
+      <section>
        <h3>Conclusion</h3>
        <p>Usable digital systems support the way peopel think. Visible information reduces memeiory demands. Familiar structures support mental model, while consistent controls help people develop useful habits. Clear feedback explains results and support recovery.</p>
        <p>Tesler's Law reminds designers to consider where complexity should be handled. As a developer , I want to create syetems that help people focus on meaningful decisions instead of avoidable confusion. Good design should help users complete their  goals  and understand what they accomplished.</p>
@@ -475,7 +585,7 @@
 
 
 
-         <section>
+         <section class="references">
             <h3>References</h3>
             
    
@@ -505,15 +615,21 @@
 
 
 
-
-
       
 
          <!-- Module 3.1 Blog Post Starts here -->
 
-      <article class="blog-post">
-         <header>
+      <article class="blog-post" id="module-3-1">
+
+
+          <header class="blog-header">
+               
+               <span class="module-label">
+                  module 3.1
+               </span>
+
              <h2>Module 3.1 Blog Post: Design for Flow </h2>
+
          </header>
 
          <section>
@@ -571,7 +687,7 @@
 
          <section>
            <figure>
-             <img src="image/faizur-rehman-dJpupM4LiS4-unsplash.jpg" alt="UX data visualization"
+             <img src="image/creatvise-zrOBY-0hF-g-unsplash.jpg" alt="UX data visualization"
                style="width:700px; height:400px">
            </figure>
          </section>
@@ -591,7 +707,7 @@
 
          <section>
            <figure>
-             <img src="image/emily-bernal-v9vII5gV8Lw-unsplash.jpg" alt="UX data visualization"
+             <img src="image/ux-indonesia-pqzRfBhd9r0-unsplash.jpg" alt="UX data visualization"
                style="width:700px; height:400px">
            </figure>
          </section>
@@ -644,7 +760,7 @@
 
 
 
-          <section>
+          <section class="references">
          <h3>References</h3>
             
             <p>Harley, A. (2018, June 3).
@@ -687,9 +803,16 @@
 
          <!-- Module 3.2 Blog Post Starts here -->
          
-           <article class="blog-post">
-             <header>
+           <article class="blog-post" id="module-3-2">
+             
+             <header class="blog-header">
+               
+               <span class="module-label">
+                  module 3.2
+               </span>
+
                    <h2>Module 3.2 Blog Post: Interaction That matters</h2> 
+
              </header>
   
         <p>How timing, feedback,motion, and ethical choices shapesthe way we experience technology.</p> 
@@ -805,10 +928,7 @@
         <p>An address form should tell the user exactly what is missing instead of displaying  “Invalid input”. I appreciate websites that preserve information after an error, because retyping everything  is frustrating.</p>
         <p>Still , flexibility has limits. In cybersecurity , accepting unvalidated input can recreate serious risk . A secure design can be forgiving about presentation while validating, normalizing, and safely processing the underlying data.</p>
         <p>Good usability and security should support each other , not compete.</p>
-        </article>
-
-
-
+        </section>
 
          <section>
            <figure>
@@ -817,8 +937,6 @@
                style="width:700px; height:400px">
            </figure>
          </section>
-
-
 
 
         <section>
@@ -830,8 +948,6 @@
         </section>
 
 
-
-
          <section>
            <figure>
              <img
@@ -839,8 +955,6 @@
                style="width:700px; height:400px">
            </figure>
          </section>
-
-
 
 
        <section>
@@ -889,7 +1003,7 @@
       </section>
 
 
-<section>
+        <section class="references">
          <h3>References</h3>
             
             <p> Federal Trade commission,(2022).
@@ -916,17 +1030,14 @@
           
          </section>
 
-
-
-
-
         </article>
 
 
       </main>
 <!-- Page Footer  -->
       <footer class="article-footer">
-
+      <p>&copy; 2026 N zi ya Jacob &middot; Central Washington University</p>
+      <p><a href="#top">Back to to &uarr;</a></p>
       </footer>
    </body>
 </html>

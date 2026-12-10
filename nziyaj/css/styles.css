@@ -2,74 +2,307 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
-/* Global Styles */
+
+
+/*Global styles*/
+*,
+*::before,
+*::after {
+    box-sizing:border-box
+}
+
+/*Enable smooth scrolling between modules*/
 html {
     font-size: 16px;
-    color: #333;
-    font-family: Roboto, sans-serif;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
 }
+
+/*Set the background, font, and text color*/
+
 
 body {
-    background-color: #FFF;
-    margin: 1% auto;
-    width: 90%;
-    max-width: 57rem;
-    font-weight: 400;
+    margin: 0;
+    background-color: #f6f8f8;
+    color:#1f2933;
+    font-family: system-ui, sans-serif;
     font-size: 1rem;
-    line-height: 1.3;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
 }
 
-main {
 
-    margin-bottom:3rem;
+/*Header*/
+
+.blog-post > header {
+    background-color: #102b3a;
+    color: white;
+    padding: 32px 40px;
+    border-left: 6px solid #d5a54b
+}
+
+.page-header .tagline {
+    max-width: 44ch;
+    margin:1rem auto 0;
+    color: #cfe3e3;
+    font-size: 1.1rem;
+}
+
+.hero {
+    background: linear-gradient(
+        120deg
+        #102b3a,
+        #14666b
+    );
+    background-color: #023a2a; 
+    color: white;
+    padding: 110px 24px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: #dfa110;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing:2px;
+    text-transform: uppercase;
+    font-size: 20px;
 
 }
 
-h1 {
+/*explore my work button*/
+.hero-button {
+    display: inline-block;
+    background-color: white;
+    padding: 22px;
+    border: 1px solid #dce5e8;
+    border-radius: 12px;
+    text-decoration: 12px;
+    color: #102b3a;
+    box-shadow: 0.4px 12px rgba(0, 0, 0, 0.05);
+    transition:0.2s;
 
-font-family: Oswald, sans-serif;
-font-size:4rem;
+}
+
+/*Change color when the mouse moves over it*/
+.hero-button:hover {
+    background-color: #023a2a;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* coursework section(Control the width, Center the section, add space on both sides) */
+.module-index {
+    max-width: 1120px;
+    margin: 42px auto;
+    padding: 0 24px;
+}
+
+/* coursework heading */
+.module-index h2 {
+    font-size: 1.85rem;
+    color: #243746;
+    margin-bottom: 6px;
+}
+
+/* coursework description */
+.module-index p {
+    color: #243746;
+    margin-bottom: 20 px;
+}
+
+/* Module grid layout (activate CSS grid, Create three equal column, Space between cards)*/
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.module-card {
+    display: block;
+    background-color: white;
+    padding: 22px;
+    border: 1px solid #dce5e8;
+    border-radius: 12px;
+    text-decoration: 12px;
+    color: #102b3a;
+    box-shadow: 0.4px 12px rgba(0, 0, 0, 0.05);
+    transition:0.2s;
 
 }
 
-h2 {
-
-    font-family: Oswald, sans-serif;
-    font-size:2rem;
-
-}
-h3 {
-    font-size:1.5rem;
-    margin-bottom:.5rem;
+.module-card:hover {
+    background-color: #023a2a;
+    color: white;
+    transform: translateY(-3px);
 }
 
-ol {
-
-    margin-top:0;
-    padding-left:0;
-    list-style-type: none;
-    font-size:.875rem;
-
-}
-/* Design */
-.blog-hearder,
-.blog-content h2 {
-    background-color: #174a4c;
-    color:#FFF
-    padding: 1rem;
+.module-card span {
+    display:block;
+    color: #176b70;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
+.module-card strong {
+    display:block;
+    color: #102b3a;
+    font-size: 1.1rem;
+    margin top: 8px;
+
+}
+
+
+/*Create the yellow module number*/
+.module-label {
+    display: block;
+    color: #e9b44c;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+
+/*Create the white card with rounded corner*/
+.blog-post {
+    background-color: white;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.blog-header {
+    background: linear-gradient(
+        120deg,
+        #17484a,
+        #26787c
+    );
+    padding: 35px 24px;
+    border-bottom: 5px solid #e9b44c;
+
+}
+.blog-header h2 {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.blog-header h3 {
+    color: #17484a;
+    font-size: 26px;
+    font-weight: bold;
+    border-left: 5px solid #e9b44c;
+    padding-left: 15px;
+    margin-bottom: 30px;
+}
 
 .blog-content {
-    padding: 0 1rem;
+    padding: 35px 24px;
 
-img {
-    width: 100%   
-    max-width: 30rem;
-    height: auto;
-}     
+}
+
+.blog-content h4 {
+    color: #17484a;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 30px;
+    margin-bottom: 15px;
+
+}
+
+/* Design the paragraph*/
+.blog-content p {
+    color: #1f2937;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 24px;
 
 }
 
 
+
+/* Headings*/
+h1, h2, h3 {
+    font-family: sans-serif;
+    line-height:1.2;
+    letter-spacing: .01em;
+}
+
+/* COLOR*/
+.blog-post h2 {
+    background-color:rgb(2, 58, 42);
+    color: #ffffff;
+    padding: 1rem;
+
+}
+
+.blog-post {
+    padding: 0 1rem;
+}
+
+
+/*Include padding and borders un element sizes */
+* {
+    box-sizing: border-box;
+}
+
+/*Set condistent heading style*/
+
+a{
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+/*Set the default link color*/
+a{
+    color:#176b70
+}
+
+a:focus-visible {
+    outline: 3px #d5a54b
+}
+
+.references {
+    background-color: #e3edef;
+    padding: 30px 24px;
+}
+
+.references h3 {
+    color: #17484a;
+    font-size: 26px;
+    font-weight: bold;
+    border-left: 5px solid #e9b44c;
+    padding-left: 15px;
+    margin-bottom: 24px;
+}
+
+.references p {
+    color: #1f2937;
+    font-size: 26px;
+    line-height: 1.8;
+    padding-left: 30px;
+    text-indent: -30px;
+
+}
+
+.references a {
+    color: #17484a;
+    text-decoration: underline;
+}
+
+.references a:hover {
+    color: #26787c;
+}
