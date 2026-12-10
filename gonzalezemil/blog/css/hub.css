@@ -1,26 +1,20 @@
-/* ==========================================================================
-   Fonts
-   ========================================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap');
 
-/* ==========================================================================
-   Design tokens
-   ========================================================================== */
+
 :root {
-    --color-background: #14262b;
-    --color-text: #e8eef0;
-    --color-heading: #ffffff;
+    --color-background: #ffffff;
+    --color-text: #4b4a48;
+    --color-heading: #ff0000;
     --color-accent: #f2c94c;
-    --color-accent-secondary: #7fd4d4;
-    --color-border: #2f4a52;
+    --color-accent-secondary: #db9336;
+    --color-border: #000000;
 
     --font-heading: 'Oswald', sans-serif;
     --font-body: 'Roboto', Arial, sans-serif;
 }
 
-/* ==========================================================================
-   Global styles
-   ========================================================================== */
+
 *,
 *::before,
 *::after {
@@ -42,9 +36,7 @@ body {
     line-height: 1.6;
 }
 
-/* ==========================================================================
-   Typography
-   ========================================================================== */
+
 h1,
 h2 {
     font-family: var(--font-heading);
@@ -68,13 +60,9 @@ h2 {
     font-weight: 500;
 }
 
-p {
-    margin: 0 0 1rem;
-}
 
-/* ==========================================================================
-   Navigation buttons
-   ========================================================================== */
+
+
 nav ul {
     display: flex;
     flex-wrap: wrap;
@@ -109,9 +97,7 @@ nav a:focus-visible {
     outline-offset: 3px;
 }
 
-/* ==========================================================================
-   Footer
-   ========================================================================== */
+
 .page-footer {
     margin-top: 3rem;
     padding-top: 1rem;
@@ -119,9 +105,7 @@ nav a:focus-visible {
     font-size: 0.875rem;
 }
 
-/* ==========================================================================
-   Small screens
-   ========================================================================== */
+
 @media (max-width: 35rem) {
     nav ul {
         flex-direction: column;
@@ -132,15 +116,4 @@ nav a:focus-visible {
     }
 }
 
-/* ==========================================================================
-   Accessibility
-   ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
 
-    nav a {
-        transition: none;
-    }
-}

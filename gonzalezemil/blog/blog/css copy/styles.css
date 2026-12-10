@@ -3,24 +3,22 @@
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap');
 
-/* ==========================================================================
-   Design tokens (change colors and fonts here)
-   ========================================================================== */
+
 :root {
-    --color-background: #14262b;
-    --color-text: #e8eef0;
-    --color-heading: #ffffff;
+    --color-background: #ffffff;
+    --color-text: #4b4a48;
+    --color-heading: #ff0000;
     --color-accent: #f2c94c;
-    --color-accent-secondary: #7fd4d4;
-    --color-border: #2f4a52;
+    --color-accent-secondary: #db9336;
+    --color-border: #000000;
 
     --font-heading: 'Oswald', sans-serif;
     --font-body: 'Roboto', Arial, sans-serif;
 }
 
-/* ==========================================================================
+
    Global styles
-   ========================================================================== */
+
 *,
 *::before,
 *::after {
@@ -47,9 +45,9 @@ main {
     margin-bottom: 3rem;
 }
 
-/* ==========================================================================
+
    Typography
-   ========================================================================== */
+
 h1,
 h2,
 h3 {
@@ -82,24 +80,13 @@ h3 {
 }
 
 p {
-    margin: 0 0 1rem;
+    margin: 0 0 4rem;
 }
 
-/* ==========================================================================
-   Links and images
-   ========================================================================== */
+images
 a {
     color: var(--color-accent-secondary);
-    text-underline-offset: 0.2em;
-}
-
-a:hover {
-    color: var(--color-accent);
-}
-
-a:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
+    text-underline-offset: 0.10em;
 }
 
 img {
@@ -108,9 +95,7 @@ img {
     height: auto;
 }
 
-/* ==========================================================================
-   Lists
-   ========================================================================== */
+
 ol {
     margin-top: 0;
     padding-left: 0;
@@ -122,62 +107,3 @@ ol li {
     margin-bottom: 0.5rem;
 }
 
-/* ==========================================================================
-   Link boxes
-   ========================================================================== */
-.link-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 1rem;
-    margin: 1.5rem 0 3rem;
-    padding: 0;
-    list-style: none;
-}
-
-.link-grid li {
-    display: flex;
-}
-
-.link-grid a {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    background-color: #1c3238;
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
-    color: var(--color-text);
-    font-weight: 700;
-    text-decoration: none;
-    transition: border-color 0.2s, transform 0.2s;
-}
-
-.link-grid a::after {
-    content: '→';
-    color: var(--color-accent);
-}
-
-.link-grid a:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-    transform: translateY(-3px);
-}
-
-/* ==========================================================================
-   Accessibility
-   ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    .link-grid a {
-        transition: none;
-    }
-
-    .link-grid a:hover {
-        transform: none;
-    }
-}
