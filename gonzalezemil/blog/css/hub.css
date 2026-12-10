@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Fonts
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+    --color-background: #14262b;
+    --color-text: #e8eef0;
+    --color-heading: #ffffff;
+    --color-accent: #f2c94c;
+    --color-accent-secondary: #7fd4d4;
+    --color-border: #2f4a52;
+
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Roboto', Arial, sans-serif;
+}
+
+/* ==========================================================================
+   Global styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: min(90%, 57rem);
+    margin: 0 auto;
+    padding: 2rem 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+h1,
+h2 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+}
+
+h1 {
+    margin: 0 0 1.5rem;
+    color: var(--color-heading);
+    font-size: clamp(2.5rem, 7vw, 3.75rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+h2 {
+    margin: 3rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-accent);
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+/* ==========================================================================
+   Navigation buttons
+   ========================================================================== */
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: transparent;
+    border: 2px solid var(--color-accent-secondary);
+    border-radius: 0.5rem;
+    color: var(--color-accent-secondary);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+nav a:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-background);
+}
+
+nav a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.page-footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   Small screens
+   ========================================================================== */
+@media (max-width: 35rem) {
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav a {
+        display: block;
+    }
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    nav a {
+        transition: none;
+    }
+}
