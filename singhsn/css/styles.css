@@ -1,354 +1,181 @@
-/* Importing Fonts  */
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-
-/* Global Styles */
-*, *::before, *::after {
+/* Base styles and readable typography */
+* {
     box-sizing: border-box;
 }
 
-html {
-    font-size: 16px;
-    color: #333;
-    font-family: Roboto, sans-serif;
-    scroll-behavior: smooth;
-}
-
 body {
-    background-color: #fff;
-    margin: 1% auto;
-    width: 90%;
-    max-width: 57rem;
-    font-weight: 400;
-    font-size: 1rem;
-    line-height: 1.3;
-}
-
-main {
-    margin-bottom: 3rem;
-}
-
-h1 {
-    font-family: Oswald, sans-serif;
-    font-size: 4rem;
-}
-
-h2 {
-    font-family: Oswald, sans-serif;
-    font-size: 2rem;
-}
-
-h3 {
-    font-size: 1.5rem;
-    margin-bottom: .5rem;
-}
-
-ol {
-    margin-top: 0;
-    padding-left: 0;
-    list-style-type: none;
-    font-size: .875rem;
-}
-
-
-.page-header {
-    margin-bottom: 1.5rem;
-    padding-bottom: .75rem;
-    border-bottom: .125rem solid #244763;
-}
-
-.page-header h1 {
     margin: 0;
-}
-
-.page-footer {
-    border-top: 1px solid #d6dde2;
-    padding-top: .75rem;
-}
-
-article {
-    background-color: #fff;
-    border: 1px solid #d6dde2;
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
-}
-
-
-article > .article-header {
-    background-color: #244763;
-    color: #fff;
-    padding: 1rem;
-}
-
-article > .article-header h2 {
-    margin: 0;
-    color: inherit;
-    line-height: 1.3;
-}
-
-
-article > :not(.article-header) {
-    padding: 0 1rem;
-}
-
-article > h3 {
-    margin-top: 1.25rem;
-    margin-bottom: .5rem;
-}
-
-article > h4 {
-    margin-top: 1.35rem;
-    margin-bottom: .4rem;
-    font-size: 1.125rem;
-}
-
-article > h5 {
-    margin-top: 1rem;
-    margin-bottom: .4rem;
+    background-color: #f5f6f8;
+    color: #182338;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 1rem;
-}
-
-
-p, ul, ol, li, figcaption {
-    font-size: .875rem;
-    font-weight: 300;
     line-height: 1.65;
 }
 
-article > p {
-    margin-top: .65rem;
-    margin-bottom: .95rem;
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
-article > ul {
-    list-style-position: inside;
-    margin-top: .5rem;
-    margin-bottom: 1rem;
+/* Introduction */
+.intro {
+    padding: 4.5rem 0 3rem;
+    border-bottom: 1px solid #d5dae2;
 }
 
-article li {
-    margin-bottom: .35rem;
+.eyebrow {
+    margin: 0 0 0.8rem;
+    color: #365f98;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
 }
 
-
-article img {
-    display: block;
-    width: 100%;
-    max-width: 30rem;
-    height: auto;
+h1, h2, h3 {
+    line-height: 1.2;
 }
 
-article > figure {
-    margin: 1.25rem 0;
+h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+    letter-spacing: -0.045em;
 }
 
-article figcaption {
-    margin-top: .5rem;
-    color: #4b5963;
-    overflow-wrap: anywhere;
-}
-
-article > .article-footer {
-    margin-top: 1.5rem;
-    border-top: 1px solid #d6dde2;
-}
-
-.article-footer h3 {
-    margin-top: .75rem;
-    margin-bottom: .5rem;
-    font-size: 1.25rem;
-}
-
-.article-footer h4 {
-    margin-bottom: .4rem;
-    font-size: 1rem;
-}
-
-.article-footer p,
-.article-footer li {
-    overflow-wrap: anywhere;
-}
-
-a {
-    color: #155985;
-    text-underline-offset: .15rem;
-}
-
-a:hover {
-    color: #103e5d;
-}
-
-a:focus-visible {
-    outline: .1875rem solid #a65b00;
-    outline-offset: .1875rem;
-}
-
-@media (max-width: 38rem) {
-    body {
-        width: 94%;
-    }
-
-    h1 {
-        font-size: 3rem;
-    }
-
-    article > .article-header h2 {
-        font-size: 1.65rem;
-    }
-}
-
-/* 
-   Photo credit and source link appear in the page footer. */
-.page-header {
-    background-color: #142c43;
-    background-image: linear-gradient(90deg, rgba(12, 35, 56, .95), rgba(15, 45, 65, .78)),
-                      url('https://upload.wikimedia.org/wikipedia/commons/f/f6/Keyboard_Close_Up.jpg');
-    background-size: cover;
-    background-position: center;
-    border-bottom: .25rem solid #68b7cf;
-    border-radius: .25rem;
-    padding: 1rem;
-    color: #fff;
-}
-
-.header-flex {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.2rem;
-    flex-wrap: wrap;
-}
-
-.site-logo {
-    color: #fff;
-    font-family: Oswald, sans-serif;
-    font-size: 2rem;
-    font-weight: 600;
-    letter-spacing: .075rem;
-    line-height: 1.15;
-    white-space: nowrap;
-}
-
-.logo-accent { color: #98e7f2; }
-
-.site-nav {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: .3rem .65rem;
-}
-
-.site-nav a {
-    color: #fff;
-    display: inline-block;
-    font-size: .875rem;
-    font-weight: 500;
-    padding: .45rem .55rem;
-    text-decoration: none;
-    border-radius: .2rem;
-}
-
-.site-nav a:hover, .site-nav a:focus-visible {
-    color: #142c43;
-    background-color: #e6f5fa;
-}
-
-.module-3-2 > .image-bar {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-    gap: .9rem;
-    background: #173b54;
-    color: #fff;
-    margin: 1.25rem 1rem;
-    padding: 1rem;
-    border-radius: .25rem;
-}
-
-.module-3-2 .image-bar figure {
-    min-width: 0;
-    padding: .55rem;
+.intro-text {
+    max-width: 68ch;
     margin: 0;
-    background: #fff;
-    border-radius: .2rem;
+    color: #4a566a;
+    font-size: 1.1rem;
+}
+
+/* Portfolio heading and introduction */
+.portfolio {
+    padding: 2.75rem 0 3rem;
+}
+
+h2 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    letter-spacing: -0.035em;
+}
+
+.section-description {
+    max-width: 78ch;
+    margin: 0 0 1.8rem;
+    color: #4a566a;
+}
+
+/* Four assignment links, arranged as a responsive grid */
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.work-card {
     display: flex;
     flex-direction: column;
+    height: 100%;
+    padding: 1.4rem;
+    border: 1px solid #d5dae2;
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: #182338;
+    text-decoration: none;
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
-.module-3-2 .image-bar img {
-    display: block;
-    width: 100%;
-    max-width: 30rem;
-    height: 10.5rem;
-    object-fit: contain;
-    background: #f0f3f6;
-}
-
-.module-3-2 .image-bar figcaption {
-    margin: .6rem 0 0;
-    color: #263747;
-    font-weight: 300;
-    line-height: 1.5;
-}
-
-.module-3-2 .reduced-motion-description {
-    display: none;
-    font-size: .875rem;
-    color: #263747;
-    padding: .75rem;
-}
-
-.module-3-2 > .content-columns {
+.card-meta {
     display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-    padding: 0 1rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: #365f98;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
 }
 
-.module-3-2 .content-column {
-    flex: 1 1 0;
-    min-width: 0;
+.arrow {
+    font-size: 1.4rem;
+    line-height: 1;
 }
 
-.module-3-2 .content-column h4 {
-    font-size: 1.075rem;
-    color: #173b54;
-    margin: 1.4rem 0 .4rem;
-    line-height: 1.4;
+.work-card h3 {
+    margin: 0.8rem 0 0.55rem;
+    font-size: 1.35rem;
+    letter-spacing: -0.025em;
 }
 
-.module-3-2 .content-column p {
-    margin: .55rem 0 .85rem;
+.work-card p {
+    margin: 0 0 1.1rem;
+    color: #4a566a;
+    font-size: 0.97rem;
 }
 
-.module-3-2 .content-column ul {
-    padding-left: 1.15rem;
-    margin: .3rem 0 1rem;
+.card-action {
+    margin-top: auto;
+    color: #28568f;
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
-.module-3-2 .content-column li {
-    margin-bottom: .35rem;
+.work-card:hover {
+    border-color: #365f98;
+    background-color: #f9fbff;
+    box-shadow: 0 4px 14px rgba(24, 35, 56, 0.07);
 }
 
-.module-3-2 .article-footer p {
-    margin: .5rem 0 1rem;
+.work-card:focus-visible {
+    outline: 3px solid #28568f;
+    outline-offset: 4px;
 }
 
-@media (max-width: 46rem) {
-    .page-header .header-flex { align-items: flex-start; }
-    .site-nav { justify-content: flex-start; }
-    .module-3-2 > .content-columns { flex-direction: column; gap: 0; }
-    .module-3-2 > .image-bar { grid-template-columns: 1fr; }
-    .module-3-2 .image-bar img { height: auto; max-height: 15rem; }
+/* Footer */
+footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 1.2rem 0 2rem;
+    border-top: 1px solid #d5dae2;
+    color: #4a566a;
+    font-size: 0.85rem;
 }
 
-@media (min-width: 46.001rem) and (max-width: 60rem) {
-    .module-3-2 > .image-bar { gap: .5rem; }
+footer p {
+    margin: 0;
+}
+
+
+@media (max-width: 650px) {
+    .intro {
+        padding: 3rem 0 2rem;
+    }
+
+    .portfolio {
+        padding: 2rem 0;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .work-card {
+        padding: 1.2rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .module-3-2 .motion-demo { display: none; }
-    .module-3-2 .reduced-motion-description { display: block; }
+    .work-card {
+        transition: none;
+    }
 }
