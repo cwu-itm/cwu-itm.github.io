@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Price of Play | Karina Taylor</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            max-width: 1088px;
+            width: 90%;
+            margin: 24px auto;
+            background: radial-gradient(ellipse at top left, #204438, #101c21 75%) fixed;
+            color: #f5e6c7;
+            font: 16px/1.7 Arial, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, serif;
+            line-height: 1.2
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem)
+        }
+
+        header {
+            background: linear-gradient(110deg, #35231a, #59402a, #302218);
+            border: 1px solid #bc9257;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: inset 0 0 0 4px #302218
+        }
+
+        a {
+            color: inherit
+        }
+
+        button,
+        .button {
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 12px 18px;
+            min-height: 44px;
+            border: 1px solid #bc9257;
+            border-radius: 8px;
+            background: #075d36;
+            color: white;
+            text-decoration: none;
+            display: inline-block
+        }
+
+        button:not(:disabled):hover,
+        .button:hover {
+            background: #06482b
+        }
+
+        button:not(:disabled):active,
+        .button:active {
+            background: #043b23
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #eac78c;
+            outline-offset: 4px
+        }
+
+        :is(dialog, .game, .card) :focus-visible {
+            outline-color: #17382e
+        }
+
+        .wallet :focus-visible {
+            outline-color: #eac78c
+        }
+
+        button:disabled {
+            background: #4b5550;
+            cursor: not-allowed
+        }
+
+        .eyebrow {
+            font-size: .8rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: #eac78c
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px
+        }
+
+        .card {
+            background: linear-gradient(145deg, #fff7e6, #eee0c3);
+            color: #17382e;
+            border: 1px solid #bc9257;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: inset 0 0 0 4px #d4bd94
+        }
+
+        .card a {
+            color: #963b58;
+            font-weight: bold
+        }
+
+        .feature {
+            background: #075d36;
+            border: 1px solid #bc9257;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin: 28px 0
+        }
+
+        .feature h2 {
+            color: #ffd34e;
+            font-size: 2rem
+        }
+
+        dialog {
+            width: min(92vw, 440px);
+            max-height: 90vh;
+            overflow: auto;
+            background: #f5efe2;
+            color: #122723;
+            border: 2px solid #bc9257;
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center
+        }
+
+        dialog::backdrop {
+            background: #000b
+        }
+
+        dialog button {
+            display: block;
+            width: 100%;
+            margin: 10px 0
+        }
+
+        .cow {
+            width: 130px;
+            margin: auto
+        }
+
+        .cow svg {
+            width: 100%
+        }
+
+        .reward {
+            background: #ffd34e;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 2rem;
+            font-weight: bold
+        }
+
+        .game {
+            max-width: 480px;
+            margin: auto;
+            background: #f5efe2;
+            color: #122723;
+            padding: 20px;
+            border-radius: 16px
+        }
+
+        .wallet {
+            background: #075d36;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px
+        }
+
+        .balance {
+            font-size: 2.5rem;
+            color: #ffd34e;
+            font-weight: bold
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin: 16px 0
+        }
+
+        .tile {
+            font-size: clamp(1.25rem, 6vw, 1.75rem);
+            padding: 0;
+            aspect-ratio: 1
+        }
+
+        .tray {
+            background: #122723;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            min-height: 52px;
+            letter-spacing: 3px
+        }
+
+        .game button:not(.tile) {
+            margin: 5px 0;
+            width: 100%
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px
+        }
+
+        .feature button,
+        .wallet button {
+            border-color: #eac78c
+        }
+
+        footer {
+            border-top: 1px solid #bc9257;
+            margin-top: 40px;
+            padding: 20px 0
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        @media(max-width:700px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav><a href="../index.html">← Main portfolio</a></nav>
+    <header><strong>Karina Taylor</strong>
+        <div class="eyebrow">IT 312 | Design the Digital Environment</div>
+    </header>
+    <main>
+        <section id="landing">
+            <p class="eyebrow">An investigation into the economics of attention</p>
+            <h1>The Price of Play</h1>
+            <h2>When entertainment becomes labor, who actually gets paid?</h2>
+            <p>What began as an attempt to earn a little extra money by playing mobile games evolved into an
+                investigation of digital systems, persuasive design, and the economics of human attention. Before
+                exploring my findings, I invite you to experience a little of what inspired them.</p>
+            <section class="feature">
+                <div class="cow" id="heroCow"></div>
+                <h2>Cash Cow™</h2>
+                <p>Your time. Our money.</p><button id="revisit">Revisit the experience</button>
+                <p>Educational satire. No real money, advertising, or tracking.</p>
+            </section>
+            <h2 id="chaptersHeading" tabindex="-1">Behind the experience</h2>
+            <p id="lockStatus" role="status"></p>
+            <div class="grid" id="chapters"></div>
+            <div class="actions"><button id="reset">Reset entire experience</button></div>
+        </section>
+        <section class="game" id="game" hidden>
+            <h2 tabindex="-1">Cash Cow™</h2>
+            <p>All rewards are fictional.</p>
+            <div class="wallet">Displayed cash balance<div class="balance" id="cash"></div>
+                <div id="progress"></div><button id="withdraw">Withdraw cash</button>
+            </div>
+            <p>💎 <span id="diamonds"></span> diamonds · <span id="timer"></span></p>
+            <div class="board" id="board"></div>
+            <div class="tray" id="tray"></div>
+            <p id="status" role="status"></p>
+            <button id="recover">Recovery tool · 30 diamonds</button>
+            <button id="ad">Sponsored interruption · +30 diamonds</button>
+            <button id="exit">Exit simulation</button>
+        </section>
+        <section class="card" id="reveal" hidden>
+            <h2 tabindex="-1">Congratulations! You've successfully monetized yourself.</h2>
+            <div id="ledger"></div>
+            <h2>Actual compensation: $0.00</h2>
+            <p>You were never the customer. You were the resource.</p>
+            <p>Your time, attention, and mental energy have value. This fictional simulation does not establish the
+                actual payout behavior or intentions of any real application.</p>
+            <p>The recovery tool makes a sponsored interruption a way to keep playing. When the cash target
+                is nearly within reach, the game adds an eligibility requirement that sends players back to the ads.</p>
+            <h2>You played the game. Now let's examine the machinery.</h2>
+            <div class="actions">
+                <a class="button" href="https://www.figma.com/proto/5sIeKXpfytqcLRDqjZXTif/Design-Challenge-2---3?page-id=119%3A2&amp;node-id=128-2&amp;starting-point-node-id=128%3A2">Continue to Chapter I: The Machinery →</a>
+                <button id="back">Return to Design Challenges</button>
+                <button id="replay">Replay Cash Cow</button>
+            </div>
+        </section>
+    </main>
+    <footer>Built with curiosity. Revised with evidence. Maintained with dinner.<br>© Karina Taylor 2026</footer>
+    <dialog id="modal" aria-labelledby="modalTitle">
+        <div id="content"></div>
+    </dialog><noscript>
+        <p>This interactive experience requires JavaScript. Direct assignment links: <a
+                href="https://www.figma.com/proto/5sIeKXpfytqcLRDqjZXTif/Design-Challenge-2---3?page-id=119%3A2&amp;node-id=128-2&amp;starting-point-node-id=128%3A2">I</a> · <a
+                href="https://www.figma.com/proto/5sIeKXpfytqcLRDqjZXTif/Design-Challenge-2---3?page-id=71%3A2&amp;node-id=72-27&amp;starting-point-node-id=72%3A27">II</a> · <a
+                href="https://www.figma.com/proto/5sIeKXpfytqcLRDqjZXTif/Design-Challenge-2---3?node-id=64-2&amp;t=OAmFjWClKBJ3wnJ5-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=64%3A2">III</a></p>
+    </noscript>
+    <script src="experience.js"></script>
+</body>
+
+</html>
