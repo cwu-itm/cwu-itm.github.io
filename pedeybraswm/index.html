@@ -9,12 +9,24 @@
    <body>
 <!-- Page Header  -->
       <header class="page-header">
-         <h1>Matthew Pedey-Braswell's Portfolio</h1>
+         <h1>Portfolio</h1>
       </header>
+      <nav class="main-nav">
+    <div class="logo">Matthew Pedey-Braswell</div>
+    <ul>
+        <li><a href="#module-1-1">Module 1.1</a></li>
+        <li><a href="#module-1-2">Module 1.2</a></li>
+        <li><a href="#module-2-1">Module 2.1</a></li>
+        <li><a href="#module-2-2">Module 2.2</a></li>
+        <li><a href="#module-3-1">Module 3.1</a></li>
+        <li><a href="#module-3-2">Module 3.2</a></li>
+    </ul>
+</nav>
 <!-- Main Content Area  -->
-      <main>
+      <main class="content-columns">
+      <div class="content-column">   
          <!-- Module 1.1 Blog Post Starts Here-->
-         <article>
+         <article id="module-1-1">
             <header class="article-header">
                <h2>Module 1.1 Blog Post</h2>
             </header>
@@ -53,7 +65,7 @@ According to Holt (2021), a model-based approach enables systems engineers to cr
          </article>
 
          <!-- Module 1.2 Blog Post Starts here -->
-         <article>
+         <article id="module-1-2">
             <header class="article-header">
                <h2>Module 1.2 Blog Post</h2>
             </header>
@@ -108,7 +120,7 @@ According to Holt (2021), a model-based approach enables systems engineers to cr
              </footer>
          </article>
          <!-- Module 2.1 Blog Post Starts here -->
-         <article>
+         <article id="module-2-1">
             <header class="article-header">
                <h2>Module 2.1 Blog Post</h2>
             </header>
@@ -153,8 +165,10 @@ When these three factors shape system design, software ceases to be an obstacle 
                 </ol> 
              </footer>
          </article>
+         </div>
+         <div class="content-column">
          <!-- Module 2.2 Blog Post Starts here -->
-          <article>
+          <article id="module-2-2">
             <header class="article-header">
                <h2>Module 2.2 Blog Post</h2>
             </header>
@@ -198,7 +212,7 @@ When these three factors shape system design, software ceases to be an obstacle 
          <!-- Module 2.3 Blog Post Starts here -->
 
          <!-- Module 3.1 Blog Post Starts here -->
-         <article>
+         <article id="module-3-1">
             <header class="article-header">
                <h2>Module 3.1 Blog Post</h2>
             </header>
@@ -233,18 +247,29 @@ When these three factors shape system design, software ceases to be an obstacle 
              </footer>
          </article>
          <!-- Module 3.2 Blog Post Starts here -->
-         <article>
+         <article id="module-3-2">
             <header class="article-header">
                <h2>Module 3.2 Blog Post</h2>
             </header>
             <h3>Designing for User Experience: Timing, Motion, and Error Prevention</h3>
             <p>Every time you press a button, swipe a card, or confirm your choice on an irreversible action on a website, you are having an unspoken conversation with a digital product. When that conversation feels effortless due to the speed and simplicity of the actions involved, we rarely notice the design decisions sustaining it. When it breaks down through poor feedback, janky animations, or friction, you can feel it immediately as frustration, anxiety, manipulation, or often in my case, impatience. Thoughtful interaction design is far more than visual polish; it is the behavioral architecture that governs how human attention, memory, and agency are treated. By intentionally calibrating feedback timing, purposeful motion, and compassionate error prevention, designers can create interfaces that are not only usable and memorable, but fundamentally ethical.</p>
+         <div class="image-bar">   
+            <img src="images/usability.jpg" alt="Image of two people conducting usability study.">
             <h3>The Psychology of Speed and Responsiveness</h3>
             <p>Human perception operates on strict biological timelines, and ignoring those thresholds quickly erodes user trust. In Designing with the Mind in Mind, it explains that human perceptual, cognitive, and motor systems have concrete timing limits: events occurring within 0.1 seconds feel instantaneous and directly caused by the user, while delays extending past one second disrupt the user’s train of thought (Jeff Johnson, 2020). When an interface fails to acknowledge an input within that window, users are left wondering whether their tap registered, often leading to repeated clicks, duplicate submissions, or abandonment.</p>
+            <img src="images/loading.jpeg" alt="Image of a person using a laptop impatiently as it loads slowly.">
             <p>This perceptual boundary aligns with the Doherty Threshold, which is defined in Laws of UX as the principle that productivity soars when a computer and its users interact at a pace (under 400 milliseconds) that ensures neither has to wait on the other. Jakob Nielsen likewise highlights that keeping interactions below 0.1 seconds preserves the feeling of direct manipulation, while keeping page and state transitions under one second helps people stay anchored to their current mental task (Nielsen, 2009). In my own experience managing online retail checkouts and cloud document workflows, the difference between an immediate state transition and a multi-second frozen screen is the difference between flow and panic. When a payment or save control immediately shifts into a clear active state upon click, my nervous system relaxes because the system has acknowledged my action. Conversely, when a form or banking interface freezes without immediate visual feedback, my first instinct is to worry that I have accidentally triggered a duplicate action.</p>
             <h3>Intentional Motion and Emotional Memory</h3>
             <p>When computational delays cannot be fully removed, motion and progressive feedback bridge the gap between human impatience and system processing. Designing with the Mind in Mind emphasizes that systems should keep users informed during longer operations using busy indicators, progress bars, and optimistic UI updates so that waiting feels predictable rather than open-ended (Johnson, 2020). Motion, when anchored to spatial logic, also preserves context. Instead of jarring screen cuts that force the brain to reorient itself from scratch, smooth transitions show where elements come from and where they go, reducing cognitive load.</p>
             <p>Just as importantly, the emotional tone of these interactions shapes how users remember the entire product long after closing the app. According to the Peak–End Rule, people judge an experience largely based on how they felt at its most intense point (the peak) and at its conclusion (the end), rather than the sum or average of every moment (Yablonski, 2020). The most extreme moments are what bring the most importance to humans and how they function cognitively and remember an experience. Consider publishing or messaging workflows where sending a batch of work to many recipients carries high stakes and stress—a classic emotional peak of anxiety. Pairing a clear pre-send verification prompt with a calm, reassuring confirmation state once the task finishes transforms a tense moment into a confident ending. In contrast, interfaces that end tasks with abrupt, cryptic error codes or ambiguous blank screens leave users with a lingering sense of unease, even when the earlier steps worked smoothly.</p>
+            <h3>Error Prevention and Cognitive Load</h3>
+            <p>If timing and motion shape how an interface feels in the moment, then error prevention determines whether the user feels respected or blamed when something goes wrong. Human memory is fragile in the short term and can be easily disrupted by interruptions or competing visual stimuli (Johnson, 2020). Postel’s Law, which is the principle of being liberal in what you accept and conservative in what you send, reminds designers to anticipate diverse, imperfect human inputs rather than punishing users for minor formatting deviations (Yablonski, 2020).</p>
+            <p>For example, forcing users to type phone numbers with exact punctuation, wiping out an entire form because a single field failed validation, or placing a destructive action right next to a routine save control treats a normal occurrence of human fallibility as user incompetence. Rather than punishing or lecturing the user after a mistake occurs, the system anticipates predictable lapses in attention and builds a forgiving safety net directly into the interaction pattern.</p>
+            <img src="images/error prevention.png" alt="Image of someone being prompted with a warning before they delete a major file.">
+         </div>   
+            <h3>The Ethics of Persuasive Design</h3>
+            <p>As important as timing, motion, and friction are for helping users, those exact same mechanisms can be weaponized to manipulate them. When persuasive design crosses the line from guiding user intent to exploiting user autonomy and choices, it enters the territory of deceptive patterns. Deceptive patterns which are sometimes called dark patterns are design choices that steer users toward business outcomes at the user’s expense through misdirection, emotional shaming, or obstructive friction (Maria Rosala, 2023).</p>
+            <p>Ethical design does not mean eliminating all friction though. It means using friction for the users instead of against them. Adding a clear confirmation step before permanently deleting data, offering transparent cancellation paths, or providing gentle usage visibility helps users stay in charge of their time and choices (Rosala, 2023).</p>
             <h3>Conclusion</h3>
             <p>Interaction patterns are never neutral. Every millisecond of response time, every animated transition, and every validation rule reflects a value judgment about how much we respect the person on the other side of the screen. By honoring human perceptual limits through the Doherty Threshold, shaping emotionally resonant conclusions with the Peak–End Rule, and accommodating real-world human imperfection via Postel’s Law, designers can build digital products that feel calm, capable, and trustworthy. Ultimately, the highest standard of user experience is not measured by how long we can keep users clicking, but by how empowered, respected, and in control they feel when they step away.</p>
             <footer class="article-footer">
@@ -257,6 +282,7 @@ When these three factors shape system design, software ceases to be an obstacle 
                   </ol> 
              </footer>
          </article>
+         </div>
       </main>
 <!-- Page Footer  -->
       <footer class="page-footer">
