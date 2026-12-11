@@ -1,1963 +1,282 @@
-<!DOCTYPE html>
-<html lang="en">
-   <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <link href="css/styles.css" rel="stylesheet">
-      <title>Lorenzo Foy | Portfolio</title>
-   </head>
-   <body>
-<!-- Page Header  -->
-      <header class="page-header">
-         <h1>Portfolio</h1>
-      </header>
-<!-- Main Content Area  -->
-      <main>
-         <!-- Module 1.1 Blog Post Starts Here-->
-         <article>
-            <header class="article-header">
-               <h2>Module 1.1 Blog Post</h2>
-            </header>
-            
-               </Title><h3> Systems Thinking and Why it Matters </h3>
-            <p>Before learning about systems thinking, it was easy for me to think about a system as a group of separate parts. For example, when I think about an IT system, I might normally think about computers, software, networks, databases, and users as different things. Systems thinking takes a different approach. Instead of looking at each part by itself, it focuses on how those parts are connected and how they affect each other.
-            This makes a lot of sense when looking at technology because problems usually do not stay in one area. A change to one part of an IT system can affect several other parts. For example, a company might install a new software application because it seems like a good solution to a business problem. The application itself might work perfectly, but it could still create problems if it does not work with the company’s existing systems. Employees might also need training, the IT department might need to change how the system is supported, and the security team might have new concerns about how information is stored. </p>
+<!doctype html>
+<html lang="en-US">
 
-            <p>This is one of the main reasons I think systems thinking is useful. It encourages people to look at the bigger picture before deciding that they have found the solution. Southern New Hampshire University explains systems thinking as a way of looking at how different parts of a system work together rather than treating each part as completely separate (Southern New Hampshire University, n.d.). In an IT environment, that kind of thinking can help prevent problems that might not be obvious at first</p>
-
-            <h3>Looking at the System as a Whole</h3>
-
-            <p>One of the main ideas I took from Jon Holt’s discussion of Systems Engineering is that the individual parts of a system do not always tell us everything we need to know. The relationships between those parts are also important. Holt explains that systems are better understood by looking at their components in the context of their relationships with other components and systems (Holt, n.d.). I think this is especially relevant to IT because almost everything is connected in some way. A business might have a database that connects to an application, which connects to a network, which connects employees to the application. There may also be cloud services, security systems, and outside vendors involved. If something changes in one area, there is a chance that another area will be affected. </p>
-
-            <p>A good example would be a company replacing its employee management software. At first, the project might seem simple: choose the new software, install it, and teach employees how to use it. However, there is a lot more to consider. The new system may need to connect to payroll. Human resources may need certain information from it. Managers may need access to employee reports. Employees may need to update their own information. IT has to maintain the system, and the security team has to make sure sensitive information is protected.</p>
-
-            <p> If the company only focuses on installing the software, it could miss some of these connections. The software could technically work while the overall project still causes problems. Systems thinking helps prevent that kind of narrow thinking by encouraging people to consider the entire system and the relationships within it. </p>
-
-            <h3>Complexity in Systems Engineering</h3>
-
-            <p>Another idea that stood out to me from Holt’s book is the role of complexity. Modern systems can become complicated very quickly, especially when more components and relationships are added. Holt discusses complexity as one of the major challenges in Systems Engineering and also connects it with communication and understanding (Holt, n.d.). </p>
-
- <p>Another idea that stood out to me from Holt’s book is the role of complexity. Modern systems can become complicated very quickly, especially when more components and relationships are added. Holt discusses complexity as one of the major challenges in Systems Engineering and also connects it with communication and understanding (Holt, n.d.). </p>
-
- Not all complexity comes from the same place. Some complexity is simply part of the system. A large company, for example, may naturally have many employees, departments, applications, databases, and business processes. It would be unrealistic to expect that system to be simple. However, organizations can also create unnecessary complexity through poor processes, disconnected systems, or unclear communication. 
-</p>
-
-<p> This is where systems thinking can be helpful. Instead of seeing complexity as one giant problem, a team can start breaking down the relationships that are creating the problem. They can ask questions such as: What depends on this system? Who uses it? What information goes into it? Where does that information go afterward? What could happen if something changes?  These questions may seem simple, but they can reveal problems that might otherwise be overlooked. The Systems Thinker also emphasizes looking at relationships and patterns rather than only focusing on individual problems (The Systems Thinker, n.d.). That approach can be useful when a problem keeps coming back even after people have tried to fix it. </p>
-
-<h3>The Importance of Communication</h3>
-
-<p>Systems are not only difficult because of technology. People are another major part of the equation. Different people involved in a project can have completely different ideas about what the system should do. This can make communication a major challenge. </p>
-
-<p>For example, a software developer might be focused on making sure an application works correctly. A manager might be more concerned with the budget and whether the project will be completed on time. A customer might care about whether the application is easy to use. A security professional might be focused on protecting the company’s information. All of these concerns are valid, but they are not the same. </p>
-
-<p>Holt discusses complexity, communication, and understanding as closely connected problems in Systems Engineering (Holt, n.d.). That connection makes sense because a complicated system is harder to explain, and poor communication can make it even harder for people to understand what is actually happening. </p>
-
-<p>This is one area where systems thinking can change the way a team approaches a project. Instead of assuming that everyone sees the system the same way, the team can recognize that each stakeholder has a different perspective. Understanding those perspectives can help the team communicate more clearly and make better decisions. </p>
-
-<h3>What Is Model-Based Systems Engineering?</h3>
-
-<p>Systems thinking helps us understand a system, but there is still a question of how to communicate all of that information. This is where Model-Based Systems Engineering, or MBSE, comes in. </p>
-
-<p>Holt explains that traditional Systems Engineering relies heavily on documents to hold information about a system. MBSE moves more of that information into a model that represents the system (Holt, n.d.). The model is not supposed to contain every single detail. Instead, it is an abstraction that contains the information that is useful for understanding and developing the system. </p>
-
-<p>I think this idea is easier to understand when thinking about a map. A map does not show every single detail that exists in the real world. It leaves out things that are not important for the purpose of the map. If you are using a map to find a restaurant, you probably do not need to know every tree or building along the road. You need the information that helps you get where you are going. </p>
-
-<p>An MBSE model works in a similar way. It provides a representation of the system that focuses on the information people actually need. This can make a complicated system easier to understand without having to read through a huge collection of separate documents. </p>
-
-<h3>Models and Different Views</h3>
-
-<p>> One thing I found interesting about MBSE is the idea of having different views of the same model. Different stakeholders do not necessarily need the same information. A developer may need technical information, while an executive may be more interested in cost, risk, and overall project status. </p>
-
-<p>> Holt explains that views should have a particular stakeholder, purpose, and set of relevant information. The different views also need to remain consistent with each other (Holt, n.d.). This is important because simply having a bunch of diagrams does not automatically mean an organization has a useful model. </p>
-
-<p> For example, imagine a company has one diagram showing how information moves through an application and another showing the different components of the system. If the two diagrams contradict each other, they are not helping the team very much. A useful model should keep those different views connected so that everyone is working from the same understanding of the system. </p>
-
-<p>This is where the idea of a model acting as a type of “single source of truth” becomes useful. Instead of different teams keeping their own versions of information, the model can provide a shared representation of the system. That could reduce confusion when changes are made because the team has a central place to understand how those changes affect the rest of the system. </p>
-
-<h3>Structure and Behavior</h3>
-
-<p>Holt also explains that a system model can be looked at from two important perspectives: structure and behavior. Structure is basically about what the system is made of and how the different elements are connected. Behavior is about how the system works, including the order of events and the conditions under which something happens (Holt, n.d.). </p>
-
-<p>Both are important. Knowing what components are in a system does not necessarily explain what the system actually does. Going back to the online shopping example, the structure might include customers, a website, a payment system, an inventory database, and a shipping service. The behavior would explain what happens when a customer places an order. The system needs to process the payment, update inventory, create the order, and eventually send the information to shipping. </p>
-
-<p>Looking at both structure and behavior gives the team a better understanding of how the system actually operates. It can also make it easier to identify what might happen if one part of the system changes. </p>
-
-<h3>Applying Systems Thinking and MBSE to IT</h3>
-
-<p>> I can see systems thinking being useful in almost every area of IT. IT projects rarely involve one piece of technology by itself. There are usually people, processes, hardware, software, security requirements, and business goals involved. </p>
-
-<p>Consider a company moving some of its systems to the cloud. It would be easy to focus only on the technical side of the migration. However, the company also needs to think about employees, security, costs, data, existing applications, compliance requirements, and how the change will affect customers. </p>
-
-<p>A systems-thinking approach would encourage the project team to look at all of these connections before making the change. MBSE could then help represent those relationships in a model. The team could use a variety of views to show technical components, system relationships, requirements, and other information that different stakeholders need. </p>
-
-<p>This could be especially useful when a project becomes complicated. Instead of relying on one person to remember how everything fits together, the model can provide a shared representation of the system. It can also give the team a better chance of identifying problems before they become expensive to fix.</p>
-
-<h3>Some Challenges With MBSE</h3>
-
-<p>Even though MBSE has some clear advantages, I do not think it should be treated as a magic solution. Creating a useful model takes time, and people need to understand how to use it. If a model is not maintained, it can become outdated and stop representing the actual system. </p>
-
-<p>Another challenge is that a model is still a simplified version of reality. It cannot contain every possible detail. Holt points out that models can leave out relevant information because they are abstractions of the real system (Holt, n.d.). This means that teams still need to think carefully about what information belongs in the model and make sure the model serves its intended purpose. </p>
-
-<p>There can also be resistance to changing the way people work. Someone who has spent years using traditional documents may not immediately see why a model-based approach is better. Organizations may need to provide training and give people time to become comfortable with new processes and tools. </p>
-
-<h3>Conclusion</h3>
-
-<p>After looking at systems thinking and MBSE, I see them as two ideas that work well together. Systems thinking is more about the way we approach a problem. It encourages us to step back, look at the bigger picture, and understand how different parts of a system affect one another. MBSE provides a more structured way to capture and communicate that understanding. </p>
-
-<p>The biggest takeaway for me is that an IT system is rarely just about technology. There are people, processes, requirements, business goals, and other systems involved. Ignoring one of those areas can create problems somewhere else. Looking at the whole system gives teams a better chance of understanding those connections. </p>
-
-<p>Overall, systems thinking gives us a better way to approach complex problems, while MBSE gives us a way to organize and communicate what we learn about those problems. For people working in IT, I think both ideas are valuable because technology continues to become more connected and complicated. Being able to understand those connections, communicate them clearly, and consider the effects of changes before they happen can make a big difference in whether a technology project succeeds.</p>
-
-
-            <h3>Offal Tofu Cred Green Juice</h3>
-            <p>Microdosing portland banh mi bitters, pitchfork ethical selvage plaid keytar jianbing kickstarter cronut. Truffaut schlitz ennui, migas aesthetic letterpress la croix. Health goth 8-bit microdosing, cronut offal gluten-free tbh cornhole swag YOLO vape man bun godard. Pitchfork semiotics hella salvia kickstarter jean shorts. Air plant thundercats kombucha gentrify portland.</p>
-            <h3>Blue Roof Pour-Over Man Bun</h3>
-            <p>Yuccie mukbang pickled activated charcoal. PBR&B selfies DSA mustache authentic. Gochujang kombucha big mood retro, you probably haven't heard of them +1 lomo. Tbh pour-over yr viral gorpcore poutine four dollar toast. Bicycle rights man bun try-hard, mlkshk roof party occupy succulents taxidermy kogi enamel pin brunch paleo poutine yr. Blue bottle street art waistcoat typewriter yr hot chicken polaroid helvetica pitchfork.</p>
-            <ul>
-               <li>Neutra umami slow-carb vegan dreamcatcher.</li>
-               <li>Tacos cornhole humblebrag ethical.</li>
-               <li>DSA santo big mood organic charcoal bitters.</li>
-               <li>Hot chicken pitchfork poutine.</li>
-            </ul>
-            <h3>Mlkshk Stumptown Hot Chicken</h3>
-            <p>Next level gluten-free whatever, tacos activated charcoal bitters woke. Mlkshk photo booth bicycle rights paleo, butcher DIY ugh mukbang bespoke occupy affogato jawn adaptogen artisan tofu. Tbh gentrify you probably haven't heard of them neutra umami slow-carb vegan dreamcatcher waistcoat. Tacos cornhole humblebrag ethical austin neutra plaid. Sustainable gatekeep ugh locavore deep v, palo santo stumptown skateboard big mood organic lumbersexual mustache cornhole hot chicken. Gluten-free artisan cliche mumblecore af, edison bulb meditation messenger bag.</p>
-            <footer class="article-footer">
-                <h3>Sources:</h3>
-                <ol><footer class="article-footer"> <h3>Sources:</h3> <ol> <li> Holt, J. (n.d.). <em>Systems engineering demystified</em> (2nd ed.). </li> <li> Southern New Hampshire University. (n.d.). <em>What is systems thinking?</em> https://www.snhu.edu/about-us/newsroom/business/what-is-systems-thinking </li> <li> The Systems Thinker. (n.d.). <em>Systems methodology.</em> https://thesystemsthinker.com/systems-methodology/ </li> </ol> </footer>
-                    <li>Sherugar, S., & Budiu, R. (2016, August 21). <em>Direct manipulation: Definition</em>. Nielsen Norman Group. Retrieved March 19, 2025 from <a href="https://www.nngroup.com/articles/direct-manipulation/">https://www.nngroup.com/articles/direct-manipulation/</a></li>
-                    </ol>
-            </footer>
-         </article>
-
-         <!-- Module 1.2 Blog Post Starts here -->
-          <article>
-            <header class="article-header">
-               <h2>Module 1.2 Blog Post</h2>
-            </header>
-
-            </Title><h3> Life Cycle of Systems </h3>
-
-
-            <p>When I think about developing a new system, I usually think about what the finished product should do. But getting to that point takes a lot of planning. Teams need to understand what people need, figure out how the system should work, test it, and fix problems along the way. Without a good plan, a project can easily get off track.This is where systems engineering life cycle models come in. They give teams a way to organize the work needed to develop a system. Three common models are linear, iterative, and incremental. They all have the same general goal, but they approach development differently.</p>
-
-            <p>After reading Holt and Perry (2019) and looking at information from the Systems Engineering Body of Knowledge (SEBoK) and NASA, I found that the biggest difference between these models is how they handle changes and deliver results. Some projects benefit from following a set plan, while others need more room for testing and improvements. Understanding these differences can help teams choose an approach that makes sense for their project.</p>
-
-<h3>What Is a Systems Engineering Life Cycle Model?</h3>
-      
-
-<p>A life cycle model describes the stages a system goes through, from the original idea to development, testing, use, and eventually replacement or retirement. The exact steps depend on the type of system being developed, but the purpose is to give the team a plan to follow.
-
-SEBoK (n.d.) explains that different life cycle models organize systems engineering work in different ways. The model a team chooses can affect how it manages requirements, schedules work, handles risks, and communicates with stakeholders.</p>
-
-<p>For example, developing a basic computer application is very different from designing an aircraft or a large transportation system. A smaller project might have clear requirements from the beginning. A larger project could involve more uncertainty, more people, and technology that takes time to understand.
-
-That is why I don't think there is one model that works for every project. Teams need to look at what they are building, how much they already know, and whether they expect things to change. The linear, iterative, and incremental models each offer a different way to manage the process.</p>
-
-<h3>The Linear Life Cycle Model</h3>
-
-<p>The linear model follows a set order. The team completes one stage before moving on to the next. The Waterfall model is a familiar example of this approach.
-
-A project might start with gathering requirements, move into design, continue through development, and finish with testing and delivery. The idea is to figure out what needs to be done early and then follow the plan as the project moves forward.</p>
-
-<p>One thing I like about this model is how organized it is. Everyone knows what stage the project is in and what needs to happen next. It can also make it easier to set deadlines, assign responsibilities, and track progress. According to Holt and Perry (2019), a linear approach can be useful when requirements are clear and unlikely to change.
-
-For example, imagine a company needs to replace its old computers with newer models. The IT department already knows what equipment it needs, what software must be installed, and when the replacement needs to happen. Since most of the details are settled ahead of time, the team can make a plan and work through it step by step.</p>
-
-<p>The problem is that not every project goes according to plan. If the team discovers a major issue late in development, going back to an earlier stage can take extra time and money. The same thing can happen when users change their minds or realize they need features that were not included in the original requirements.
-
-Another downside is that users might not get to work with the finished system until near the end. If something important was misunderstood at the beginning, the team may not discover it until a lot of work has already been completed.
-
-I think the linear model makes the most sense when the project is fairly predictable. It gives everyone a clear direction, but it can be frustrating when the team needs to make major changes along the way.</p>
-
-<h3>The Iterative Life Cycle Model</h3>
-
-<p>The iterative model works differently because the team develops and improves the system through repeated cycles. Instead of expecting the first version to be perfect, the team builds a version, tests it, gets feedback, and makes improvements.
-
-Holt and Perry (2019) discuss iterative approaches as a way to work through system development in repeated cycles. This can be especially useful when a project is complicated or when the team expects to learn more as development continues.</p>
-
-<p>Think about a company creating a new application for its employees. The team might start with a basic version that lets employees log in and view a dashboard. After people try it, the team might find that the layout is confusing or that certain features are missing. It can use that feedback to improve the next version.
-
-One benefit of this approach is that problems can be found earlier. The team doesn't have to wait until the entire project is finished to find out that something isn't working. Testing different versions also gives users a chance to share their opinions while there is still time to make changes.</p>
-
-<p>NASA's Systems Engineering Handbook (2016) discusses the importance of evaluating systems and checking whether they meet their requirements throughout development. Repeated testing and review can help teams catch problems before they become more expensive to fix.
-
-However, the iterative model still needs boundaries. If the team keeps changing the system every time someone suggests a new idea, the project could take much longer than expected. It can also become difficult to decide when the product is ready to release. Teams need to keep track of requirements and decide which changes are actually necessary.</p>
-
-<p>I see this model as a good option when a team has a general idea of what it wants to build but needs time to figure out the details. Instead of trying to predict every problem in advance, the team can learn from testing and use that information to improve the result.</p>
-
-<h3>The Incremental ModelLife Cycle </h3>
-
-<p>The incremental model also involves developing a system in stages, but it focuses on delivering different portions of the system over time. Each new increment adds more functionality until the system reaches its intended level of completion.
-
-For example, imagine a college is creating a new website for students. The first release might let students check their class schedules. A later release could add tuition payments, followed by features for financial aid and appointment scheduling. Students could start using the schedule feature without having to wait for every other part of the website to be finished.</p>
-
-<p>Holt and Perry (2019) explain that an incremental approach can work well when a system's requirements can be divided into smaller parts and some of those parts are needed before the whole system is complete.
-
-The biggest advantage is that users can get something useful earlier. This can be especially helpful for larger projects that might take months or years to finish. The team can focus on the most important features first and add the rest over time.
-
-Breaking a project into smaller deliveries can also make the workload easier to manage. Instead of trying to build everything at once, the team can focus on one group of features at a time.</p>
-
-<p>Of course, this approach has its own challenges. Some systems are too connected to be divided into separate parts easily. If the team doesn't plan carefully, the different pieces might not work well together. The team also has to decide which features should be delivered first and make sure each new release fits with what already exists.
-
-For me, the incremental model makes sense when a system can be divided into useful parts. It is especially helpful when people need some of the system's features right away rather than waiting for the entire project to be completed.</p>
-
-<h3>How the Three Models Compare</h3>
-
-<p>The main difference between these models is how they organize development and deal with change.
-
-The linear model follows a planned sequence. It works well when the requirements are already understood and the team doesn't expect many changes. The downside is that going back to make major changes can be difficult.
-
-The iterative model focuses on improving the system through repeated cycles. It gives the team more chances to test its work and learn from feedback. However, the team needs to control changes so the project doesn't drag on.</p>
-
-<p>The incremental model focuses on delivering separate portions of the system over time. Users can start using important features before everything is finished, but the team needs to make sure the different portions work together.
-
-These models can also be combined. For example, a team could release a basic version of an application, improve it based on feedback, and then add more features in later releases. That would involve both iterative and incremental development.
-
-SEBoK (n.d.) describes different life cycle models as options that can be selected based on a project's needs. This is an important point because the best choice depends on the situation. A model that works well for a small, predictable project might not be the best choice for a large system with changing requirements.</p>
-
-<h3>Where Model-Based Systems Engineering Fits In</h3>
-
-<p>Another important topic is Model-Based Systems Engineering, usually called MBSE. MBSE uses models to help teams understand, design, and manage systems. Instead of relying only on separate documents, teams can use models to show system components, requirements, connections, and how different parts affect one another.
-
-Holt and Perry (2019) discuss how modeling supports systems engineering. Models can help teams keep track of requirements and understand how design decisions affect the system as a whole.
-
-MBSE can be used with any of the three life cycle models. In a linear project, models can help the team plan and document the design before development moves forward. In an iterative project, the team can update its models as it tests and improves the system. In an incremental project, models can show how each new feature fits into the larger design.</p>
-
-<p>For example, an IT department planning a new computer network could use models to show how devices connect, where security controls are needed, and how information moves through the network. If the company adds another office or changes its security requirements, those models can help the team figure out what else needs to change.
-
-MBSE doesn't automatically make a project successful, though. The models still need to be accurate and kept up to date. Team members also need to understand how to use them. If the models are outdated or don't reflect the real system, they can create more confusion instead of helping.
-
-I think MBSE is useful because it gives teams another way to understand complicated systems. The life cycle model provides the general plan for development, while MBSE helps the team represent the system and understand how its parts fit together.</p>
-
-<h3>Choosing the Right Model</h3>
-
-<p>So how does a team decide which model to use? It starts with understanding the project.
-
-If the requirements are clear and the work is predictable, a linear model might be the simplest choice. If the team expects to learn from testing and make improvements along the way, an iterative model could work better. If users need important features before the whole system is finished, an incremental model might be the better option.
-
-Teams also need to think about the project's cost, schedule, complexity, and risks. A flexible approach can be helpful when requirements are uncertain, but it still needs planning. On the other hand, a structured approach can keep a predictable project organized, but it shouldn't prevent the team from addressing serious problems.</p>
-
-<p>NASA (2016) emphasizes the importance of managing requirements, evaluating performance, and addressing technical risks throughout systems engineering. Those responsibilities matter no matter which model a team chooses. Following a process is helpful, but the team still needs to check that the system does what it is supposed to do.
-
-I think the most important thing is to avoid choosing a model just because it is familiar. Teams should consider what they are building, who will use it, and what challenges they are likely to face. That makes it easier to choose a process that actually helps the project instead of creating unnecessary work.</p>
-
-<h3>Conclusion</h3>
-
-<p>The linear, iterative, and incremental models all provide ways to organize systems engineering, but they handle development differently. The linear model follows a set sequence, the iterative model improves the system through repeated cycles, and the incremental model delivers separate portions of the system over time.
-
-What stood out to me is that the choice depends on the project. A clear and predictable project might benefit from a linear approach, while a project with changing requirements might need the flexibility of iteration. An incremental approach can also be useful when people need working features before the entire system is finished.</p>
-
-<p>I also found that MBSE can support these approaches by helping teams understand system requirements, design, and connections. It doesn't replace the need for a good development plan, but it can make complex systems easier to manage.
-
-Overall, there isn't one perfect way to develop every system. The important thing is to understand the project's needs and choose an approach that fits. Taking the time to make that decision can help teams avoid problems, use their resources better, and build systems that work for the people who depend on them.</p>
-
-<footer>
-  <h2>References</h2>
-
-  <div class="references">
-
-    <p style="padding-left: 2em; text-indent: -2em;">
-      Holt, J. D., &amp; Perry, S. A. (2019).
-      <em>SysML for systems engineering: A model-based approach</em>
-      (3rd ed.). IET Publishing.
-    </p>
-
-    <p style="padding-left: 2em; text-indent: -2em;">
-      National Aeronautics and Space Administration. (2016).
-      <em>NASA systems engineering handbook</em>
-      (NASA/SP-2016-6105 Rev. 2).
-      <a href="https://www.nasa.gov/reference/systems-engineering-handbook/"
-         target="_blank" rel="noopener noreferrer">
-        https://www.nasa.gov/reference/systems-engineering-handbook/
-      </a>
-    </p>
-
-    <p style="padding-left: 2em; text-indent: -2em;">
-      Systems Engineering Body of Knowledge. (n.d.).
-      <em>System life cycle models</em>.
-      <a href="https://sebokwiki.org/wiki/System_Life_Cycle_Models"
-         target="_blank" rel="noopener noreferrer">
-        https://sebokwiki.org/wiki/System_Life_Cycle_Models
-      </a>
-    </p>
-
-  </div>
-</footer>
-
-
-         <!-- Module 2.1 Blog Post Starts here -->
-
-          <article>
-            <header class="article-header">
-               <h2>Module 2.1 Blog Post</h2>
-            </header> Human-Centered Design Approach: Why Understanding People Matters
-
-
-            </Title><h3> Introduction </h3>
-
-            <p>When I use a website or app, I usually don't think about how it was designed. I just want to find what I need and move on. But sometimes even simple things become frustrating. A button might be hard to find, the menus might be confusing, or there might be so much information on the screen that I don't know where to start.
-
-This is where human-centered design comes in. Instead of focusing only on how something looks or how many features it has, designers need to think about the people who will actually use it. Throughout this module, I learned that good design has a lot to do with understanding people's habits, expectations, and how they process information. Something doesn't have to look impressive to work well. Sometimes a simple design is exactly what people need.</p>
-
-<h3>Understanding Human-Centered Design</h3>
-
-<p>Human-centered design focuses on creating technology around the needs of its users. Rather than assuming people will figure everything out, designers try to understand what users want to accomplish before building the system.
-
-The ISO 9241-210 framework explains that designers should learn about users, identify their requirements, create possible solutions, and test those solutions. The process can be repeated when changes are needed (International Organization for Standardization [ISO], 2019).
-
-What I found interesting is that designers aren't expected to get everything right the first time. They can create a basic version of a website, let people try it, and see what needs improvement. This seems more useful than spending months developing something without knowing whether people will actually like using it.</p>
-
-<p>For example, imagine a college updating its registration website. Developers might organize everything in a way that makes sense to them, but students could have a different experience. Most students just want to find classes, check availability, and register without dealing with unnecessary steps.
-
-The ISO approach also considers where and how people use technology. Someone using a website on a laptop at home might have a different experience than someone using it on a phone between classes.
-
-To me, the main point is that designers need to listen to users instead of making decisions based only on their own assumptions.</p>
-
-<h3>Empathy and the IDEO Approach</h3>
-
-<p>Another part of human-centered design is empathy. This means understanding what other people experience instead of looking at everything from your own perspective.
-
-The IDEO.org Field Guide to Human-Centered Design explains that designers should learn directly from users through observation, conversations, and testing. It also encourages designers to try different ideas and make changes based on feedback (IDEO.org, 2015).
-
-One thing that stood out to me is that people don't always recognize when something is difficult to use. Someone might say an app works fine, but when they're asked to complete a task, they could struggle to find the right option.
-
-</p>
-
-<p>A good example would be a hospital app. Patients might use it to schedule appointments, check test results, or contact their doctors. While these features sound useful, they won't help much if patients can't easily find them.
-
-By watching how patients use the app, designers could notice problems they might have missed. Maybe the appointment button is hidden, or certain instructions are difficult to understand.
-
-I also liked how IDEO talks about learning from failure. Not every idea is going to work, and that's fine as long as designers learn something from it.
-
-Both IDEO and ISO focus on understanding users, but they approach it differently. ISO provides a structured process, while IDEO focuses more on empathy and trying new ideas. I think both are useful because designers need a plan while still being willing to make changes.</p>
-
-<h3>Visual Perception and Why Layout Matters</h3>
-
-<p>Visual perception affects how people understand and interact with websites. When we open a webpage, we usually don't read everything from top to bottom. Instead, we scan the screen for something that catches our attention.
-
-Jeff Johnson explains in Designing with the Mind in Mind how perception and attention influence interface design. People recognize patterns and focus on certain information more easily than others, which is why the way a screen is organized matters (Johnson, 2020).
-
-This made me think about how I use Canvas. When I'm looking for an assignment, I usually search for the course name or assignments section rather than reading every option on the screen.
-
-Clear headings, consistent buttons, and organized menus make this process easier. Without them, even a simple task can take longer than necessary.</p>
-
-<p>For example, imagine a website where every heading is the same size and buttons are scattered across the page. The information might all be there, but finding it would probably take more effort.
-
-Color can also help guide attention. Important buttons or warnings should stand out, but using too many colors can make everything distracting.
-
-Another issue is relying only on color to communicate information. If an error message is shown only in red, someone who has difficulty distinguishing colors might miss it. Adding a clear message or symbol would help.
-
-I think the biggest lesson is that designers need to make important information easy to notice without overwhelming people with unnecessary details.</p>
-
-<h3>Jakob's Law and Familiar Designs</h3>
-
-<p>Jakob's Law explains that people spend most of their time using other websites, so they expect new websites to work in familiar ways (Yablonski, n.d.).
-
-This makes sense when you think about online shopping. Most shopping websites have a search bar near the top, product categories, and a shopping cart icon. Even if you've never used a certain store before, you probably know where to look.
-
-Now imagine a shopping website that hides the search bar at the bottom of the page or puts the shopping cart somewhere unexpected. It might look different, but it would probably make shopping more difficult.</p>
-
-<p>I think this shows that being creative isn't always the most important part of design. Sometimes sticking with familiar layouts is better because people already understand how they work.
-
-That doesn't mean websites should never change. New ideas can improve usability, but there should be a reason behind those changes.
-
-I've noticed that when websites redesign their layouts, it can take time to get used to everything again. If the changes make things easier, that's understandable. But if they only make the website look different, they can end up creating more problems than they solve.</p>
-
-<h3>Fitts's Law and Button Placement</h3>
-
-<p>Fitts's Law focuses on how easily people can select something on a screen. Larger targets that are closer to the user are generally easier and faster to select than smaller targets that require more precise movement (Yablonski, n.d.).
-
-This is especially noticeable when using a phone. Small buttons can be frustrating, especially when they're placed close together.
-
-I've experienced this when trying to close advertisements on websites. Sometimes the close button is so small that I accidentally open the advertisement instead.
-
-Designers can avoid problems like this by making buttons large enough to tap comfortably and leaving space between them.
-
-Button placement matters too. If someone frequently uses a feature, it should be easy to reach.</p>
-
-<p>For example, a food delivery app should make it simple to view your cart and place an order. If those options are difficult to find, people might give up before finishing.
-
-This also matters for accessibility. Someone with limited hand movement might have trouble selecting small buttons. Making buttons easier to use helps more than just one group of people.
-
-What I like about Fitts's Law is how simple it is. Sometimes improving usability doesn't require a major redesign. It might just mean changing the size or location of a button.</p>
-
-<h3>How Early Design Choices Affect Usability</h3>
-
-<p>A lot of usability problems can start before a website or application is even finished. Decisions about layout, navigation, and features can make a big difference later.
-
-Imagine a company creating an employee scheduling app. The developers might want to include schedules, payroll, messaging, and shift requests all on one screen.
-
-While those features could be useful, putting everything together might make the app confusing.
-
-Employees probably check their schedules more often than anything else, so that information should be easy to find. Other features could be placed in separate sections.
-
-Nielsen's usability principles explain why consistency, error prevention, and keeping interfaces focused on important information matter (Nielsen, 1994).</p>
-
-<p>I think preventing mistakes is especially important. People are going to make errors, but a good design should help reduce them.
-
-For example, online forms should clearly show which fields are required. If something is entered incorrectly, the website should explain what needs to be fixed.
-
-Confirmation messages can also help prevent mistakes, especially when deleting important information.
-
-However, too many confirmation messages can become annoying. Designers need to find a balance between preventing errors and making simple tasks unnecessarily complicated.</p>
-
-<h3>Why Testing and Feedback Matter</h3>
-
-<p>Even when designers follow usability guidelines, they still need to test their ideas with real people.
-
-Something that seems obvious to a developer might not make sense to someone using the system for the first time.
-
-The ISO process emphasizes evaluating designs with users and making improvements when necessary (ISO, 2019).
-
-For example, a college could ask students to complete tasks on a new learning platform, such as finding an assignment, submitting a document, or checking grades.
-
-If several students struggle with the same task, that's a sign that something might need to change.
-
-It's also important to include people with different levels of experience. Someone who uses technology every day might have an easier time navigating a system than someone who doesn't.</p>
-
-<p>The IDEO reading explains that testing and making changes are normal parts of design (IDEO.org, 2015). I like this approach because it shows that mistakes aren't necessarily failures if they help improve the final product.
-
-I also think designers should understand that not everyone wants the same thing. Some users prefer more features, while others want something simple. Feedback can help identify which changes would benefit the most people.</p>
-
-<h3>My Overall Takeaways</h3>
-
-<p>Before this module, I mostly thought of design as making websites and applications look organized and appealing. I understood that usability mattered, but I didn't realize how much people's habits and expectations influence it.
-
-One of the biggest things I learned is that designers shouldn't assume everyone thinks the same way. Something that seems easy to one person might be confusing to someone else.
-
-Jakob's Law and Fitts's Law were especially interesting because they're easy to recognize in everyday situations. Whether it's finding a shopping cart or trying to tap a small button, these ideas explain why certain interfaces feel easier to use.</p>
-
-<p> I also learned that good design takes time. Testing, feedback, and making changes are all part of creating something people can use comfortably.
-
-These ideas connect to IT management because organizations regularly introduce new software and update existing systems. If employees struggle to understand those systems, it can waste time and create frustration.
-
-Overall, I think human-centered design is about making technology work better for people. A website doesn't need the most features or a complicated layout to be successful. If users can find what they need and complete tasks without unnecessary problems, that's what matters most.</p>
-
-<footer>
-  <h3>References</h3>
-
-  <p>IDEO.org. (2015). <em>The field guide to human-centered design.</em> <a href="https://www.designkit.org/resources/1">https://www.designkit.org/resources/1</a></p>
-
-  <p>International Organization for Standardization. (2019). <em>Ergonomics of human-system interaction—Part 210: Human-centred design for interactive systems (ISO Standard No. 9241-210:2019).</em> <a href="https://www.iso.org/standard/77520.html">https://www.iso.org/standard/77520.html</a></p>
-
-  <p>Johnson, J. (2020). <em>Designing with the mind in mind: Simple guide to understanding user interface design guidelines</em> (3rd ed.). Morgan Kaufmann.</p>
-
-  <p>Nielsen, J. (1994). <em>10 usability heuristics for user interface design.</em> Nielsen Norman Group. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">https://www.nngroup.com/articles/ten-usability-heuristics/</a></p>
-
-  <p>Yablonski, J. (n.d.). <em>Laws of UX.</em> <a href="https://lawsofux.com/">https://lawsofux.com/</a></p>
-</footer>
-
-
-
-         <!-- Module 2.2 Blog Post Starts here -->
-
- <article>
-            <header class="article-header">
-               <h2>Module 2.2 Blog Post</h2>
-            </header> Designing for the Human Mind: Why Simple Interfaces Work Better
-
-            <h3>Introduction</h3>
-
-            <p>Most people don't open an app or visit a website because they want to admire its design. They usually have something specific to do. Maybe they need to submit an assignment, pay a bill, order food, or find an answer. When everything works the way they expect, they probably don't think much about the interface at all. But when a button is hard to find or a page makes them repeat the same steps, the design suddenly becomes noticeable. That's one reason I think good design has less to do with making everything look impressive and more to do with making everyday tasks feel manageable.
-
-It's easy to forget how much thinking goes into using technology. Even simple tasks involve decisions: where to click, what information matters, whether an action worked, and what to do next. People also bring expectations from other websites and apps. When a design ignores those expectations, users have to spend extra time figuring things out. Understanding memory, mental models, cognitive load, consistency, and feedback can help designers avoid that problem. These ideas matter because users shouldn't need to become experts just to complete ordinary tasks.</p>
-            
-<h3>Memory Is Useful, but Interfaces Shouldn't Depend on It</h3>
-
-<p>Think about the last time you tried to remember a password, a confirmation number, or a set of instructions while switching between screens. Even if the information was simple, holding onto it while doing something else probably made the task harder. Our memory is useful, but it has limits, especially when we're distracted or trying to handle several pieces of information at once.
-
-One of the clearest usability principles is to favor recognition over recall. Nielsen (2024) explains that interfaces should make objects, actions, and options visible so people don't have to remember information from one part of a system to another. In everyday terms, it's easier to choose an option you can see than to remember exactly where it was hidden.
-
-Canvas is a good example of why this matters. Imagine opening a course and having to remember which menu contains the weekly assignments, which page lists due dates, and where your instructor posts feedback. If each course uses a completely different structure, the student spends more energy navigating than learning. A consistent course layout, clear labels, and visible deadlines reduce the amount of information students need to hold in their heads.
-
-There is a difference between helping people remember something important and forcing them to remember unnecessary details. Learning a concept for an exam is meaningful mental work. Remembering which of five unlabeled icons opens a submission page is not. Designers should try to remove the second kind of work so users can focus on the first.</p>
-
-<h3>What Cognitive Load Looks Like in Everyday Life</h3>
-
-<p>Cognitive load is the mental effort required to process information and complete a task. A website can increase that effort without being technically broken. For example, a page might have too many competing buttons, lengthy instructions, pop-ups, advertisements, and several navigation menus. Every extra element asks for a little attention. Eventually, the user has to decide what to ignore before they can even begin what they came to do.
-
-The Interaction Design Foundation (n.d.) describes cognitive load as an important consideration in user experience because people have limited mental processing capacity. That doesn't mean every interface should contain almost nothing. It means the information should be organized in a way that matches what the user is trying to accomplish.
-
-Consider an online checkout. If the checkout page asks for shipping information, payment information, coupon codes, account creation, marketing preferences, and product recommendations all at once, the experience can feel overwhelming. A better approach might group related information into sections and show a clear progress indicator. The same amount of necessary information can feel much easier when it arrives in a sensible order.
-
-I think this is an important distinction because designers sometimes confuse simplicity with removing features. A stripped-down interface can be just as frustrating if it hides the tools people actually need. The real goal should be reducing unnecessary decisions, not reducing every screen to a few vague icons. Sometimes a descriptive label is more helpful than a cleaner-looking symbol.
-
-Designers also have to think about the situation in which a product is used. Someone checking a bus schedule while standing outside in the rain has different needs from someone exploring a website at home. In the first situation, large text, clear arrival times, and minimal navigation matter more than extra features. Good design considers the environment, not just the screen.</p>
-
-
-<h3>Mental Models: Why Familiarity Makes a Difference</h3>
-
-<p>People build mental models based on their previous experiences. A mental model is basically an expectation about how something works. When you see a shopping cart icon, you expect it to show items you're planning to buy. When you click a logo at the top of a website, you often expect to return to the homepage. These expectations aren't automatic knowledge; they're learned through repeated experiences with similar systems.
-
-Nielsen Norman Group explains that users approach interfaces with mental models formed from earlier interactions, and problems arise when the system works differently from what they expect (Nielsen, 2010). This helps explain why a creative design choice can sometimes make a website harder to use. Something might look unique to the designer but feel confusing to everyone else.
-
-For example, imagine a banking app that replaces the usual account overview with an abstract visual dashboard. It might look modern, but if users can't quickly find their balance or recent transactions, the redesign isn't doing its job. Most people already have a basic idea of where financial information should appear. Ignoring that expectation adds work rather than value.
-
-At the same time, mental models aren't identical for everyone. Someone who uses computers all day may understand settings menus, file structures, and keyboard shortcuts without much effort. A person who rarely uses technology may interpret those same features differently. This is why designers should test interfaces with actual users instead of assuming everyone thinks the same way they do.
-
-Personally, I notice mental models most when switching between applications that perform similar tasks. If one app places its search function at the top and another hides it inside a menu, I usually have to stop and look around. The delay might only last a few seconds, but those small interruptions add up when a task involves many steps.</p>
-
-<h3>Consistency Helps People Build Confidence</h3>
-
-<p>Consistency is one of those design choices that can seem boring until it's missing. When buttons, labels, menus, and interactions follow the same patterns, people learn how the system works. They can apply that knowledge across different pages without starting over each time.
-
-Nielsen (2024) identifies consistency and standards as a key usability heuristic. Users shouldn't have to wonder whether different words or actions mean the same thing, and interfaces should follow established conventions when possible. A simple example is using the same label for a task throughout an application. If one page says “Submit,” another says “Finish,” and a third says “Complete,” users might wonder whether those actions have different results.
-
-Consistency also affects visual design. If clickable links are blue on most pages but plain black on one page, people may overlook them. If a back button appears in different locations across the same app, users must repeatedly search for it. Small inconsistencies can make a product feel unreliable even when the underlying software works.
-
-However, consistency shouldn't become an excuse to preserve a bad design. If an existing pattern confuses users, changing it can be worthwhile. The challenge is making the improvement understandable and introducing it in a way that doesn't leave people lost. In my view, the best consistency is purposeful: it helps users predict what will happen without forcing every feature into the exact same layout.</p>
-
-<h3>Feedback: Let People Know What Happened</h3>
-
-<p>Another common frustration happens when a user clicks something and nothing appears to happen. Did the button work? Is the page loading? Was the form submitted? Should they click again? Without feedback, users have to guess, and guessing can lead to duplicate actions or unnecessary worry.
-
-Visibility of system status is another of Nielsen's (2024) usability heuristics. A system should keep users informed about what is going on through timely, understandable feedback. A loading indicator, confirmation message, highlighted selection, or clear error notice can all serve that purpose.
-
-For instance, submitting an assignment in Canvas is much less stressful when the system clearly confirms that the file was received. A message showing the submission time gives students a reason to trust that the process worked. Without that confirmation, they might upload the file again or email the instructor to check.
-
-Good feedback should also help users recover when something goes wrong. A message that only says “Error” doesn't tell someone much. A message like “Your file is too large. Please upload a file smaller than 20 MB” gives them a clear next step. The wording matters because the system should explain the problem in language the user understands rather than expose technical details they can't act on.
-
-There is also a balance to consider. If every action triggers a large pop-up, the feedback itself becomes another interruption. A subtle checkmark may be enough for saving a preference, while deleting an important file may deserve a stronger confirmation. The amount of feedback should match the importance of the action.</p>
-
-<h3>Making Interfaces Easier Without Making Them Empty</h3>
-
-<p>It's tempting to assume that fewer choices always create a better experience. But a website can become harder to use when important features are hidden just to make the screen look clean. Think about an app that removes labels from all its navigation icons. The interface might appear minimal, yet users now have to remember what every symbol means. The visual clutter is gone, but the mental work has increased.
-
-A more thoughtful approach is to show the most important information first while keeping additional options available when they're needed. This is sometimes called progressive disclosure. For example, a photo-editing app might show basic tools like crop, rotate, and brightness on the main screen, while advanced adjustments sit inside a clearly labeled menu. Beginners aren't overwhelmed, and experienced users still have access to powerful features.
-
-The same idea can improve forms. A job application should ask for the information required for that stage rather than display every possible question at once. If a question only applies to certain applicants, it can appear when relevant. This saves space and avoids asking users to sort through instructions that don't apply to them.
-
-Still, designers should be careful not to hide critical information. A subscription service that makes the monthly price easy to see but hides cancellation details is not being helpfully simple. It is making an important decision harder. Good simplification should support informed choices, not steer people into actions they might otherwise avoid.</p>
-
-<h3>Accessibility Is Part of Reducing Mental Effort</h3>
-
-<p>Accessibility is often discussed in terms of screen readers, keyboard navigation, or visual contrast, but it also connects to cognitive effort. Clear language, predictable navigation, readable text, and understandable instructions benefit people with different abilities and levels of experience. They also help anyone who is tired, stressed, distracted, or using a device in a difficult environment.
-
-The Web Content Accessibility Guidelines emphasize that web content and interfaces should be understandable, including predictable navigation and assistance with input errors (World Wide Web Consortium [W3C], 2023). These principles overlap with the design ideas discussed throughout this post. If a website unexpectedly changes context when someone selects an option, it can confuse users. If it identifies a mistake and explains how to fix it, the experience becomes easier to manage.
-
-For example, an online registration form should not rely only on red borders to show that a field is missing. A short written explanation beside the field is more useful. It helps someone who has difficulty distinguishing colors, but it also helps everyone else understand exactly what needs attention.
-
-Accessibility reminds us that there isn't one standard type of user. People have different levels of digital familiarity, different devices, and different needs. Designing only for someone who already understands the system can leave many others behind.</p>
-
-<h3>What I Would Change in a Real Interface</h3>
-
-<p>If I were evaluating a learning platform like Canvas, I would start by watching how students complete common tasks rather than asking whether the homepage looks modern. I would pay attention to how long it takes them to find an assignment, where they hesitate, and whether they understand the submission confirmation. These observations would reveal problems that a screenshot alone couldn't show.
-
-One improvement I would consider is a more consistent assignment summary across courses. Important details such as the due date, required file type, grading rubric, and submission status could appear in predictable places. This would reduce the need to search through several pages or remember where each instructor puts information. I would also make sure the system clearly distinguishes between a saved draft and a completed submission.
-
-However, I wouldn't assume those changes are automatically better. I would test them with students who have different levels of experience and ask them to complete the same tasks using the current and revised layouts. If the redesign reduces mistakes and makes information easier to find, that would be stronger evidence than simply saying the new version looks cleaner.
-
-This is probably my biggest takeaway from studying design and cognition: a design decision should be judged by what it helps people accomplish. A polished interface can still be confusing, and a plain-looking interface can work extremely well. The difference often comes down to whether the designer understands the user's goals, expectations, and limitations.</p>
-   
-<h3>Conclusion</h3>
-
-<p>Good interface design respects the way people actually think. Users have limited attention and memory, bring expectations from previous experiences, and need clear signs that their actions worked. Consistency makes systems easier to learn, recognition reduces the need to memorize details, and useful feedback helps people move forward without guessing.
-
-What stands out to me is that simplicity isn't just about removing things from a screen. It's about removing confusion. Sometimes that means fewer steps. Other times it means adding a label, a confirmation message, or an explanation that makes a decision easier. The best interfaces don't expect users to adjust their thinking to fit the software. They make the software easier to understand so people can spend their attention on what they actually came to do.</p>
-
-
-
-
-<footer>
-  <h3>References</h3>
-
-  <p>Nielsen, J. (1994). 10 usability heuristics for user interface design. <em>Nielsen Norman Group.</em> <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Source</a></p>
-
-  <p>Nielsen, J. (2010). Mental models. <em>Nielsen Norman Group.</em> <a href="https://www.nngroup.com/articles/mental-models/">Source</a></p>
-
-  <p>Interaction Design Foundation. (n.d.). <em>Cognitive load.</em> <a href="https://www.interaction-design.org/literature/topics/cognitive-load">Source</a></p>
-
-  <p>World Wide Web Consortium. (2023). <em>Web content accessibility guidelines (WCAG) 2.2.</em> <a href="https://www.w3.org/TR/WCAG22/">Source</a></p>
-</footer>
-
-
-
-
-
-
-            <!-- Module 2.3 Blog Post Starts here -->
-
-         <!-- Module 3.1 Blog Post Starts here -->
-
-         <article>
-            <header class="article-header">
-               <h2>Module 3.1 Blog Post</h2>
-            </header> How Interface Design Shapes User Experience: Why Small Design Choices Matter
-
-            <h3>Introduction</h3>
-            Good Design Should Make Things Easier
-
-<p>Most of us use websites and apps every day without thinking much about how they're designed. We open Canvas to check assignments, shop online, use banking apps, or search for information. When everything works the way we expect, we usually don't pay much attention to the interface. However, when something is confusing or difficult to find, we notice pretty quickly.
-
-One thing I've learned about user experience design is that even small decisions can have a big impact on how people interact with technology. Something as simple as where a button is placed, how a menu is organized, or whether a website provides confirmation after an action can change the entire experience.
-
-Before learning more about UX principles, I mostly thought good design meant making a website look clean and professional. While appearance is important, I've realized there's much more involved. A website can look impressive and still be frustrating to use. On the other hand, a relatively simple interface can work extremely well because everything is organized in a way that makes sense.
-
-Concepts like visual hierarchy, affordances, feedback, and established UX laws help explain why some interfaces feel natural while others require more effort. Looking at these ideas has changed how I evaluate the websites and applications I use regularly.</p>
-
-
-<h3>How Interface Structure Affects Usability</h3>
-
-<p>The structure of an interface plays a major role in how easily someone can complete a task. When information is organized logically, users can usually find what they need without spending much time searching. However, when navigation is inconsistent or important features are hidden, even basic tasks can become unnecessarily complicated.
-
-A good example is Canvas. As a student, I expect to find assignments, grades, announcements, and course materials in familiar locations. Having recognizable navigation options makes it easier to move between classes without having to relearn the entire system.
-
-At the same time, not every course is organized the same way. One instructor might place everything under Modules, while another might rely more heavily on Assignments or Pages. Even though the platform itself is familiar, differences in course organization can make finding information more difficult.
-
-This connects to Johnson's (2021) discussion of learned actions and automatic thinking. He explains that people perform familiar tasks with relatively little conscious effort, while unfamiliar activities require more attention and problem-solving.
-
-I think this is especially important in interface design because people generally want to focus on completing their tasks, not figuring out how a website works. When familiar controls are moved or navigation becomes confusing, users have to spend more mental energy on the interface itself.
-
-However, consistency doesn't necessarily mean every website needs to look identical. Designers should still have room to create something unique. The important part is keeping familiar functions recognizable and making sure changes actually improve the experience.</p>
-
-<h3>Visual Hierarchy: Helping Users Know Where to Look</h3>
-
-<p>Visual hierarchy is another important part of interface design. It involves organizing information so users can quickly recognize what matters most.
-
-Designers accomplish this through headings, font sizes, colors, spacing, and the placement of different elements. A large heading usually attracts attention before smaller text, while a button with a contrasting color can stand out from the rest of the page.
-
-I notice this most when visiting websites with a lot of information. If everything uses the same font size, color, and spacing, it becomes difficult to tell what's important. Instead of quickly finding what I need, I end up scanning through sections that might not even relate to my goal.
-
-A well-organized page makes this process much easier. Clear headings separate topics, spacing prevents information from feeling crowded, and important actions are easier to identify.
-
-The Von Restorff Effect helps explain why certain elements stand out. This principle suggests that people are more likely to notice and remember something when it differs from surrounding elements (Yablonski, n.d.).
-
-For example, an online shopping website might use a bright color for its "Add to Cart" button while keeping less important information in neutral colors. This draws attention toward the action the company wants users to take.
-
-However, I think there's a balance designers need to consider. If every button, advertisement, and notification uses a bright color, nothing really stands out anymore. Too much emphasis can make a page feel cluttered and distracting.
-
-Good visual hierarchy isn't about making everything noticeable. It's about helping users recognize what deserves their attention first.</p>
-<h3>Affordances and Feedback: Making Actions Understandable</h3>
-
-<p>Another concept that stood out to me was the relationship between affordances and feedback.
-
-Affordances are clues that help users understand how they can interact with something. For example, a button with a clear label and recognizable shape suggests that it can be clicked. A search bar indicates where someone should enter text, while a trash can icon usually represents deleting something.
-
-These details might seem obvious, but they become especially important when an interface uses unfamiliar controls.
-
-I've visited websites where certain elements looked like buttons but weren't clickable. I've also seen icons that performed actions I didn't expect. Experiences like these make navigation more frustrating because users have to experiment to understand what the interface allows them to do.
-
-Feedback is just as important because it tells users what happened after they completed an action.
-
-Nielsen (2024) explains that systems should keep users informed about what's happening through appropriate feedback. Without that communication, users may become uncertain about whether their actions were successful.
-
-One example is submitting an assignment through Canvas. After uploading a file, students need to know that their submission was received. A clear confirmation message helps eliminate uncertainty.
-
-The same idea applies to online purchases. When someone clicks "Place Order," they should receive immediate confirmation rather than wondering whether the payment went through.
-
-I think effective feedback should be noticeable without becoming distracting. A short success message, progress indicator, or clearly explained error can provide reassurance without interrupting the experience.</p>
-
-<h3>The Aesthetic Usability Effect: Looks Can Be Misleading</h3>
-
-<p>The Aesthetic–Usability Effect was one of the more interesting concepts from the readings because it explains how appearance influences our expectations.
-
-Yablonski (2024) discusses how people often assume that visually attractive interfaces are easier to use, even when those interfaces have usability problems.
-
-I can relate to this because when I visit a website that looks modern and organized, I naturally expect it to function well. Clean typography, consistent colors, and professional images create a positive first impression.
-
-However, I've also encountered websites that looked great initially but became frustrating once I started navigating them. Sometimes important options are hidden behind unfamiliar icons, or the layout prioritizes appearance over practical functionality.
-
-This made me realize that attractive design and usable design aren't always the same thing.
-
-A website might have impressive animations and carefully chosen colors, but those details don't mean much if users struggle to complete basic tasks.
-
-At the same time, appearance shouldn't be ignored. A visually appealing interface can make users feel more comfortable and confident. The challenge is making sure that visual design supports usability rather than covering up problems.
-
-In my opinion, designers should evaluate both how an interface looks and how well people can actually use it. A good first impression matters, but the experience needs to remain positive after someone starts interacting with the website.</p>
-
-<h3>Postel's Law: Designing for Real People</h3>
-
-<p>Postel's Law focuses on creating systems that are reliable while remaining flexible about how people interact with them.
-
-Yablonski (2024) explains that interfaces should accommodate reasonable variations in user input rather than expecting everyone to follow one exact process.
-
-Online forms are a good example.
-
-Sometimes websites require phone numbers, addresses, or other information in very specific formats. If someone enters a phone number with spaces instead of hyphens, the website might reject it even though the information is correct.
-
-I find this frustrating because the problem isn't necessarily the information being entered. It's that the system isn't flexible enough to recognize a reasonable variation.
-
-A better design would accept common formats, organize the information automatically when appropriate, and provide clear instructions when something genuinely needs correction.
-
-This principle also applies to accessibility and responsive design. People use websites on different devices, screen sizes, and input methods. An interface that works well on a desktop computer should still be usable on a phone or tablet.
-
-However, flexibility shouldn't mean accepting everything without checking it. Systems still need boundaries to protect information and prevent errors.
-
-I think Postel's Law is a useful reminder that technology should adapt to people whenever possible. Users shouldn't have to understand the technical requirements behind a system just to complete an everyday task.</p>
-
-<h3>The Peak End Rule: Why the Final Experience Matters</h3>
-
-<p>Another concept I found interesting was the Peak–End Rule.
-
-Yablonski (2024) explains that people tend to remember the most emotionally intense moments of an experience and how that experience ends, rather than every individual step.
-
-This has important implications for interface design because a frustrating moment can influence someone's opinion of an entire website.
-
-For example, imagine completing a long online application. Everything works smoothly until the final step, when the website displays an unclear error message and forces you to start over.
-
-Even though most of the process worked correctly, that negative ending could make the entire experience feel unsuccessful.
-
-The opposite can happen when a website provides clear guidance and a satisfying confirmation after a task is completed.
-
-This connects directly to the importance of feedback. Users need to feel confident that their actions produced the expected results.
-
-I think designers sometimes focus so much on getting users through a process that they overlook what happens at the end. A clear completion screen, helpful next steps, or a simple confirmation can make the experience feel much more reliable.</p>
-
-<h3>How Human Thinking Influences Interface Design</h3>
-
-<p>One of the biggest connections I noticed across the readings was how closely interface design relates to human psychology.
-
-Johnson (2021) explains that people rely on automatic thinking for familiar actions, while more complicated situations require conscious effort and attention.
-
-This helps explain why consistency matters so much.
-
-When users recognize familiar icons, buttons, and navigation patterns, they can often complete tasks without stopping to think about every step.
-
-However, when a website introduces unfamiliar controls or requires unnecessary decisions, users have to spend more time figuring things out.
-
-Johnson (2021) also discusses how human decision-making isn't always completely rational. People rely on habits, expectations, and quick judgments, which can influence how they respond to an interface.
-
-I think this is an important point because designers sometimes assume users will carefully read every instruction before taking action. In reality, many people scan pages quickly and look for familiar visual clues.
-
-For that reason, good interface design should communicate important information clearly without depending on users to read everything in detail.
-
-At the same time, I don't think designers should remove every opportunity for users to make decisions. People still need control over their experience. The goal should be reducing unnecessary confusion while allowing users to make informed choices.</p>
-
-<h3>What I Would Improve About Common Interfaces</h3>
-
-<p>After reviewing these principles, I've started noticing several ways everyday interfaces could be improved.
-
-First, I think websites should prioritize consistent navigation. Users shouldn't have to search through multiple menus to find features they use regularly.
-
-Second, important actions should be easy to recognize. Buttons should have clear labels, and their appearance should communicate what they do.
-
-Third, websites should provide better feedback. Whether someone is saving information, submitting an assignment, or completing a purchase, they should know when the action is successful.
-
-Another improvement would be simplifying forms. Asking for unnecessary information or rejecting reasonable input formats creates extra work for users.
-
-Finally, designers should be careful about adding too many visual elements. While bright colors and animations can attract attention, they can also make important information harder to find.
-
-I think the most effective interfaces are often the ones that don't require much explanation. Users can focus on their goals because the design provides enough guidance without getting in the way.</p>
-
-<h3>Conclusion</h3>
-
-<p>Overall, this module helped me understand that interface design involves much more than making websites look attractive.
-
-Visual hierarchy, affordances, feedback, and UX laws all influence how people interact with technology. They affect what users notice, how quickly they complete tasks, and how they remember their experiences.
-
-The readings from Johnson and Yablonski helped me understand that effective design should account for human habits, limitations, and expectations rather than assuming everyone will interact with technology in the same way.
-
-One of my biggest takeaways is that good design should reduce unnecessary effort. Users shouldn't have to struggle to understand where to click, what information to enter, or whether an action was successful.
-
-As I continue learning about UX design, I want to pay more attention to how small decisions affect the overall experience. A clear button, consistent layout, or helpful confirmation message might seem minor, but those details can make technology more approachable and easier to use.
-
-Ultimately, the best interface isn't necessarily the one with the most features or the most impressive appearance. It's the one that helps people accomplish what they came to do without unnecessary frustration.</p>
-
-
-
-<footer class="blog-references">
-    <h2>References</h2>
-
-    <p>
-        Johnson, J. (2021).
-        <em>Designing with the mind in mind: Simple guide to
-        understanding user interface design guidelines</em>
-        (3rd ed.). Morgan Kaufmann.
-    </p>
-
-    <p>
-        Nielsen, J. (1994).
-        10 usability heuristics for user interface design.
-        <em>Nielsen Norman Group.</em>
-        <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">
-            https://www.nngroup.com/articles/ten-usability-heuristics/
-        </a>
-    </p>
-
-    <p>
-        World Wide Web Consortium. (2023).
-        <em>Web content accessibility guidelines (WCAG) 2.2.</em>
-        <a href="https://www.w3.org/TR/WCAG22/">
-            https://www.w3.org/TR/WCAG22/
-        </a>
-    </p>
-
-    <p>
-        Yablonski, J. (2024).
-        <em>Laws of UX: Using psychology to design better
-        products &amp; services</em>
-        (2nd ed.). O'Reilly Media.
-    </p>
-</footer>
-
-
-         <!-- Module 3.2 Blog Post Starts here -->
-
-
-
-<!DOCTYPE html>
-<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Small Details That Shape Our Digital Experiences</title>
-
-  <style>
-    :root {
-      --navy: #14243b;
-      --blue: #2d6fb6;
-      --text: #27384d;
-      --muted: #53667d;
-      --light: #f2f6fa;
-      --border: #dce4ed;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 17px;
-      line-height: 1.8;
-      color: var(--text);
-      background: #ffffff;
-    }
-
-    a {
-      color: #185a9b;
-    }
-
-    a:focus-visible {
-      outline: 3px solid #f0b64b;
-      outline-offset: 3px;
-    }
-
-    /* HEADER */
-
-    .site-header {
-      background:
-        linear-gradient(
-          rgba(15, 35, 59, 0.90),
-          rgba(23, 66, 107, 0.85)
-        ),
-        url("images/feedback.svg") center/cover;
-      color: white;
-      padding: 1rem;
-    }
-
-    .header-inner {
-      max-width: 1200px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-    }
-
-    .site-logo {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: white;
-      text-decoration: none;
-      letter-spacing: -1px;
-    }
-
-    .site-logo span {
-      color: #a9d7ff;
-    }
-
-    /* FLEXBOX NAVIGATION */
-
-    .main-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.4rem;
-    }
-
-    .main-nav a {
-      color: #f2f7ff;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: bold;
-    }
-
-    .main-nav a:hover {
-      text-decoration: underline;
-    }
-
-    .hero {
-      max-width: 1200px;
-      margin: auto;
-      padding: 4rem 0;
-    }
-
-    .hero h2 {
-      max-width: 650px;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.2;
-      margin: 0;
-    }
-
-    .hero p {
-      color: #b9dcff;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    /* TWO-COLUMN FLEXBOX */
-
-    .blog-columns {
-      max-width: 1200px;
-      margin: 3rem auto;
-      padding: 0 1.5rem;
-      display: flex;
-      gap: 3rem;
-      align-items: flex-start;
-    }
-
-    .blog-main {
-      flex: 2;
-      min-width: 0;
-    }
-
-    .blog-sidebar {
-      flex: 1;
-      min-width: 0;
-      background: var(--light);
-      padding: 1.5rem;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .blog-sidebar h2 {
-      font-size: 1.2rem;
-      margin-top: 0;
-    }
-
-    .blog-sidebar ol {
-      padding-left: 1.3rem;
-    }
-
-    .blog-sidebar li {
-      margin-bottom: 0.8rem;
-    }
-
-    .blog-sidebar a {
-      text-decoration: none;
-    }
-
-    /* BLOG TYPOGRAPHY */
-
-    .eyebrow {
-      color: var(--blue);
-      font-size: 0.8rem;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .blog-main h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      line-height: 1.15;
-      color: var(--navy);
-      letter-spacing: -1.5px;
-      margin: 0.5rem 0 1rem;
-    }
-
-    .blog-subtitle {
-      font-size: 1.2rem;
-      color: var(--muted);
-      margin-bottom: 3rem;
-    }
-
-    .blog-main h2 {
-      font-size: 1.7rem;
-      line-height: 1.3;
-      color: var(--navy);
-      margin-top: 3rem;
-    }
-
-    .blog-main p {
-      margin-bottom: 1.4rem;
-    }
-
-    /* IMAGES */
-
-    .feature-image {
-      margin: 2rem 0;
-    }
-
-    .feature-image img {
-      width: 100%;
-      display: block;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    figcaption {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.6rem;
-    }
-
-    /* THREE-IMAGE GRID */
-
-    .image-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      padding: 1.2rem;
-      background: var(--navy);
-      border-radius: 14px;
-      margin: 2rem 0;
-    }
-
-    .image-bar figure {
-      margin: 0;
-    }
-
-    .image-bar img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      background: #eaf1f8;
-      border-radius: 8px;
-    }
-
-    .image-bar figcaption {
-      color: white;
-      text-align: center;
-    }
-
-    /* FOOTER */
-
-    .site-footer {
-      background: var(--light);
-      border-top: 1px solid var(--border);
-      padding: 3rem 1.5rem;
-    }
-
-    .footer-inner {
-      max-width: 1050px;
-      margin: auto;
-    }
-
-    .footer-inner h2 {
-      color: var(--navy);
-    }
-
-    .references {
-      list-style: none;
-      padding: 0;
-    }
-
-    .references li {
-      padding-left: 2rem;
-      text-indent: -2rem;
-      margin-bottom: 1.2rem;
-      overflow-wrap: anywhere;
-    }
-
-    /* RESPONSIVE DESIGN */
-
-    @media (max-width: 850px) {
-      .blog-columns {
-        flex-direction: column;
-      }
-
-      .blog-sidebar {
-        width: 100%;
-      }
-    }
-
-    @media (max-width: 600px) {
-      body {
-        font-size: 16px;
-      }
-
-      .image-bar {
-        grid-template-columns: 1fr;
-      }
-
-      .main-nav {
-        gap: 0.8rem;
-      }
-
-      .hero {
-        padding: 2.5rem 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-    }
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kai Foy's Human-Centered Design Portfolio">
+    <title>Kai Foy | Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
 
-  <!-- HEADER -->
+    <!-- Navigation -->
 
-  <header class="site-header">
+    <nav class="top-nav" aria-label="Main navigation">
+        <a class="logo" href="#about">KF.</a>
 
-    <div class="header-inner">
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#portfolio">Portfolio</a>
+        </div>
+    </nav>
 
-      <a href="#" class="site-logo">
-        HUMAN<span>BYDESIGN.</span>
-      </a>
+    <!-- Personal Introduction -->
 
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#">Home</a>
-        <a href="#">About</a>
-        <a href="#">Blog</a>
-        <a href="#">UX Principles</a>
-        <a href="#">Projects</a>
-        <a href="#">Contact</a>
-      </nav>
+    <header class="hero" id="about">
 
-    </div>
+        <div class="hero-content">
 
-    <div class="hero">
-      <p>Human-Centered Design</p>
-      <h2>Thoughtful details. Better experiences.</h2>
-    </div>
+            <span class="eyebrow">
+                CENTRAL WASHINGTON UNIVERSITY / ITM
+            </span>
 
-  </header>
+            <h1>Hi, I'm Kai Foy.</h1>
 
-  <main>
+            <p class="subtitle">
+                Technology. Design. Human experience.
+            </p>
 
-    <!-- Module 3.2 Blog Starts Here -->
+            <p>
+                I am an Information Technology Management student
+                at Central Washington University with an interest
+                in technology, project management, and problem-solving.
+                I enjoy learning how things work and finding ways
+                to make technology more useful and accessible.
+                I am naturally curious and always looking for
+                opportunities to learn something new and improve
+                my skills.
+            </p>
 
-    <div class="blog-columns">
+            <a class="primary-button" href="#portfolio">
+                Explore my work &darr;
+            </a>
 
-      <article class="blog-main">
+        </div>
 
-        <p class="eyebrow">
-          Module 3.2 | Human-Centered Design
-        </p>
-
-        <h1>
-          The Small Details That Shape Our Digital Experiences
-        </h1>
-
-        <p class="blog-subtitle">
-          Exploring how responsiveness, feedback, emotional
-          memory, accessibility, and ethical decisions shape
-          the way people interact with technology.
-        </p>
-
-        <!-- INTRODUCTION -->
-
-        <section id="introduction">
-
-          <h2>Why Small Interactions Matter</h2>
-
-          <p>
-            When I think about a good digital experience,
-            I usually don't think about a single feature.
-            I think about how the entire experience feels.
-            Did the website help me finish what I needed
-            to do? Did I understand what was happening
-            after clicking a button? Did I leave feeling
-            confident, or was I wondering whether
-            something went wrong?
-          </p>
-
-          <p>
-            These questions might seem simple, but they
-            represent some of the most important ideas
-            behind human-centered design. Technology
-            should work around the way people think
-            and behave, rather than expecting people
-            to adapt to confusing systems.
-          </p>
-
-          <p>
-            It's easy to focus on the visual side of
-            design. Attractive colors, clean layouts,
-            and polished graphics can make a website
-            appear professional. However, appearance
-            doesn't always mean something is easy to use.
-            A beautiful website can still have confusing
-            navigation, slow loading times, and buttons
-            that are difficult to interact with.
-          </p>
-
-          <p>
-            This module helped me realize how much
-            small interactions influence our overall
-            impressions. Yablonski (2024) explains
-            through the Peak–End Rule that people often
-            remember the most emotionally significant
-            moments and the ending of an experience.
-            A single frustrating interaction can
-            influence how someone remembers an entire
-            website or application.
-          </p>
-
-          <p>
-            To me, good design isn't about making sure
-            nothing ever goes wrong. It's about making
-            technology easier to understand and helping
-            people recover when problems happen.
-          </p>
-
-        </section>
-
-        <!-- RESPONSIVENESS -->
-
-        <section id="responsiveness">
-
-          <h2>Responsiveness Is a Form of Communication</h2>
-
-          <p>
-            One of the most frustrating things about
-            using technology is clicking a button and
-            receiving no response. Maybe I'm uploading
-            an assignment, saving a document, or signing
-            into an account. When nothing happens,
-            I immediately start wondering whether
-            the system registered my action.
-          </p>
-
-          <p>
-            Sometimes people click the same button
-            multiple times because they aren't sure
-            whether it worked. This can accidentally
-            create duplicate submissions or make
-            the situation more confusing.
-          </p>
-
-          <p>
-            The Doherty Threshold explains why fast
-            system feedback is important. According
-            to Yablonski (2024), interactions feel
-            more continuous when systems provide
-            feedback within approximately 400
-            milliseconds.
-          </p>
-
-          <p>
-            This doesn't mean every task must finish
-            instantly. Uploading a large file or
-            processing a payment might take longer.
-            What matters is acknowledging the user's
-            action as quickly as possible.
-          </p>
-
-          <p>
-            For example, an assignment submission
-            system could immediately display an
-            "Uploading..." message after a student
-            selects a file. A progress bar could
-            show how much of the upload has finished,
-            followed by a clear confirmation message.
-          </p>
-
-          <p>
-            Nielsen (1993) also discusses how response
-            times influence a person's sense of
-            control. Short delays can feel almost
-            instantaneous, while longer delays
-            interrupt attention and require
-            additional feedback.
-          </p>
-
-          <p>
-            I think this matters especially when
-            people are completing time-sensitive
-            tasks. If a system remains silent,
-            users spend their attention wondering
-            whether it is working instead of
-            focusing on their actual goals.
-          </p>
-
-          <p>
-            However, feedback should also be honest.
-            A progress bar that appears nearly
-            finished for several minutes can
-            create more frustration than a realistic
-            status message. Good responsiveness
-            is not just about appearing fast.
-            It's about communicating clearly.
-          </p>
-
-          <figure class="feature-image">
-
+        <div class="hero-image">
             <img
-              src="images/feedback.svg"
-              alt="Illustration of a file upload with a progress bar"
-            >
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000&amp;auto=format&amp;fit=crop&amp;q=85"
+                alt="Laptop displaying code in a modern workspace">
+        </div>
 
-            <figcaption>
-              Figure 1. Clear progress feedback helps
-              users understand what the system is doing.
-              Original illustration.
-            </figcaption>
+    </header>
 
-          </figure>
+    <!-- Portfolio Introduction -->
 
-        </section>
+    <main id="portfolio">
 
-        <!-- HUMAN TIMING -->
+        <section class="portfolio-intro">
 
-        <section id="timing">
+            <span class="eyebrow">01 / SELECTED WORK</span>
 
-          <h2>Designing Around Human Timing</h2>
+            <h2>My Design Portfolio</h2>
 
-          <p>
-            Speed is important, but faster isn't always
-            better. People need time to read, understand
-            information, make decisions, and respond.
-            If an interface moves too quickly, it can
-            become just as frustrating as one that
-            responds too slowly.
-          </p>
-
-          <p>
-            Johnson (2021) explains that human
-            perception, thinking, and physical
-            actions all have timing requirements.
-            Designers need to consider these
-            limitations when creating interactions.
-          </p>
-
-          <p>
-            One example is a notification that
-            disappears before someone finishes
-            reading it. The system may technically
-            be working correctly, but the user
-            doesn't have enough time to understand
-            the message.
-          </p>
-
-          <p>
-            Another example is an automatic slideshow
-            that changes before someone can read
-            the text. Even if the animation looks
-            smooth, it creates unnecessary pressure.
-          </p>
-
-          <p>
-            I think a better approach is giving users
-            control over the pace of their experience.
-            Notifications should remain visible long
-            enough to be understood, important
-            instructions should be easy to revisit,
-            and animations shouldn't interfere
-            with completing a task.
-          </p>
-
-          <p>
-            The goal is to create an interface that
-            feels responsive without rushing people.
-            Good timing respects the user's attention
-            instead of competing for it.
-          </p>
+            <p>
+                This portfolio brings together the work I completed
+                throughout my human-centered design course.
+                Each project gave me a better understanding of how
+                people interact with technology and how design
+                decisions affect their experiences. From researching
+                usability principles to creating visual interfaces
+                and interactive designs, these assignments reflect
+                my progress in learning how to design with the
+                user in mind.
+            </p>
 
         </section>
 
-        <!-- HUMAN ERROR -->
-
-        <section id="errors">
-
-          <h2>Designing for Mistakes Instead of Blaming Users</h2>
-
-          <p>
-            Everyone makes mistakes when using
-            technology. Sometimes we misunderstand
-            instructions, and sometimes we accidentally
-            click the wrong button. These situations
-            are normal parts of human behavior.
-          </p>
-
-          <p>
-            Johnson (2021) distinguishes between
-            mistakes and slips. A mistake happens
-            when someone chooses the wrong action
-            because of incorrect information or
-            an inaccurate understanding of the
-            situation. A slip happens when someone
-            knows what they want to do but
-            performs the wrong action.
-          </p>
-
-          <p>
-            For example, selecting the wrong
-            assignment submission option because
-            the instructions are unclear would
-            be a mistake. Accidentally clicking
-            "Delete" instead of "Save" would
-            be a slip.
-          </p>
-
-          <p>
-            Both situations show why designers
-            should anticipate human error.
-            People shouldn't have to be perfectly
-            focused every second to use a system
-            successfully.
-          </p>
-
-          <p>
-            Nielsen (1994) identifies error
-            prevention and helping users recognize,
-            diagnose, and recover from errors as
-            important usability principles.
-            This means interfaces should prevent
-            avoidable problems and provide
-            understandable recovery options.
-          </p>
-
-          <p>
-            I think an "Undo" button is one of
-            the simplest examples of thoughtful
-            design. If someone accidentally
-            deletes a file, being able to restore
-            it immediately can turn a stressful
-            situation into a minor inconvenience.
-          </p>
-
-          <p>
-            Error messages also need to explain
-            what happened. A message saying
-            "Error 403" might be technically
-            meaningful, but it doesn't help
-            most people understand what to do.
-            A clearer message could explain
-            that access is restricted and
-            suggest contacting the administrator.
-          </p>
-
-          <p>
-            The important lesson is that users
-            shouldn't feel punished for making
-            ordinary mistakes. A well-designed
-            system should guide them toward
-            a solution.
-          </p>
-
-        </section>
-
-        <!-- FITTS LAW -->
-
-        <section id="accessibility">
-
-          <h2>Buttons, Reach, and Accessibility</h2>
-
-          <p>
-            Another design principle that stood
-            out to me was Fitts' Law. It explains
-            how the size of a target and its
-            distance from the user influence
-            how quickly and accurately someone
-            can interact with it.
-          </p>
-
-          <p>
-            Johnson (2021) discusses how larger,
-            easier-to-reach targets generally
-            require less effort than small
-            or distant targets.
-          </p>
-
-          <p>
-            This becomes especially noticeable
-            on mobile devices. A tiny button
-            placed close to another button
-            can be difficult to select without
-            accidentally tapping the wrong one.
-          </p>
-
-          <p>
-            I've experienced this when trying
-            to close a pop-up window on my phone.
-            Sometimes the close button is so
-            small that I accidentally open
-            something else instead.
-          </p>
-
-          <p>
-            This issue becomes even more important
-            when considering accessibility.
-            Someone with limited hand movement,
-            arthritis, or a temporary injury
-            may have a much harder time
-            interacting with small controls.
-          </p>
-
-          <p>
-            Designing larger buttons with enough
-            spacing benefits everyone. It makes
-            interfaces easier to use on small
-            screens, while walking, or when
-            someone's attention is divided.
-          </p>
-
-          <p>
-            I think this shows how accessibility
-            improvements often make the entire
-            experience better. Designing for
-            different abilities isn't separate
-            from good UX. It's part of it.
-          </p>
-
-        </section>
-
-        <!-- PEAK-END RULE -->
-
-        <section id="memory">
-
-          <h2>Why Emotional Moments Stay With Us</h2>
-
-          <p>
-            The Peak–End Rule made me think
-            differently about how people remember
-            digital experiences. We don't
-            necessarily remember every interaction
-            equally. Instead, the most emotional
-            moments and the ending often leave
-            the strongest impression.
-          </p>
-
-          <p>
-            Yablonski (2024) explains that
-            designers can improve experiences
-            by paying attention to these
-            meaningful moments.
-          </p>
-
-          <p>
-            One example is completing an important
-            task online. After submitting an
-            application or assignment, users
-            want reassurance that everything
-            went through successfully.
-          </p>
-
-          <p>
-            A clear confirmation message can
-            create a positive ending. Without
-            that confirmation, people may
-            continue worrying about whether
-            their work was saved.
-          </p>
-
-          <p>
-            Positive emotional moments don't
-            always require animations or
-            celebrations. Sometimes a simple
-            "Your submission was successful"
-            message is enough.
-          </p>
-
-          <p>
-            I also think negative moments
-            deserve special attention. If
-            an application crashes and loses
-            everything someone typed, that
-            experience can overshadow many
-            positive interactions.
-          </p>
-
-          <p>
-            However, if the system automatically
-            saves a draft and helps the user
-            continue, the recovery itself
-            can become a positive memory.
-          </p>
-
-          <p>
-            To me, this shows that emotional
-            design and usability are connected.
-            The best experiences make people
-            feel confident, supported, and
-            in control.
-          </p>
-
-        </section>
-
-        <!-- ETHICAL DESIGN -->
-
-        <section id="ethics">
-
-          <h2>The Ethical Side of Digital Design</h2>
-
-          <p>
-            One of the most interesting questions
-            from this module is whether keeping
-            people engaged longer always means
-            a design is successful.
-          </p>
-
-          <p>
-            I don't think it does. Spending
-            more time on an application might
-            mean someone enjoys using it,
-            but it could also mean the
-            interface is confusing or
-            intentionally difficult to leave.
-          </p>
-
-          <p>
-            Yablonski (2024) discusses how
-            features such as infinite scrolling,
-            autoplay, recommendations, and
-            reward systems can influence
-            people's behavior.
-          </p>
-
-          <p>
-            These features aren't automatically
-            harmful. Autoplay can be convenient
-            when listening to music, and
-            recommendations can help people
-            discover useful information.
-          </p>
-
-          <p>
-            The problem begins when these
-            features prioritize engagement
-            over the user's actual goals.
-          </p>
-
-          <p>
-            For example, a social media platform
-            might continuously load new content
-            without giving users a natural
-            stopping point. Someone might
-            originally plan to spend five
-            minutes checking updates but
-            end up scrolling much longer.
-          </p>
-
-          <p>
-            Dark patterns create another
-            concern. These are design choices
-            that manipulate users into
-            actions they might not otherwise
-            choose, such as accepting
-            unnecessary tracking or
-            struggling to cancel a subscription.
-          </p>
-
-          <p>
-            I believe ethical design should
-            respect people's time, privacy,
-            and ability to make decisions.
-            Users should understand what
-            they're agreeing to and have
-            clear options to change their minds.
-          </p>
-
-          <p>
-            Sometimes adding a little friction
-            is actually helpful. A confirmation
-            message before deleting important
-            information can prevent a serious
-            mistake. That's different from
-            intentionally making cancellation
-            difficult.
-          </p>
-
-          <p>
-            Responsible design means thinking
-            beyond clicks and engagement.
-            It means asking whether a feature
-            genuinely helps people accomplish
-            what they came to do.
-          </p>
-
-        </section>
-
-        <!-- REFLECTION -->
-
-        <section id="reflection">
-
-          <h2>What I Would Do Differently as a Designer</h2>
-
-          <p>
-            After studying these principles,
-            I would approach interface design
-            differently. I would still care
-            about appearance, color, and
-            consistency, but I would pay
-            closer attention to the moments
-            where users hesitate or become
-            confused.
-          </p>
-
-          <p>
-            I would ask whether buttons
-            provide immediate feedback,
-            whether instructions are clear,
-            and whether someone can recover
-            after making a mistake.
-          </p>
-
-          <p>
-            I would also test designs under
-            less-than-perfect conditions.
-            Instead of only testing on
-            a fast computer, I would try
-            a slower connection, a smaller
-            phone screen, and keyboard-only
-            navigation.
-          </p>
-
-          <p>
-            Another important step would
-            be asking real users about
-            their experiences. Completion
-            times and click counts can
-            provide useful information,
-            but they don't always explain
-            how someone felt during a task.
-          </p>
-
-          <p>
-            I think the most valuable
-            feedback often comes from
-            watching where people struggle.
-            If several users hesitate
-            before clicking the same
-            button, that may indicate
-            the interface needs improvement.
-          </p>
-
-          <p>
-            My biggest takeaway is that
-            successful design should be
-            measured by whether people
-            accomplish their goals with
-            confidence, not simply by
-            how attractive the interface
-            looks.
-          </p>
-
-        </section>
-
-        <!-- CONCLUSION -->
-
-        <section id="conclusion">
-
-          <h2>Conclusion: Good Design Feels Considerate</h2>
-
-          <p>
-            The biggest lesson I took
-            from this module is that
-            human-centered design is
-            really about consideration.
-          </p>
-
-          <p>
-            People have limited attention,
-            different physical abilities,
-            imperfect memories, and
-            busy lives outside the screen.
-            Technology should support
-            those realities instead
-            of making everyday tasks
-            more difficult.
-          </p>
-
-          <p>
-            The Doherty Threshold explains
-            why responsiveness matters.
-            Fitts' Law reminds us that
-            interaction has a physical
-            cost. Research on mistakes
-            and slips shows why systems
-            should prevent errors and
-            support recovery.
-          </p>
-
-          <p>
-            The Peak–End Rule helps explain
-            why certain moments influence
-            our memories, while ethical
-            design reminds us to respect
-            people's choices.
-          </p>
-
-          <p>
-            I don't think good UX needs
-            to be flashy. Sometimes it's
-            simply a button that's easy
-            to tap, a progress bar that
-            provides accurate information,
-            or a confirmation message
-            that gives someone peace
-            of mind.
-          </p>
-
-          <p>
-            Those details may seem small,
-            but together they make
-            technology feel easier,
-            clearer, and more human.
-          </p>
-
-        </section>
-
-        <!-- THREE-IMAGE GALLERY -->
-
-        <section id="gallery">
-
-          <h2>Three Details Worth Designing Well</h2>
-
-          <div class="image-bar">
-
-            <figure>
-              <img
-                src="images/feedback.svg"
-                alt="Progress indicator showing upload status"
-              >
-              <figcaption>Clear Feedback</figcaption>
-            </figure>
-
-            <figure>
-              <img
-                src="images/buttons.svg"
-                alt="Comparison of small and large touch targets"
-              >
-              <figcaption>Accessible Controls</figcaption>
-            </figure>
-
-            <figure>
-              <img
-                src="images/recovery.svg"
-                alt="Undo option after deleting a file"
-              >
-              <figcaption>Error Recovery</figcaption>
-            </figure>
-
-          </div>
-
-          <p>
-            Image credits: Original illustrations
-            created for this blog.
-          </p>
-
-        </section>
-
-      </article>
-
-      <!-- SIDEBAR -->
-
-      <aside class="blog-sidebar">
-
-        <h2>In This Post</h2>
-
-        <ol>
-          <li><a href="#introduction">Small Interactions</a></li>
-          <li><a href="#responsiveness">Responsiveness</a></li>
-          <li><a href="#timing">Human Timing</a></li>
-          <li><a href="#errors">Mistakes and Errors</a></li>
-          <li><a href="#accessibility">Fitts' Law</a></li>
-          <li><a href="#memory">Emotional Memory</a></li>
-          <li><a href="#ethics">Ethical Design</a></li>
-          <li><a href="#reflection">Personal Reflection</a></li>
-          <li><a href="#conclusion">Conclusion</a></li>
-        </ol>
-
-        <h2>Key Takeaway</h2>
+        <!-- Portfolio Projects -->
+
+        <nav class="project-grid" aria-label="Portfolio assignments">
+
+            <!-- Human-Centered Design Blog -->
+
+            <a class="project-card" href="blog/index.html">
+
+                <img
+                    src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900&amp;auto=format&amp;fit=crop&amp;q=80"
+                    alt="Notebook and writing materials"
+                    loading="lazy">
+
+                <div class="card-content">
+
+                    <span class="category">
+                        REFLECTION &amp; RESEARCH
+                    </span>
+
+                    <h3>Human-Centered Design Blog</h3>
+
+                    <p>
+                        A collection of reflections exploring
+                        perception, memory, UX laws, usability,
+                        and the ways people interact with technology.
+                    </p>
+
+                    <span class="project-link">
+                        Read blog &nearr;
+                    </span>
+
+                </div>
+
+            </a>
+
+            <!-- Design Challenge 1 -->
+
+            <a class="project-card"
+               href="https://www.figma.com/board/7pAVrTC0dJAIHGT7O7V7Vg/Modeling-A-Digital-System?t=dGRWz5UuCBjJkRjo-1"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <img
+                    src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=900&amp;auto=format&amp;fit=crop&amp;q=80"
+                    alt="Design planning and interface sketches"
+                    loading="lazy">
+
+                <div class="card-content">
+
+                    <span class="category">
+                        DESIGN CHALLENGE 01
+                    </span>
+
+                    <h3>Modeling a Digital System</h3>
+
+                    <p>
+                        Exploring how digital systems function,
+                        identifying user needs, and understanding
+                        the relationship between system behavior
+                        and user expectations.
+                    </p>
+
+                    <span class="project-link">
+                        View project in Figma &nearr;
+                    </span>
+
+                </div>
+
+            </a>
+
+            <!-- Design Challenge 2 -->
+
+            <a class="project-card"
+               href="https://www.figma.com/board/zQkjK5PF0BEffM4uKBc2VO/Designing-What-User-s-See?node-id=0-1&amp;t=dGRWz5UuCBjJkRjo-1"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <img
+                    src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&amp;auto=format&amp;fit=crop&amp;q=80"
+                    alt="Visual design materials and creative workspace"
+                    loading="lazy">
+
+                <div class="card-content">
+
+                    <span class="category">
+                        DESIGN CHALLENGE 02
+                    </span>
+
+                    <h3>Designing What Users See</h3>
+
+                    <p>
+                        Applying principles of perception,
+                        visual hierarchy, typography, color,
+                        and consistency to create interfaces
+                        that are easier to understand and navigate.
+                    </p>
+
+                    <span class="project-link">
+                        View project in Figma &nearr;
+                    </span>
+
+                </div>
+
+            </a>
+
+            <!-- Design Challenge 3 -->
+
+            <a class="project-card"
+               href="https://www.figma.com/board/yJ2aMJIF4toH0Gb9XiTsGl/Meaningful-Interactions?node-id=0-1&amp;t=dGRWz5UuCBjJkRjo-1"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <img
+                    src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=900&amp;auto=format&amp;fit=crop&amp;q=80"
+                    alt="Smartphone representing digital interaction design"
+                    loading="lazy">
+
+                <div class="card-content">
+
+                    <span class="category">
+                        DESIGN CHALLENGE 03
+                    </span>
+
+                    <h3>Meaningful Interactions</h3>
+
+                    <p>
+                        Exploring how interaction patterns,
+                        system feedback, and thoughtful design
+                        can support a more intuitive and
+                        meaningful user experience.
+                    </p>
+
+                    <span class="project-link">
+                        View project in Figma &nearr;
+                    </span>
+
+                </div>
+
+            </a>
+
+        </nav>
+
+    </main>
+
+    <!-- Personal Reflection -->
+
+    <section class="closing-section">
+
+        <span class="eyebrow">02 / LOOKING FORWARD</span>
+
+        <h2>Always learning. Always improving.</h2>
 
         <p>
-          Good UX supports human attention,
-          decision-making, physical abilities,
-          and recovery from errors.
+            One of the biggest things I have taken away from
+            this course is that good design is not just about
+            how something looks. It is about understanding
+            the people using it and making their experience
+            as straightforward as possible. I look forward
+            to applying what I have learned to future projects
+            and my career in technology.
         </p>
 
-      </aside>
+        <a href="#about" class="back-top">
+            Back to top &uarr;
+        </a>
 
-    </div>
+    </section>
 
-    <!-- Module 3.2 Blog Ends Here -->
+    <!-- Footer -->
 
-  </main>
+    <footer>
 
-  <!-- APA REFERENCES FOOTER -->
+        <p>
+            &copy; 2026 Kai Foy
+            &middot; Central Washington University
+        </p>
 
-  <footer class="site-footer">
+        <p>Information Technology Management</p>
 
-    <div class="footer-inner">
+        <p class="image-credit">
+            Illustrative photography from
+            <a href="https://unsplash.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Unsplash
+            </a>.
+        </p>
 
-      <h2>References</h2>
-
-      <p>Sources cited in this blog post.</p>
-
-      <ul class="references">
-
-        <li>
-          Johnson, J. (2021).
-          <em>
-            Designing with the mind in mind:
-            Simple guide to understanding
-            user interface design guidelines
-          </em>
-          (3rd ed.). Morgan Kaufmann.
-        </li>
-
-        <li>
-          Nielsen, J. (1993).
-          <em>
-            Response times: The 3 important limits.
-          </em>
-          Nielsen Norman Group.
-          <a href="https://www.nngroup.com/articles/response-times-3-important-limits/">
-            https://www.nngroup.com/articles/response-times-3-important-limits/
-          </a>
-        </li>
-
-        <li>
-          Nielsen, J. (1994).
-          <em>
-            10 usability heuristics for user interface design.
-          </em>
-          Nielsen Norman Group.
-          <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">
-            https://www.nngroup.com/articles/ten-usability-heuristics/
-          </a>
-        </li>
-
-        <li>
-          Yablonski, J. (2024).
-          <em>
-            Laws of UX: Using psychology to design
-            better products &amp; services
-          </em>
-          (2nd ed.). O'Reilly Media.
-        </li>
-
-      </ul>
-
-      <p>
-        Module 3.2 | Human-Centered Design
-      </p>
-
-    </div>
-
-  </footer>
+    </footer>
 
 </body>
-</html>
 
-
-      </main>
-<!-- Page Footer  -->
-      <footer class="page-footer">
-       <p>Copyright &copy; 2025</p>
-      </footer>
-   </body>
 </html>
