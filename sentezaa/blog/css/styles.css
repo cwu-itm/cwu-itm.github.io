@@ -1,0 +1,128 @@
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap');
+
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f0f9ff;
+  color: #0f172a;
+  line-height: 1.6;
+}
+
+/* Container */
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+  background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%);
+  color: white;
+  padding: 6rem 0 5rem;
+  text-align: left;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.5px;
+}
+
+.intro {
+  font-size: 1.2rem;
+  font-weight: 300;
+  max-width: 580px;
+  color: #e0f2fe;
+  line-height: 1.7;
+}
+
+/* ========== PORTFOLIO SECTION ========== */
+.portfolio {
+  padding: 5rem 0 6rem;
+  background-color: #f0f9ff;
+}
+
+.portfolio h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  color: #0c4a6e;
+  margin-bottom: 1.25rem;
+}
+
+.portfolio-desc {
+  font-size: 1.1rem;
+  color: #334155;
+  max-width: 580px;
+  margin-bottom: 3rem;
+  font-weight: 400;
+}
+
+/* Navigation Links */
+.portfolio-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 420px;
+}
+
+.portfolio-nav a {
+  display: block;
+  background-color: white;
+  color: #0369a1;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 1rem 1.4rem;
+  border-radius: 10px;
+  border: 2px solid #bae6fd;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.08);
+}
+
+.portfolio-nav a:hover {
+  background-color: #0ea5e9;
+  color: white;
+  border-color: #0ea5e9;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background-color: #0c4a6e;
+  color: #bae6fd;
+  text-align: center;
+  padding: 1.8rem 0;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .intro {
+    font-size: 1.05rem;
+  }
+
+  .portfolio h2 {
+    font-size: 1.9rem;
+  }
+}
