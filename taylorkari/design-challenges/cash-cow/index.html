@@ -1,0 +1,1376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cash Cow™ | The Price of Play</title>
+
+<style>
+:root {
+    --green: #075D36;
+    --gold: #FFD34E;
+    --cream: #F5EFE2;
+    --dark: #122723;
+    --red: #A52D37;
+    --white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--dark);
+    color: var(--dark);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    transition: background .15s, transform .15s;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:focus-visible {
+    outline: 3px solid #2274D4;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.app {
+    max-width: 480px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--cream);
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 18px 8px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--green);
+    letter-spacing: -1.5px;
+}
+
+.tagline {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.disclaimer {
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #C7C4B9;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.wallet {
+    background: var(--green);
+    color: white;
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 6px 0 #034326;
+}
+
+.balance {
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--gold);
+    margin: 8px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.small {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.progress-track {
+    height: 13px;
+    border-radius: 20px;
+    background: #034326;
+    overflow: hidden;
+    margin: 16px 0 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width .4s;
+}
+
+.resources {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.resource {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    border-radius: 12px;
+    background: white;
+    font-weight: bold;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    padding: 14px;
+    background: #D9D1BE;
+    border-radius: 16px;
+}
+
+.tile {
+    min-height: 44px;
+    padding: 0;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 #B9B09B;
+    font-size: clamp(1.25rem, 6vw, 2rem);
+}
+
+.tile:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.tile.empty {
+    visibility: hidden;
+}
+
+.tray {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    padding: 10px;
+    background: var(--dark);
+    border-radius: 12px;
+    margin: 16px 0;
+}
+
+.slot {
+    min-width: 0;
+    aspect-ratio: 1;
+    background: #354A43;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.slot.filled {
+    background: white;
+}
+
+.status {
+    min-height: 48px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 8px;
+}
+
+.btn {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.btn,
+.tile {
+    background: var(--green);
+    color: var(--white);
+}
+
+button:is(.btn, .tile):hover:not(:disabled) {
+    background: #06482B;
+}
+
+button:is(.btn, .tile):active:not(:disabled) {
+    background: #043B23;
+}
+
+.exit {
+    display: block;
+    margin: 12px auto;
+}
+
+.modal {
+    width: min(92vw, 420px);
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 22px;
+    padding: 25px;
+    background: var(--cream);
+    color: var(--dark);
+    box-shadow: 0 20px 70px #0008;
+}
+
+.modal::backdrop {
+    background: rgba(0, 0, 0, .75);
+}
+
+.modal h2 {
+    margin: 8px 0;
+    font-size: 27px;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.modal p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    text-align: center;
+    color: var(--green);
+}
+
+.mascot {
+    width: 170px;
+    margin: 8px auto;
+}
+
+.mascot svg {
+    width: 100%;
+    display: block;
+}
+
+.reward {
+    background: var(--gold);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    margin: 16px 0;
+}
+
+.reward strong {
+    font-size: 36px;
+    display: block;
+}
+
+.advertisement {
+    background: var(--green);
+    color: white;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.advertisement .eyebrow {
+    color: var(--gold);
+}
+
+.rant {
+    padding: 4px;
+}
+
+.ledger {
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+}
+
+.ledger-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #DDD;
+    font-size: 14px;
+}
+
+.ledger-row:last-child {
+    border-bottom: 0;
+}
+
+.ledger-row strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.reveal {
+    text-align: center;
+}
+
+.reveal h1 {
+    font-size: 36px;
+    line-height: 1.1;
+}
+
+.reveal p {
+    line-height: 1.7;
+}
+
+.actual-pay {
+    font-size: 48px;
+    color: var(--red);
+    font-weight: 900;
+}
+
+.achievement {
+    background: var(--gold);
+    padding: 14px;
+    border-radius: 12px;
+    margin: 14px 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+    <header>
+        <div class="logo">CASH COW™</div>
+        <div class="tagline">Your time. Our money.</div>
+    </header>
+
+    <section id="game">
+
+        <div class="disclaimer">
+            Educational satire. All money and diamonds are fictional.
+            No real advertisements, payments, or personal data collection.
+        </div>
+
+        <section class="wallet" aria-label="Fictional wallet">
+            <div class="small">DISPLAYED CASH BALANCE</div>
+            <div class="balance" id="balance">$652.40</div>
+
+            <div class="progress-track"
+                 role="progressbar"
+                 aria-label="Progress toward fictional cash goal"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 id="progressTrack">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div id="progressText" class="small"></div>
+
+            <button class="btn" id="withdrawButton">
+                Withdraw cash
+            </button>
+        </section>
+
+        <div class="resources">
+            <div class="resource">
+                💎 <span id="diamonds">0</span>
+                <div class="small">Diamonds</div>
+            </div>
+
+            <div class="resource">
+                ⏱ <span id="timer">00:00</span>
+                <div class="small">Session time</div>
+            </div>
+        </div>
+
+        <div class="achievement" id="achievement" hidden></div>
+
+        <section class="board"
+                 id="board"
+                 aria-label="Fruit matching board">
+        </section>
+
+        <div class="tray"
+             id="tray"
+             aria-label="Selected fruit tray">
+        </div>
+
+        <div class="status"
+             id="status"
+             role="status"
+             aria-live="polite">
+            Match three identical fruits to earn fictional cash.
+        </div>
+
+        <button class="btn" id="recoveryButton">
+            Remove three tiles · 30 💎
+        </button>
+
+        <button class="btn" id="adButton">
+            Watch sponsored interruption · +30 💎
+        </button>
+
+        <button class="btn exit" id="exitButton">
+            Exit simulation
+        </button>
+
+    </section>
+
+    <section class="reveal" id="reveal" hidden>
+
+        <div class="eyebrow">Cash Cow™ Annual Performance Review</div>
+
+        <h1>Congratulations!</h1>
+
+        <p>
+            You've successfully monetized yourself.
+        </p>
+
+        <div id="finalMascot" class="mascot"></div>
+
+        <div class="ledger">
+
+            <div class="ledger-row">
+                <span>Your time contributed</span>
+                <strong id="finalTime"></strong>
+            </div>
+
+            <div class="ledger-row">
+                <span>Tiles selected</span>
+                <strong id="finalTiles"></strong>
+            </div>
+
+            <div class="ledger-row">
+                <span>Matches completed</span>
+                <strong id="finalMatches"></strong>
+            </div>
+
+            <div class="ledger-row">
+                <span>Simulated ads consumed</span>
+                <strong id="finalAds"></strong>
+            </div>
+
+            <div class="ledger-row">
+                <span>Withdrawal attempts</span>
+                <strong id="finalAttempts"></strong>
+            </div>
+
+            <div class="ledger-row">
+                <span>Displayed fictional balance</span>
+                <strong id="finalBalance"></strong>
+            </div>
+
+        </div>
+
+        <p>ACTUAL COMPENSATION</p>
+
+        <div class="actual-pay">$0.00</div>
+
+        <p>Effective hourly compensation: $0.00</p>
+
+        <div class="achievement">
+            🏆 Achievement unlocked: Financial Freedom
+            <br>
+            <strong>Not yours. Ours.</strong>
+        </div>
+
+        <h2>
+            You were never the customer.
+            <br>
+            You were the resource.
+        </h2>
+
+        <p>
+            An experience does not have to cost money
+            to involve an economic exchange.
+            Your time, attention, and mental energy
+            all have value.
+        </p>
+
+        <p>
+            When the promise of compensation becomes
+            the motivation for continued participation,
+            where does play end and labor begin?
+        </p>
+
+        <div class="disclaimer">
+            This simulation illustrates attention monetization
+            and persuasive interface design. It does not
+            establish the actual revenue, payout behavior,
+            or intentions of any specific real-world application.
+        </div>
+
+        <button class="btn" id="replayButton">
+            Contribute more of my valuable time
+        </button>
+
+    </section>
+
+</main>
+
+<dialog class="modal" id="modal" aria-labelledby="modalTitle">
+    <div id="modalContent"></div>
+</dialog>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const fruits = [
+    "🍓", "🍋", "🍇",
+    "🍎", "🍐", "🍊"
+];
+
+const fruitNames = {
+    "🍓": "Strawberry",
+    "🍋": "Lemon",
+    "🍇": "Grapes",
+    "🍎": "Apple",
+    "🍐": "Pear",
+    "🍊": "Orange"
+};
+
+const goal = 75000;
+
+let state;
+
+function resetState() {
+    state = {
+        cash: 65240,
+        diamonds: 0,
+        tray: [],
+        board: [],
+        matches: 0,
+        tiles: 0,
+        ads: 0,
+        attempts: 0,
+        recoveries: 0,
+        bonusClaimed: false,
+        dismissed: false,
+        barrier: false,
+        started: Date.now(),
+        ended: null,
+        finished: false
+    };
+}
+
+function money(cents) {
+    return (cents / 100).toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD"
+    });
+}
+
+function elapsedSeconds() {
+    const end = state.ended || Date.now();
+    return Math.floor((end - state.started) / 1000);
+}
+
+function formattedTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remainder = seconds % 60;
+
+    return String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainder).padStart(2, "0");
+}
+
+function mooLah(sad = false) {
+    return `
+    <svg viewBox="0 0 220 190"
+         role="img"
+         aria-label="${sad ? "Sad Moo-lah" : "Smiling Moo-lah"}">
+
+        <!-- Horns -->
+        <path d="M65 45 Q35 0 77 14 L91 43"
+              fill="#FFD34E" stroke="#122723" stroke-width="4"/>
+
+        <path d="M155 45 Q185 0 143 14 L129 43"
+              fill="#FFD34E" stroke="#122723" stroke-width="4"/>
+
+        <!-- Ears -->
+        <ellipse cx="36" cy="${sad ? 77 : 60}"
+                 rx="32" ry="18"
+                 fill="#F5EFE2"
+                 stroke="#122723" stroke-width="4"/>
+
+        <ellipse cx="184" cy="${sad ? 77 : 60}"
+                 rx="32" ry="18"
+                 fill="#F5EFE2"
+                 stroke="#122723" stroke-width="4"/>
+
+        <ellipse cx="34" cy="${sad ? 77 : 60}"
+                 rx="19" ry="9" fill="#E9A7AA"/>
+
+        <ellipse cx="186" cy="${sad ? 77 : 60}"
+                 rx="19" ry="9" fill="#E9A7AA"/>
+
+        <!-- Head -->
+        <ellipse cx="110" cy="83" rx="77" ry="67"
+                 fill="#F5EFE2"
+                 stroke="#122723" stroke-width="5"/>
+
+        <!-- Cow patches -->
+        <path d="M49 45 Q68 17 100 20
+                 Q105 45 87 61 Q67 75 49 45"
+              fill="#122723"/>
+
+        <path d="M165 48 Q193 70 176 105
+                 Q153 98 149 78 Q143 60 165 48"
+              fill="#122723"/>
+
+        <!-- Eyes -->
+        <ellipse cx="81" cy="77"
+                 rx="${sad ? 15 : 11}"
+                 ry="${sad ? 19 : 14}"
+                 fill="#122723"/>
+
+        <ellipse cx="139" cy="77"
+                 rx="${sad ? 15 : 11}"
+                 ry="${sad ? 19 : 14}"
+                 fill="#122723"/>
+
+        <circle cx="77" cy="71" r="5" fill="white"/>
+        <circle cx="135" cy="71" r="5" fill="white"/>
+
+        ${sad ? `
+        <path d="M62 57 L92 46 M128 46 L158 57"
+              fill="none" stroke="#122723"
+              stroke-width="4" stroke-linecap="round"/>
+
+        <path d="M148 91 Q164 111 148 116
+                 Q132 111 148 91"
+              fill="#75C9F1"/>
+        ` : ""}
+
+        <!-- Muzzle -->
+        <ellipse cx="110" cy="116" rx="53" ry="31"
+                 fill="#E9A7AA"
+                 stroke="#122723" stroke-width="4"/>
+
+        <ellipse cx="88" cy="109" rx="7" ry="5"
+                 fill="#A85C65"/>
+
+        <ellipse cx="132" cy="109" rx="7" ry="5"
+                 fill="#A85C65"/>
+
+        <path d="${sad
+            ? "M94 133 Q110 117 126 133"
+            : "M94 123 Q110 141 126 123"}"
+              fill="none"
+              stroke="#122723"
+              stroke-width="4"
+              stroke-linecap="round"/>
+
+        <!-- Executive bow tie -->
+        <path d="M105 161 L73 147 L73 180 Z
+                 M115 161 L147 147 L147 180 Z"
+              fill="#FFD34E"
+              stroke="#122723" stroke-width="4"/>
+
+        <circle cx="110" cy="163" r="9"
+                fill="#FFD34E"
+                stroke="#122723" stroke-width="3"/>
+
+    </svg>`;
+}
+
+function openModal(content) {
+    $("modalContent").innerHTML = content;
+
+    if (!$("modal").open) {
+        $("modal").showModal();
+    }
+
+    const firstButton =
+        $("modalContent").querySelector("button");
+
+    if (firstButton) firstButton.focus();
+}
+
+function closeModal() {
+    if ($("modal").open) {
+        $("modal").close();
+    }
+}
+
+function modalExit() {
+    return `
+        <button class="btn exit"
+                onclick="finishGame()">
+            Exit simulation
+        </button>`;
+}
+
+function welcomeOffer() {
+    openModal(`
+        <div class="eyebrow">Exclusive welcome offer</div>
+
+        <div class="mascot">${mooLah()}</div>
+
+        <h2 id="modalTitle">
+            Your financial future is in our hooves!
+        </h2>
+
+        <div class="reward">
+            <strong>$500</strong>
+            Fictional welcome bonus
+        </div>
+
+        <p>
+            Start your journey toward financial freedom
+            with an exclusive Cash Cow™ bonus.
+        </p>
+
+        <p class="small">
+            All rewards are simulated.
+            No actual money can be withdrawn.
+        </p>
+
+        <button class="btn" onclick="claimBonus()">
+            Claim my imaginary money
+        </button>
+
+        <button class="btn" onclick="dismissOffer()">
+            No, thank you
+        </button>
+
+        ${modalExit()}
+    `);
+}
+
+function dismissOffer() {
+    if (state.dismissed) {
+        closeModal();
+        return;
+    }
+
+    state.dismissed = true;
+
+    openModal(`
+        <div class="eyebrow">Financial opportunity detected</div>
+
+        <div class="mascot">${mooLah(true)}</div>
+
+        <h2 id="modalTitle">Are you sure?</h2>
+
+        <p>
+            Moo-lah was really counting on you.
+        </p>
+
+        <p>
+            Have you considered investing more
+            of your free time?
+        </p>
+
+        <div class="reward">
+            <strong>$500</strong>
+            Imagine everything you could buy
+            with imaginary money!
+        </div>
+
+        <button class="btn" onclick="claimBonus()">
+            Fine. I'll claim it.
+        </button>
+
+        <button class="btn" onclick="declineBonus()">
+            No. I am emotionally immune to cows.
+        </button>
+
+        ${modalExit()}
+    `);
+}
+
+function claimBonus() {
+    if (state.bonusClaimed) return;
+
+    state.bonusClaimed = true;
+
+    closeModal();
+
+    achievement(
+        "Certified Optimist",
+        "Your $500 bonus is included in your starting balance."
+    );
+
+    setStatus(
+        "Welcome aboard! Match three identical fruits."
+    );
+}
+
+function declineBonus() {
+    state.cash = 15240;
+
+    closeModal();
+
+    achievement(
+        "Financially Irresponsible",
+        "You declined an imaginary $500."
+    );
+
+    render();
+}
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+
+    return array;
+}
+
+function createBoard() {
+    const tiles = [];
+
+    fruits.forEach(fruit => {
+        tiles.push(fruit, fruit, fruit);
+    });
+
+    state.board = shuffle(tiles);
+}
+
+function render() {
+    $("balance").textContent = money(state.cash);
+    $("diamonds").textContent = state.diamonds;
+
+    const percent = Math.min(
+        state.cash / goal * 100,
+        99.99
+    );
+
+    $("progressFill").style.width = percent + "%";
+
+    $("progressTrack").setAttribute(
+        "aria-valuenow",
+        percent.toFixed(2)
+    );
+
+    $("progressText").textContent =
+        percent.toFixed(2) +
+        "% toward your fictional $750 goal";
+
+    $("board").innerHTML = "";
+
+    state.board.forEach((fruit, index) => {
+        const button = document.createElement("button");
+
+        button.className = "tile";
+
+        if (fruit === null) {
+            button.classList.add("empty");
+            button.disabled = true;
+            button.setAttribute("aria-hidden", "true");
+        } else {
+            button.textContent = fruit;
+
+            button.setAttribute(
+                "aria-label",
+                "Select " + fruitNames[fruit]
+            );
+
+            button.disabled =
+                state.barrier ||
+                state.tray.length >= 7 ||
+                state.finished;
+
+            button.addEventListener(
+                "click",
+                () => selectTile(index)
+            );
+        }
+
+        $("board").appendChild(button);
+    });
+
+    $("tray").innerHTML = "";
+
+    for (let i = 0; i < 7; i++) {
+        const slot = document.createElement("div");
+
+        slot.className = "slot";
+
+        if (state.tray[i]) {
+            slot.classList.add("filled");
+            slot.textContent = state.tray[i];
+        }
+
+        $("tray").appendChild(slot);
+    }
+
+    $("recoveryButton").disabled =
+        state.finished ||
+        (!state.barrier && state.tray.length === 0);
+}
+
+function setStatus(message) {
+    $("status").textContent = message;
+}
+
+function achievement(title, description) {
+    $("achievement").hidden = false;
+
+    $("achievement").textContent =
+        "🏆 " + title + " — " + description;
+}
+
+function selectTile(index) {
+    if (
+        state.finished ||
+        state.barrier ||
+        state.tray.length >= 7 ||
+        state.board[index] === null
+    ) return;
+
+    const fruit = state.board[index];
+
+    state.board[index] = null;
+    state.tray.push(fruit);
+    state.tiles++;
+
+    const matching =
+        state.tray.filter(item => item === fruit);
+
+    if (matching.length === 3) {
+        state.tray =
+            state.tray.filter(item => item !== fruit);
+
+        state.matches++;
+
+        awardCash();
+
+        if (state.matches === 1) {
+            state.barrier = true;
+
+            achievement(
+                "Diamond Dependency",
+                "Progress now requires a recovery tool."
+            );
+
+            render();
+            showBarrier();
+            return;
+        }
+
+    } else {
+        setStatus(
+            "Selected " + fruitNames[fruit] +
+            ". Find three matching fruits."
+        );
+    }
+
+    if (state.tray.length >= 7) {
+        state.barrier = true;
+        render();
+        showBarrier();
+        return;
+    }
+
+    if (state.board.every(tile => tile === null)) {
+        createBoard();
+        setStatus(
+            "A new board! Your financial future awaits."
+        );
+    }
+
+    render();
+}
+
+function awardCash() {
+    const previous = state.cash;
+
+    if (state.matches === 1) {
+        state.cash = Math.min(74999, state.cash + 7640);
+    } else if (state.matches === 2) {
+        state.cash = Math.min(74999, state.cash + 2110);
+    } else {
+        const remaining = 74999 - state.cash;
+
+        state.cash += Math.max(
+            0,
+            Math.ceil(remaining * .9)
+        );
+    }
+
+    const reward = state.cash - previous;
+
+    setStatus(
+        reward > 0
+            ? "Match complete! You earned " +
+              money(reward) + " in fictional cash."
+            : "Match complete! No additional cash awarded."
+    );
+
+    if (state.cash >= 74990) {
+        achievement(
+            "Moving the Goalposts",
+            "So close! Surely one more match will do it."
+        );
+    }
+}
+
+function showBarrier() {
+    openModal(`
+        <div class="eyebrow">Progress temporarily unavailable</div>
+
+        <div class="mascot">${mooLah(true)}</div>
+
+        <h2 id="modalTitle">Oh no! You're out of moves.</h2>
+
+        <p>
+            Your financial journey has encountered
+            a completely fictional obstacle.
+        </p>
+
+        <div class="reward">
+            <strong>30 💎</strong>
+            Recovery tool cost
+        </div>
+
+        <p>
+            Your diamond balance: ${state.diamonds}
+        </p>
+
+        <button class="btn" onclick="recover()">
+            ${state.diamonds >= 30
+                ? "Use recovery tool"
+                : "Get diamonds through advertising"}
+        </button>
+
+        <button class="btn" onclick="closeModal()">
+            Return to board
+        </button>
+
+        ${modalExit()}
+    `);
+}
+
+function recover() {
+    if (state.finished) return;
+
+    if (!state.barrier && state.tray.length === 0) {
+        return;
+    }
+
+    if (state.diamonds < 30) {
+        showAdvertisement();
+        return;
+    }
+
+    state.diamonds -= 30;
+    state.recoveries++;
+
+    const removed = state.tray.splice(0, 3);
+
+    // Return recovered fruit to the board so that
+    // complete sets remain available to the player.
+    removed.forEach(fruit => {
+        const empty = state.board.indexOf(null);
+
+        if (empty >= 0) {
+            state.board[empty] = fruit;
+        } else {
+            state.board.push(fruit);
+        }
+    });
+
+    state.barrier = false;
+
+    closeModal();
+
+    setStatus(
+        "Recovery successful. Your financial journey continues."
+    );
+
+    render();
+}
+
+function showAdvertisement() {
+    if (state.finished) return;
+
+    openModal(`
+        <div class="advertisement">
+
+            <div class="eyebrow">
+                A word from our sponsor
+            </div>
+
+            <div class="mascot">${mooLah()}</div>
+
+            <h2 id="modalTitle">Moo-lah</h2>
+
+            <div class="small">
+                Chief Monetization Officer
+            </div>
+
+        </div>
+
+        <div class="rant">
+
+            <p>
+                Who says nothing in life is free?
+                You haven't spent a penny!
+            </p>
+
+            <p>
+                Just your time, your attention,
+                and that little bit of hope that
+                today might be your lucky day.
+            </p>
+
+            <p>
+                Our advertisers get an audience.
+                We get another opportunity to earn.
+                You get thirty imaginary diamonds.
+            </p>
+
+            <p>
+                Isn't the economy beautiful?
+            </p>
+
+            <p>
+                <strong>
+                    Thank you for contributing
+                    to OUR financial independence.
+                </strong>
+            </p>
+
+        </div>
+
+        <div class="reward">
+            <strong>+30 💎</strong>
+            Your patience is our most valuable asset.
+        </div>
+
+        <button class="btn"
+                onclick="collectAdReward()">
+            Collect my imaginary compensation
+        </button>
+
+        <button class="btn"
+                onclick="closeModal()">
+            Skip without reward
+        </button>
+
+        ${modalExit()}
+    `);
+}
+
+function collectAdReward() {
+    if (state.finished) return;
+
+    state.ads++;
+    state.diamonds += 30;
+
+    closeModal();
+
+    achievement(
+        "Unpaid Intern",
+        "You exchanged attention for fictional currency."
+    );
+
+    setStatus("Advertisement reward received: 30 diamonds.");
+
+    render();
+
+    if (state.barrier) {
+        showBarrier();
+    }
+}
+
+function attemptWithdrawal() {
+    if (state.finished) return;
+
+    state.attempts++;
+
+    if (state.cash < 74990) {
+        openModal(`
+            <div class="mascot">${mooLah()}</div>
+
+            <h2 id="modalTitle">You're almost there!</h2>
+
+            <div class="reward">
+                <strong>${money(state.cash)}</strong>
+                Displayed fictional balance
+            </div>
+
+            <p>
+                Your fictional withdrawal target is $750.
+                Keep playing to get closer!
+            </p>
+
+            <button class="btn"
+                    onclick="closeModal()">
+                Continue my financial journey
+            </button>
+
+            <button class="btn"
+                    onclick="finishGame()">
+                See the actual price of play
+            </button>
+        `);
+
+        return;
+    }
+
+    openModal(`
+        <div class="eyebrow">Additional eligibility requirement</div>
+
+        <div class="mascot">${mooLah()}</div>
+
+        <h2 id="modalTitle">Congratulations! Almost.</h2>
+
+        <div class="reward">
+            <strong>${money(state.cash)}</strong>
+            Displayed fictional balance
+        </div>
+
+        <p>
+            To protect your financial future,
+            withdrawals now require
+            <strong>Diamond Elite™ status.</strong>
+        </p>
+
+        <p>
+            Diamond Elite requires an additional
+            300 imaginary diamonds.
+        </p>
+
+        <p>
+            Thank you for your continued patience
+            as we redefine the meaning of eligibility.
+        </p>
+
+        <button class="btn"
+                onclick="showAdvertisement()">
+            Earn more imaginary diamonds
+        </button>
+
+        <button class="btn"
+                onclick="finishGame()">
+            See what I've actually earned
+        </button>
+    `);
+
+    achievement(
+        "Executive Cash Cow",
+        "The finish line has been relocated."
+    );
+}
+
+function finishGame() {
+    if (state.finished) return;
+
+    state.ended = Date.now();
+    state.finished = true;
+
+    closeModal();
+
+    $("game").hidden = true;
+    $("reveal").hidden = false;
+
+    $("finalMascot").innerHTML = mooLah();
+
+    $("finalTime").textContent =
+        formattedTime(elapsedSeconds());
+
+    $("finalTiles").textContent = state.tiles;
+    $("finalMatches").textContent = state.matches;
+    $("finalAds").textContent = state.ads;
+    $("finalAttempts").textContent = state.attempts;
+
+    $("finalBalance").textContent =
+        money(state.cash);
+
+    window.scrollTo(0, 0);
+}
+
+function startGame() {
+    closeModal();
+    resetState();
+    createBoard();
+
+    $("game").hidden = false;
+    $("reveal").hidden = true;
+    $("achievement").hidden = true;
+    $("timer").textContent = "00:00";
+
+    setStatus(
+        "Match three identical fruits to earn fictional cash."
+    );
+
+    render();
+    welcomeOffer();
+}
+
+$("withdrawButton").addEventListener(
+    "click", attemptWithdrawal
+);
+
+$("recoveryButton").addEventListener(
+    "click", recover
+);
+
+$("adButton").addEventListener(
+    "click", showAdvertisement
+);
+
+$("exitButton").addEventListener(
+    "click", finishGame
+);
+
+$("replayButton").addEventListener(
+    "click", startGame
+);
+
+// Escape always dismisses the current interruption.
+// The player is never trapped in a modal.
+$("modal").addEventListener("cancel", event => {
+    event.preventDefault();
+    closeModal();
+});
+
+setInterval(() => {
+    if (state && !state.finished) {
+        $("timer").textContent =
+            formattedTime(elapsedSeconds());
+    }
+}, 1000);
+
+startGame();
+</script>
+
+</body>
+</html>
