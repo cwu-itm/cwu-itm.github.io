@@ -1,4 +1,3 @@
-/* Importing Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
@@ -39,81 +38,8 @@ h1 {
     font-weight: 700;
     font-size: 4rem;
     background-color: #884C2E;
-    color: #a8c69f;
+    color: #4F7942;
     padding: 1rem;
-}
-
-.page-header {
-    background-image: url('../images/forestbackground.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    padding: 1rem;
-}
-
-.page-header h1 {
-    background-color: transparent;
-    color: #FFF1D0;
-    margin: 0;
-    text-shadow: 2px 2px 4px #000000;
-}
-
-.main-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #06402B;
-    padding: 1rem;
-    margin-bottom: 1.5rem;
-    gap: 1rem;
-}
-
-.logo {
-    color: #FFF1D0;
-    font-size: 1.5rem;
-    font-weight: bold;
-}
-
-.main-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.main-nav a {
-    color: #FFF1D0;
-    font-size: 1rem;
-    text-decoration: none;
-}
-
-.main-nav a:hover {
-    color: #A8C69F;
-}
-
-.content-columns {
-    display: flex;
-    gap: 2rem;
-    align-items: flex-start;
-}
-
-.content-column {
-    flex: 1;
-    min-width: 0;
-}
-
-.content-column {
-    flex: 1;
-    min-width: 0;
-    max-width: 100%;
-    overflow-wrap: break-word;
-}
-
-.content-column img {
-    max-width: 100%;
-    height: auto;
 }
 
 h2 {
@@ -125,35 +51,35 @@ h2 {
     padding: 1rem;
 }
 
-h3 {
-    font-family: Oswald, sans-serif;
-    font-weight: 700;
-    font-size: 1.7rem;
-    background-color: #6B8E5A;
-    color: #E8D8B5;
-    padding: 1rem;
+p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
 }
 
-h4 {
-    font-family: Oswald, sans-serif;
-    font-weight: 600;
-    font-size: 1.3rem;
-    background-color: #6B8E5A;
-    color: #E8D8B5;
-    padding: 0.75rem;
+nav {
+    background-color: #D1E2CC;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 2rem;
 }
 
-ol {
-    margin-top: 0.75rem;
-    margin-left: 1.2rem;
-    padding-left: 1.5rem;
-    font-size: 0.95rem;
-    color: #E8D8B5;
-    line-height: 1.6;
-    list-style-type: decimal;
+nav ul {
+    list-style: none;
+    padding: 0;
 }
 
-ol li {
-    padding-left: 0.4rem;
-    margin-bottom: 0.5rem;
+nav li {
+    margin: 1rem 0;
+}
+
+nav a {
+    color: #06402B;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #8B5E3C;
+    text-decoration: underline;
 }
