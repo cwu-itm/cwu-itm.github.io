@@ -1,54 +1,137 @@
+
 /* Importing Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
 
 /* Global Styles */
 html {
     font-size: 16px;
     color: #333;
-    font-family: Roboto, sans-serif;
+    font-family: 'Roboto', sans-serif;
     scroll-behavior: smooth;
 }
 
 body {
-    background-color: #FFF;
+    background-color: #f5f6f8;
     margin: 1% auto;
     width: 90%;
     max-width: 57rem;
     font-weight: 400;
     font-size: 1rem;
-    line-height: 1.3;
+    line-height: 1.6;
 }
 
 main {
+    margin-bottom: 3rem;
+    background-color: #fff;
+}
 
-    margin-bottom:3rem;
 
+/* Blog Headings */
+h1, h2, h3, h4 {
+    font-family: 'Oswald', sans-serif;
+    background-color: #243447;
+    color: #fff;
+    padding: 1rem;
 }
 
 h1 {
-
-font-family: Oswald, sans-serif;
-font-size:4rem;
-
+    font-size: 4rem;
+    margin-top: 0;
 }
 
 h2 {
-
-    font-family: Oswald, sans-serif;
-    font-size:2rem;
-
+    font-size: 2rem;
 }
+
 h3 {
-    font-size:1.5rem;
-    margin-bottom:.5rem;
+    font-size: 1.5rem;
+    margin-bottom: .5rem;
 }
 
-ol {
+h4 {
+    font-size: 1.2rem;
+}
 
-    margin-top:0;
-    padding-left:0;
-    list-style-type: none;
-    font-size:.875rem;
 
+/* Article Content Spacing */
+/* Keeps the main blog title (h1) separate from the content padding */
+main > article > *:not(h1) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+
+/* Paragraphs, Lists, and Captions */
+p, ol, ul, figcaption {
+    font-weight: 300;
+    font-size: .875rem;
+}
+
+p {
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+ol, ul {
+    margin-top: 0;
+    padding-left: 2rem;
+}
+
+
+/* Responsive Images */
+img {
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    display: block;
+    margin: 1rem auto;
+}
+
+figure {
+    margin: 1.5rem auto;
+    text-align: center;
+}
+
+figcaption {
+    margin-top: .5rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+
+/* Links */
+a {
+    color: #2563a6;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #173d65;
+}
+
+
+/* Footer */
+.article-footer {
+    border-top: 1px solid #ddd;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: .875rem;
+}
+
+
+/* Responsive Layout */
+@media (max-width: 600px) {
+    body {
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 1.7rem;
+    }
 }
