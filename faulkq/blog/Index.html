@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link href="css/styles.css" rel="stylesheet">
+      <title>Quinn Faulk | Portfolio</title>
+   </head>
+   <body>
+<!-- Page Header  -->
+      <header class="page-header">
+         <h1>Portfolio</h1>
+      </header>
+<!-- Main Content Area  -->
+      <main>
+         <!-- Module 1.1 Blog Post Starts Here-->
+         <article>
+            <header class="article-header">
+               <h2>Module 1.1 Blog Post</h2>
+            </header>
+            <h3>Introduction</h3>
+            <p>When I think about designing a digital system, it is easy to focus on the individual pieces that make it work. For example, a computer network needs routers, switches, firewalls, servers, and computers. Each device has its own purpose, and making sure every device works correctly seems like a reasonable way to approach the design. However, a system can contain perfectly functional components and still fail if those components do not work together as intended. A firewall might be configured correctly, but it could block legitimate traffic needed by another service. A server might perform well on its own, but it could become a bottleneck when hundreds of users access it simultaneously. These examples show why understanding individual components is not enough to understand an entire system.
+This is where systems thinking becomes important. Systems thinking encourages us to look at the relationships between components, the environment in which a system operates, and the ways changes in one area can affect other areas. Instead of treating a problem as an isolated issue, it encourages us to investigate the larger structure that produces the problem. I think this perspective is especially important in information technology and cybersecurity because modern digital systems depend on numerous interconnected devices, applications, users, and security controls.
+In my view, systems thinking also changes the way we define success in system design. Success is not simply making each component function correctly. It is making sure the complete system achieves its intended purpose while remaining reliable, secure, maintainable, and adaptable. A model based approach supports this goal by allowing engineers to represent a system, examine how its parts interact, and evaluate design decisions before committing to a real world implementation. Together, systems thinking and model based systems engineering provide a practical foundation for designing complex digital systems.
+</p>
+            <h3>Understanding Systems Thinking</h3>
+            <p>I would define systems thinking as the ability to understand a problem by examining the entire system, including its components, relationships, dependencies, and environment, rather than focusing only on individual parts. It involves recognizing that the behavior of a system is influenced by how its components interact. A system is more than a collection of separate pieces because the relationships between those pieces can create outcomes that would not be obvious when examining each component individually.
+For example, consider a university's information technology environment. Students and employees depend on account authentication, campus networks, servers, cloud applications, endpoint devices, and technical support services. Each of these areas has a specific function, but they also depend on one another. If an authentication service becomes unavailable, users might lose access to several applications even though those applications and the network itself are still functioning. Looking at the issue as an isolated application failure would overlook the underlying dependency. A systems thinking approach would examine the authentication service, its connections to other services, its redundancy, and the potential impact of an outage across the university.
+Another important part of systems thinking is recognizing that problems can have multiple contributing causes. In IT, a slow application might initially appear to be a software issue. However, the actual cause could involve network congestion, insufficient server resources, inefficient database queries, or a combination of these factors. Changing the application without investigating the other possibilities could waste time and money while failing to solve the original problem.
+Systems thinking also requires considering how a system changes over time. A design that works well today might become unreliable as the number of users increases, software is updated, or new security requirements are introduced. A decision that seems beneficial in the short term could create maintenance problems later. For that reason, I believe systems thinking requires engineers to consider not only how a system works at the moment but also how it might behave under different conditions in the future.
+An important insight here is that the location where a problem appears is not necessarily the location where its cause originates. A user may experience a login failure on a laptop, but the underlying problem could involve a centralized identity service or a network dependency. This distinction matters because fixing the visible symptom does not always correct the underlying problem. Systems thinking encourages engineers to investigate the relationships that produce an outcome instead of immediately changing the component where the problem was noticed.
+</p>
+            <h3>Systems Thinking Compared With Traditional Linear Thinking</h3>
+            <p>Traditional linear thinking generally approaches a problem by identifying a cause, determining its effect, and applying a solution to that specific problem. This approach can be useful when a problem is well understood and has a relatively direct cause. For example, if a computer will not turn on because its power cable is disconnected, reconnecting the cable is an appropriate solution. There is no need to analyze the entire university network to fix that issue.
+However, linear thinking becomes less effective when a problem involves multiple interconnected components. In complex systems, several factors can influence the same outcome, and one change can produce consequences in unexpected places. Systems thinking expands the investigation by examining these connections and considering how different parts influence one another. Holt (2021) discusses the challenges of complexity in systems engineering and introduces model based methods for understanding and communicating system structure and behavior. This supports the idea that engineers need approaches that account for more than individual components.
+One difference between these approaches is how they define the boundaries of a problem. Linear thinking often narrows the scope to make a problem easier to solve. Systems thinking considers whether the problem is connected to a larger process or environment. Another difference is how each approach handles feedback. In a linear explanation, an action produces an effect. In a real system, that effect might influence future actions, creating a feedback loop that changes the original situation.
+For example, imagine a university IT department responding to repeated malware infections on campus computers. A linear approach might focus on cleaning each infected device and returning it to service. That response could be necessary, but it may not prevent the same issue from happening again. A systems thinking approach would also investigate how the malware entered the environment, whether endpoint protections were configured properly, whether devices were missing updates, how users were trained, and whether network segmentation limited the spread of infections.
+The larger investigation could reveal that the infections share a common cause, such as outdated software or inadequate endpoint monitoring. Addressing that cause could reduce future incidents across many devices rather than requiring technicians to repeatedly repair individual computers. In this situation, systems thinking helps the organization move from reacting to symptoms toward reducing the likelihood of the underlying problem.
+I do not think this means linear thinking is wrong or should be abandoned. Instead, I see the two approaches as complementary. Linear reasoning is useful for analyzing specific tasks, while systems thinking helps determine how those tasks fit into a larger environment. The important skill is knowing when a problem is simple enough for a direct solution and when the relationships between components require a broader investigation.
+Another important distinction is that systems thinking does not mean trying to analyze every possible factor in unlimited detail. That would be unrealistic and could make decision making slower. Instead, it means identifying the relationships that matter most to the system's purpose, risks, and performance. Engineers must still prioritize, establish boundaries, and make decisions with limited time and resources. To me, the strongest approach combines detailed analysis of individual components with an understanding of how the complete system behaves.
+</p>
+            <h3>Why a Model Based Approach Is Important</h3>
+            <p>A model based approach is applicable to complex digital systems because it provides a structured way to represent a system before it is fully implemented. A model can describe components, interfaces, requirements, dependencies, and expected behavior. Instead of relying entirely on separate documents or people's interpretations, engineers can use a shared representation to understand how the design is supposed to work.
+In Systems Engineering Demystified, Holt (2021) explains model based systems engineering as an approach for developing complex systems through modeling, visualization, and structured engineering practices. Modeling allows engineers to represent important aspects of a system at different levels of detail. For example, a high level model might show how users, applications, servers, and networks interact, while a more detailed model might describe individual interfaces or the behavior of a particular subsystem.
+This is valuable because complex digital systems can be difficult to understand through written descriptions alone. A written specification might explain that a firewall protects an internal network, but a diagram can show where that firewall sits, which networks it connects, what services communicate across it, and how traffic reaches critical servers. These representations make dependencies easier to identify and provide a common reference for the people responsible for designing, implementing, testing, and maintaining the system.
+NASA's Systems Modeling Handbook for Systems Engineering describes how modeling can support systems engineering activities, including defining stakeholder expectations, developing technical requirements, and planning verification and validation (National Aeronautics and Space Administration [NASA], 2025). Although NASA develops systems that differ significantly from university IT environments, the underlying principles are applicable to digital infrastructure. In both cases, engineers must translate needs into requirements, coordinate connected components, and determine whether the finished system satisfies its intended purpose.
+Consider the design of a secure university network with two internet connections, firewalls, intrusion prevention systems, switches, separate subnets, computers, and servers. It would be possible to purchase and configure each component individually, but that would not guarantee the network would operate securely or reliably. Engineers would first need to understand the intended traffic flows, security boundaries, access requirements, and potential points of failure.
+A model could illustrate how each subnet connects to the rest of the network, which systems are permitted to communicate, and how traffic is expected to move between internal resources and the internet. It could also help identify whether the network has a single point of failure or whether a security control creates an unintended interruption. These questions are much easier to investigate before the physical network is deployed than after users depend on it.
+A model based approach also supports traceability. Traceability means being able to connect a requirement to the design decisions and tests intended to satisfy it. For example, if a requirement states that student computers must not directly access a protected administrative server, the design should identify the network controls that enforce that restriction. Testing should then confirm that unauthorized connections are blocked while approved communication continues to function.
+Without traceability, a team might implement a security control but fail to verify that it addresses the original requirement. A model can help connect requirements, components, interfaces, and verification activities so that the team can better understand whether the system meets its objectives. NASA's systems engineering guidance emphasizes evaluating the complete system against its requirements rather than optimizing one subsystem at the expense of the overall design (NASA, 2017).
+Another benefit is the ability to evaluate changes before implementation. Suppose a university wants to add a new cloud based application that requires access to student records. That change could affect authentication, network traffic, data protection, access permissions, logging, and incident response. A model helps engineers identify the affected areas and consider the consequences before making changes to production systems.
+In my opinion, this is one of the most important reasons to use a model based approach: it makes the consequences of design decisions easier to examine before those decisions become expensive or difficult to reverse. Modeling does not eliminate mistakes, but it can reveal inconsistencies and missing requirements earlier in the development process. This can reduce rework and improve communication among technical teams.
+</p>
+            <h3>The Limitations of Modeling and the Importance of Critical Thinking</h3>
+            <p>Although model based systems engineering offers many advantages, I do not think creating a model automatically guarantees a successful system. A model is only as useful as the information, assumptions, and decisions that go into it. If engineers overlook an important requirement or misunderstand how users interact with a system, the model might look complete while still failing to represent real world conditions accurately.
+For example, a university network model might show that every firewall rule is configured correctly, but it might not fully account for employees using personal devices, students connecting from different locations, or a new application introduced after the design is completed. The model could be technically accurate for the original design while becoming outdated as the environment changes. This demonstrates why modeling must be combined with testing, monitoring, stakeholder feedback, and regular updates.
+I also believe there is a risk of becoming too focused on the model itself. Engineers could spend significant time creating detailed diagrams without asking whether those diagrams help solve the actual problem. The purpose of modeling should not be to make a system appear more organized on paper. It should be to improve understanding, support better decisions, and help ensure the finished system meets its requirements.
+This is why I see systems thinking and model based systems engineering as complementary rather than interchangeable. Systems thinking provides the mindset for recognizing relationships, dependencies, and unintended consequences. Model based systems engineering provides methods for representing those relationships and evaluating the design. Neither approach replaces professional judgment. Instead, they give engineers better information to use when making decisions.
+I think this lesson is particularly relevant to cybersecurity. Security controls rarely operate independently, and improving one area can introduce problems elsewhere. For instance, requiring more restrictive authentication could improve account security while making access more difficult for legitimate users. Allowing broader access might improve convenience but increase the risk of unauthorized activity. Engineers must consider these competing needs instead of optimizing one security measure without examining its effects on the rest of the system.
+A model can help make these trade offs visible, but people still need to decide which risks are acceptable and how the system should balance security, usability, cost, and reliability. Ultimately, the objective is not to create a perfect model. It is to develop a system that performs effectively in the environment where it will actually be used.
+</p>
+            <h3>Conclusion</h3>
+            <p>Systems thinking has changed how I understand the process of designing complex digital systems. Instead of viewing technology as a collection of independent devices and applications, I see it as an interconnected environment in which components influence one another. A problem in one area can originate elsewhere, and a solution that benefits one component can create unexpected consequences for the overall system.
+Traditional linear thinking remains useful for straightforward problems, but systems thinking becomes especially important when dealing with complex dependencies, feedback, and changing requirements. A model based approach builds on this perspective by giving engineers a structured way to visualize system relationships, evaluate requirements, communicate design decisions, and identify potential problems before implementation.
+My biggest takeaway is that a system should be designed around how all its parts work together, not simply how well each part works individually. This is particularly important in IT and cybersecurity, where reliability and security depend on interactions among technology, users, policies, and processes. By combining systems thinking with effective modeling, engineers can make more informed decisions, anticipate unintended consequences, and build digital systems that are better prepared to meet both current and future needs.
+</p>
+            <footer class="article-footer">
+                <h3>Sources:</h3>
+                <p>Holt, J. (2021). Systems engineering demystified: A practitioner's handbook for developing complex systems using a model based approach. Packt Publishing.
+</p>
+               <p>National Aeronautics and Space Administration. (2025). Systems modeling handbook for systems engineering. NASA Systems Engineering Handbook. Retrieved March 19, 2025 from <a href="https://www.nasa.gov/seh/handbook/systems-modeling-handbook-for-systems-engineering">https://www.nasa.gov/seh/handbook/systems-modeling-handbook-for-systems-engineering</a></p>
+               <p>National Aeronautics and Space Administration. (2017). NASA systems engineering handbook. NASA Systems Engineering Handbook. Retrieved March 19, 2025 from <a href="https://www.nasa.gov/seh/handbook/nasa-systems-engineering-handbook">https://www.nasa.gov/seh/handbook/nasa-systems-engineering-handbook</a></p>        
+                <ol>
+                    <li>Sherugar, S., & Budiu, R. (2016, August 21). <em>Direct manipulation: Definition</em>. Nielsen Norman Group. Retrieved March 19, 2025 from <a href="https://www.nngroup.com/articles/direct-manipulation/">https://www.nngroup.com/articles/direct-manipulation/</a></li>
+                    </ol>
+            </footer>
+         </article>
+
+         <!-- Module 1.2 Blog Post Starts here -->
+         <article>
+            <header class="article-header">
+               <h2>Module 1.2 Blog Post</h2>
+            </header>
+            <h3>Introduction</h3>
+            <p>Technology is constantly changing, but developing a successful digital system requires more than creating something that works today. Systems engineers must consider how a system will be planned, designed, tested, implemented, maintained, and eventually replaced or retired. These stages are connected and influence the system’s long term performance, cost, reliability, and sustainability. Understanding the systems engineering life cycle helps organizations make informed decisions throughout a system’s existence rather than focusing only on its initial development.
+In Systems Engineering Demystified, Jon Holt explains systems engineering concepts that help teams manage complex systems and understand how different parts of a project relate to one another. Life cycle models provide a structured way to organize this work. Linear, iterative, and incremental models each offer different advantages depending on the project’s goals, complexity, and uncertainty. Understanding these approaches is important because the wrong development process can lead to wasted resources, missed requirements, and systems that are difficult to maintain. This is especially relevant to digital systems, where technology and user needs can change rapidly.
+</p>
+            <h3>What Is the Systems Development Life Cycle?</h3>
+            <p>The systems development life cycle (SDLC) is a structured process used to plan, create, test, implement, maintain, and eventually retire a system. Although it is commonly associated with software development, the same general idea applies to larger systems involving hardware, networks, people, processes, and supporting technology. The purpose of the life cycle is to make sure a system meets its intended requirements while remaining useful and manageable over time.
+The life cycle usually begins by identifying a problem or need. Engineers and stakeholders then develop requirements, evaluate possible solutions, design the system, and build or configure the selected solution. Testing helps determine whether the system meets its requirements before implementation. After deployment, the system still needs monitoring, maintenance, security updates, troubleshooting, and improvements. Eventually, it may be replaced or retired when it no longer meets organizational needs.
+The Federal Highway Administration (FHWA, n.d.) describes systems engineering life cycles as processes that can include planning, concept development, implementation, operations and support, and retirement. While the details vary by project, the central idea is that development is only one part of a system’s overall existence. A system can be successfully deployed and still fail in the long term if maintenance, support, or retirement planning is ignored.
+For example, a university purchasing new laptops should consider more than the purchase and setup process. The IT department must also plan for device imaging, software deployment, security updates, repairs, user support, inventory tracking, and eventual replacement or recycling. Thinking through these stages early can help prevent avoidable expenses and operational problems.
+</p>
+            <h3>The Linear Life Cycle Model</h3>
+            <p>The linear life cycle model organizes development into a sequence of stages. A team generally completes one stage before moving to the next. This approach is often associated with the waterfall model, in which requirements are established early, followed by design, implementation, testing, deployment, and maintenance. The model emphasizes planning, documentation, and defined checkpoints.
+One of the main advantages of the linear model is that it provides a clear structure. Team members can understand what needs to be completed, what deliverables are expected, and when each stage should be finished. This can make it easier to estimate budgets, assign responsibilities, and document decisions. It can be particularly useful when requirements are stable, the technology is well understood, and changes are expected to be limited. The FHWA (n.d.) notes that sequential approaches are most suitable when requirements are well understood and the risk associated with change is low.
+However, the linear model can become difficult to manage when requirements change after development has started. If testing reveals a major design problem, the team may need to revisit earlier decisions, creating delays and additional costs. Users may also have limited opportunities to provide meaningful feedback until later stages. This can result in a system that technically follows the original requirements but does not fully meet the users’ actual needs.
+Consider an organization installing a new network infrastructure. If the organization has well-documented requirements, known hardware specifications, and a stable environment, a linear process may be effective. However, if the organization discovers new security requirements or unexpected compatibility problems during implementation, the original plan may need significant changes. This demonstrates why a linear approach works best when uncertainty is relatively low.
+</p>
+            <h3>The Iterative Life Cycle Model</h3>
+            <p>The iterative life cycle model develops and improves a system through repeated cycles. Instead of expecting the initial design to be correct in every detail, the team creates a version, evaluates its performance, collects feedback, and makes improvements. This process continues until the system meets the necessary requirements or reaches an acceptable level of maturity. Holt (2023) discusses life cycle approaches as ways to structure system development and manage complexity, including the need to revisit and refine decisions as understanding improves.
+A major advantage of iterative development is that it gives teams opportunities to identify problems earlier. Testing and feedback occur throughout development rather than being postponed until the end. This can reduce the risk of building a system around incorrect assumptions. It also allows stakeholders to help shape the final product based on what they learn while using or evaluating earlier versions.
+For example, an IT department developing a new support ticket system might begin with a basic design and ask technicians to test it. Their feedback could reveal that ticket categories are confusing, important information is missing, or the workflow takes too many steps. The team can then adjust the design and test it again. This is more likely to produce a useful system than waiting until the entire platform is finished before collecting feedback.
+However, iterative development also has drawbacks. Repeated testing and revisions require time, coordination, and resources. If the team does not establish clear goals or manage changes carefully, the project can continue expanding without reaching completion. Stakeholders may also disagree about which improvements are most important. Iteration therefore requires discipline: feedback must be evaluated, priorities must be established, and each cycle should move the system toward a defined objective.
+</p>
+            <h3>The Incremental Life Cycle Model</h3>
+            <p>The incremental life cycle model builds and delivers a system in smaller, functional portions. Rather than waiting until the entire system is complete, a team releases a useful set of capabilities and then adds more features over time. Each increment contributes to the overall system and is intended to provide value on its own or alongside previous increments.
+One important advantage of this approach is that users can begin benefiting from the system before every feature is finished. It can also help organizations distribute costs and development effort over time. Teams can prioritize the most important capabilities first and use experience from earlier releases to guide later work. This is particularly useful for digital systems because organizations may need to respond to changing requirements, security risks, and user expectations.
+Imagine a university creating a new IT asset management system. The first increment might track device inventory and ownership. A later increment could add maintenance history, followed by warranty information, software inventories, and security compliance reporting. The organization gains useful functionality early while allowing the system to develop according to operational needs.
+Incremental development is not without challenges. Each new component must work with the existing system, so integration and compatibility need careful attention. If the initial architecture is poorly designed, later increments may become difficult to add. Teams must also plan how the different parts will share data, maintain security, and work together. Delivering features in stages does not eliminate the need for an overall design; it makes that design especially important.
+</p>
+            <h3>Comparing the Three Life Cycle Models</h3>
+            <p>The main difference between the three models is how they manage sequence, feedback, and delivery. The linear model follows a planned sequence and is generally strongest when requirements are stable. The iterative model emphasizes repeated evaluation and refinement, making it useful when the team expects to learn more as the project develops. The incremental model focuses on delivering the system in functional portions, allowing users to receive value before the entire solution is complete.
+These approaches are not necessarily mutually exclusive. A project may use a linear process for a well defined hardware installation while applying iterative methods to test and refine its software configuration. It may also deliver capabilities incrementally while using feedback from each release to guide the next. NASA (2017) describes systems engineering as a process involving technical planning, evaluation, verification, and management across the system life cycle. This supports the idea that teams should select development practices according to the system’s needs rather than automatically following one model for every project.
+In my view, choosing a life cycle model should begin with an honest assessment of uncertainty. If the requirements are clear and changes are unlikely, a linear approach may provide the structure needed to complete the work efficiently. If the team is still learning what users need, iteration may be more appropriate. If the organization needs a working solution quickly and can expand it over time, incremental development may offer the greatest benefit. The important point is to choose a process that manages the project's actual risks instead of choosing a model simply because it is familiar.
+</p>
+            <h3>Why Life Cycle Thinking Matters for Sustainability</h3>
+            <p>Life cycle thinking is important because a system’s environmental and financial impacts extend beyond its initial purchase or development. Decisions made during planning can affect energy use, maintenance requirements, replacement frequency, and disposal costs for years. A system that is inexpensive to acquire may become expensive to operate if it requires constant repairs, consumes excessive energy, or becomes difficult to secure and maintain.
+Digital systems also depend on physical resources. Computers, networking equipment, storage devices, and data centers require materials, manufacturing, electricity, cooling, transportation, and eventual disposal. Extending the useful life of equipment through appropriate repairs and upgrades can reduce unnecessary replacement and electronic waste. However, extending a device’s life is not always the best choice if the device consumes excessive power, cannot support necessary security updates, or no longer meets operational requirements. Life cycle decisions require balancing environmental impact, cost, security, and performance.
+For example, a university IT department deciding whether to replace laptops after three years or keep them for six years should evaluate more than the original purchase price. It should consider repair costs, battery replacement, performance, energy consumption, software support, security risks, and recycling options. A longer replacement cycle may reduce purchasing costs and electronic waste, but only if the devices remain reliable and secure enough to support students and employees.
+NASA’s systems engineering guidance emphasizes considering a system across its life cycle rather than treating development as an isolated activity (NASA, 2017). Applying that perspective encourages teams to evaluate long term consequences before committing to a design or procurement decision. It also makes sustainability a practical engineering consideration instead of something added at the end of a project.
+</p>
+            <h3>How Life Cycle Thinking Supports Digital Systems Over Time</h3>
+            <p>Digital systems rarely remain unchanged after deployment. Organizations introduce new applications, expand networks, update security requirements, and change how employees and customers use technology. A system designed only for its initial requirements may become outdated quickly. Life cycle thinking helps teams plan for updates, future integration, capacity changes, and eventual replacement from the beginning.
+Security is another important reason to consider the full life cycle. Software vulnerabilities may be discovered after a system has been deployed, and hardware or applications may eventually stop receiving vendor support. Organizations need processes for monitoring systems, applying patches, reviewing access, documenting changes, and deciding when a system should be retired. These responsibilities do not disappear once the initial implementation is complete.
+From an IT support perspective, documentation and maintenance are essential parts of keeping systems dependable. Technicians may need to troubleshoot recurring problems, restore devices, install approved software, or identify equipment that is approaching the end of its useful life. Accurate records can help IT teams recognize patterns and make better decisions about repairs, upgrades, and replacements. Without these practices, organizations may continue investing in systems that no longer meet their needs or overlook issues that create operational and security risks.
+Life cycle thinking also supports better communication between technical teams and decision makers. When engineers explain the long term costs, maintenance needs, and risks of a proposed system, managers can make decisions based on more than its initial price or promised features. This helps align technical decisions with the organization’s budget, security expectations, and long term goals.
+</p>
+            <h3>Conclusion</h3>
+            <p>The systems development life cycle provides a framework for managing technology from initial planning through operation, maintenance, and retirement. Linear, iterative, and incremental models offer different ways to organize this work. Linear development provides structure for stable requirements, iterative development supports learning and refinement, and incremental development allows useful capabilities to be delivered in stages. Each model has advantages, but each also requires careful planning and management.
+Ultimately, no single model is the best choice for every project. Systems engineers must understand the problem, the stakeholders, the level of uncertainty, and the consequences of failure before deciding how to proceed. Life cycle thinking also encourages organizations to consider sustainability, security, maintenance, and future changes from the beginning. By looking beyond initial development, teams can create digital systems that are more dependable, adaptable, cost effective, and responsible over the long term.
+</p>
+            <footer class="article-footer">
+                <h3>Sources:</h3>
+                <p>Federal Highway Administration. (n.d.). Systems engineering life cycle models. U.S. Department of Transportation. <a href="https://ops.fhwa.dot.gov/seits/sections/section2/2_7.html"/a></p>
+               <p>Holt, J. (2023). Systems engineering demystified: Apply modern model-based systems engineering techniques to build complex systems (2nd ed.). Packt Publishing.</p>
+               <p>National Aeronautics and Space Administration. (2017). NASA systems engineering handbook (NASA/SP-2016-6105 Rev. 2). https://www.nasa.gov/reference/systems-engineering-handbook/</p>        
+                <ol>
+                    <li>Sherugar, S., & Budiu, R. (2016, August 21). <em>Direct manipulation: Definition</em>. Nielsen Norman Group. Retrieved March 19, 2025 from <a href="https://www.nngroup.com/articles/direct-manipulation/">https://www.nngroup.com/articles/direct-manipulation/</a></li>
+                    </ol>
+            </footer>
+
+         <!-- Module 2.1 Blog Post Starts here -->
+      <article>
+            <header class="article-header">
+               <h2>Module 2.1 Blog Post</h2>
+            </header>
+            <h3>Introduction</h3>
+            <p>Think about the last time you used a website or application that made a simple task unnecessarily difficult. Maybe you had to search through several menus to find a setting or accidentally selected the wrong button because the interface was confusing. These experiences demonstrate an important problem in technology design: a product can function correctly from a technical perspective and still fail the people who use it.
+Human centered design (HCD) addresses this problem by placing users' needs, abilities, experiences, and goals at the center of the design process. Rather than assuming developers know what people need, HCD encourages designers to investigate real user experiences and continuously improve their solutions. ISO 9241-210 emphasizes understanding users, their tasks, and their environments throughout the development of interactive systems (International Organization for Standardization [ISO], 2019).
+In my opinion, the most important idea behind HCD is that people should not have to work around a design when the design could have been created to work better for them. Understanding perception, attention, and empathy helps designers recognize why users behave differently and how interface decisions influence their experiences. By combining the structured framework of ISO 9241-210 with the practical, empathetic approach in IDEO's Field Guide to Human Centered Design, designers can create technology that is more intuitive, accessible, and effective.
+</p>
+            <h3>ISO 9241-210 and IDEO's Field Guide</h3>
+            <p>ISO 9241-210 and IDEO's Field Guide to Human Centered Design share the goal of designing around people's needs, but they offer complementary perspectives. ISO 9241-210 provides a framework for incorporating human centered activities throughout a system's life cycle. Its principles include understanding the context of use, identifying user requirements, developing design solutions, and evaluating those solutions against users' needs (ISO, 2019). This process is iterative, meaning designers should refine their work as they learn more.
+IDEO.org's (2015) Field Guide to Human Centered Design emphasizes empathy, collaboration, experimentation, and creativity. Its inspiration, ideation, and implementation phases encourage designers to learn directly from people, explore potential solutions, build prototypes, and improve their ideas through feedback.
+I see ISO's main strength as its structured approach to making user needs part of the entire development process. IDEO's strength is helping designers discover needs they might otherwise overlook. For example, imagine a university developing a new student portal. The ISO framework could help establish requirements for viewing grades, registering for classes, and paying tuition. An IDEO inspired approach could involve interviewing students and observing how they currently complete these tasks.
+That research might reveal that students frequently miss registration deadlines because important information is hidden among unrelated notifications. Designers could develop a prototype with clearer headings, more visible deadlines, and simplified navigation, then ask students to test it.
+Neither approach is sufficient by itself. A structured process can still produce a poor design if developers misunderstand users, while empathy alone cannot guarantee that a solution is functional or reliable. Combining the two creates a stronger process in which user research informs design decisions and testing determines whether those decisions actually work.
+</p>
+            <h3>Perception, Attention, and Visual Hierarchy</h3>
+            <p>Human perception influences how people interpret information and recognize important elements on a screen. Users do not examine every part of an interface equally. Instead, size, contrast, spacing, position, and familiarity influence what attracts their attention. Visual hierarchy uses these characteristics to communicate which information matters most.
+Consider a university registration page containing deadlines, course listings, tuition information, and several action buttons. If every element uses the same font size and visual emphasis, students must work harder to determine where to look. A better design could place the registration deadline near the top, separate information into clearly labeled sections, and make the primary registration button easy to identify.
+This improves more than appearance. A clear visual hierarchy helps users locate information quickly and understand what to do next. However, designers must avoid assuming everyone perceives information identically. Users with color vision deficiencies might struggle with color-coded information, while users with low vision may have difficulty reading small text. The World Wide Web Consortium (W3C, n.d.) emphasizes the importance of accessible visual presentation, including readable content and distinguishable information.
+For example, a security dashboard might use green for safe systems and red for compromised systems. Although this provides a quick visual signal for some users, color alone does not communicate the status reliably to everyone. Adding descriptive labels, recognizable icons, and clear messages makes the information easier to understand.
+This illustrates why designing for people requires more than attractive colors and modern layouts. Designers must consider how information will be perceived in different situations and by people with different abilities. Good visual design directs attention without creating unnecessary barriers.
+</p>
+            <h3>Four UX Laws That Explain Human Behavior</h3>
+            <h4>Jakob's Law: Familiarity Reduces Learning</h4>
+            <p>Jakob's Law explains that users spend much of their time using other products and bring those experiences and expectations to new interfaces (Yablonski, 2020). People generally expect familiar conventions, such as a magnifying glass representing search or a shopping cart leading to selected products.
+A university portal can use this principle by placing navigation in recognizable locations and using straightforward labels such as "Grades," "Courses," and "Account Settings." Students can then focus on completing their tasks instead of learning an unfamiliar interface.
+Unusual icons and inconsistent navigation may make a product look different, but they can also create confusion. I believe Jakob's Law demonstrates that innovation should solve a problem rather than introduce unnecessary differences. Designers should preserve familiar patterns when they help users and change them when there is a clear benefit.
+</p>
+            <h4>Fitts's Law: Make Important Actions Easy to Select</h4>
+            <p>Fitts's Law describes how target size and distance influence the time required to reach and select an interactive target. Larger targets that are closer to the user's current position are generally faster and easier to select (Yablonski, 2020).
+This principle matters when designing buttons, links, and touchscreen controls. For instance, a small "Submit" button placed far from the final fields of a long form can make completing the task inconvenient. A clearly labeled button with an adequate target size, positioned near the relevant fields, makes the interaction easier.
+Designers should also consider the consequences of mistakes. A button that permanently deletes an account should not be activated accidentally just because it is large and easy to reach. Clear labels and appropriate confirmation steps can protect users. Therefore, Fitts's Law is not simply about making every action faster; it is about making intended actions easier while reducing errors.
+</p>
+            <h4>Hick's Law: Simplify Decisions Without Removing Control</h4>
+            <p>Hick's Law explains that decision time generally increases as the number and complexity of choices increase (Yablonski, 2020). When users encounter too many options simultaneously, determining what to do can become difficult.
+Imagine a university IT support page containing 30 equally prominent links for password resets, networking, software installation, hardware problems, and account access. Even if every link is useful, users must first figure out which option applies to their situation.
+Grouping services into clear categories, highlighting common tasks, and providing a search function can reduce this burden. A guided troubleshooting process could also ask a few relevant questions before displaying specific solutions.
+However, simplifying choices does not mean hiding useful features. Experienced users may prefer direct access to advanced settings, while beginners might need additional guidance. Effective design organizes options around user goals while preserving appropriate flexibility. More choices do not automatically provide more control; understandable choices often provide a better experience.
+</p>
+            <h4>Miller's Law: Respect the Limits of Working Memory</h4>
+            <p>Miller's Law is commonly associated with the limited capacity of working memory. Miller (1956) discussed immediate memory capacity and how grouping information into meaningful chunks can help people process it. In UX design, this principle encourages designers to avoid overwhelming users with too much information at once.
+For example, a password reset page containing lengthy instructions, unrelated links, and several warning messages may make the next step difficult to identify. Breaking the process into manageable stages and grouping related information can help users complete the task.
+The same idea applies to navigation menus and technical instructions. Organizing settings into categories such as security, privacy, and notifications makes a complex interface easier to understand.
+However, Miller's Law should not be interpreted as a strict requirement to limit every interface to seven items. Memory depends on context, familiarity, and the complexity of the information. The goal is to make information easier to process, not simply to count the number of visible options.
+Together, these four laws explain how familiarity, target size, decision complexity, and memory influence usability. They provide useful guidance, but designers should still test their decisions with real users rather than assuming a principle guarantees success.
+</p>
+            <h3>Empathy and Real World User Needs</h3>
+            <p>UX laws help explain human behavior, but they cannot replace empathy. Empathy involves understanding people's experiences, challenges, motivations, and environments. IDEO.org (2015) emphasizes learning directly from users instead of relying exclusively on assumptions.
+Consider a student struggling to use an online learning platform. A developer might assume the student needs a more attractive dashboard. However, an interview or usability test could reveal that assignment deadlines appear differently across courses, the platform is difficult to use on a phone, or its controls do not work well with assistive technology.
+These students use the same product but experience different challenges. Empathy helps designers recognize those differences and develop solutions based on actual needs.
+It also changes how designers interpret mistakes. If users repeatedly click the wrong button, the problem might be unclear labeling, similar looking controls, or insufficient feedback. Instead of blaming users, designers can investigate why the interface encourages mistakes.
+Of course, empathy does not mean implementing every request. Users may have conflicting preferences, and security, technical, or financial constraints may limit available solutions. Its value is that it helps designers understand the reasons behind users' behavior and make more informed decisions.
+</p>
+            <h3>Applying Human Centered Design Early</h3>
+            <p>Usability should be considered before a product is fully developed. Waiting until the end to evaluate the user experience can allow expensive design problems to become embedded in a system.
+A stronger process begins by identifying users and their goals, investigating their environment, and developing an understanding of their needs. Designers can then build simple prototypes and ask representative users to complete realistic tasks. Observing hesitation, confusion, and mistakes can reveal issues that technical testing alone might miss.
+For example, a university IT team designing a support portal could discover that students do not know which support category to select. A prototype with familiar labels, clearly organized categories, and an understandable confirmation message could address that problem. Jakob's Law would encourage familiar navigation, Fitts's Law would inform button design, Hick's Law would guide category organization, and Miller's Law would support clear instructions.
+Empathy and usability testing would determine whether these decisions actually help students. The team could revise the design based on feedback and repeat the evaluation, reflecting ISO 9241-210's emphasis on iterative development (ISO, 2019).
+Accessibility must also remain part of the process. Testing across devices, assistive technologies, and different levels of technical experience helps identify barriers before they become permanent features of the product.
+</p>
+            <h3>Conclusion</h3>
+            <p>Human centered design changes how we evaluate technology. Instead of asking only whether a system works, designers should ask whether people can understand it, navigate it, and use it to accomplish their goals.
+ISO 9241-210 provides a structured development framework, while IDEO's Field Guide emphasizes empathy, exploration, and experimentation. Perception and visual hierarchy influence what users notice, while Jakob's, Fitts's, Hick's, and Miller's laws explain how familiarity, target size, choices, and memory affect interactions.
+My biggest takeaway is that design principles should support an understanding of people rather than replace it. No single law guarantees that an interface will work for everyone. Designers must observe real behavior, consider accessibility, and remain willing to revise their assumptions.
+Technology should make people's lives easier instead of requiring them to become experts at navigating poorly designed systems. When designers begin with human needs and continuously evaluate their solutions, they can create products that are functional, intuitive, inclusive, and genuinely useful.
+</p>
+
+            <footer class="article-footer">
+                <h3>Sources:</h3>
+               <p>IDEO.org. (2015). The field guide to human-centered design. https://www.designkit.org/resources/1</p>
+               <p>International Organization for Standardization. (2019). Ergonomics of human-system interaction—Part 210: Human-centred design for interactive systems (ISO Standard No. 9241-210:2019). https://www.iso.org/standard/77520.html</p>
+               <p>Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits on our capacity for processing information. Psychological Review, 63(2), 81–97. https://doi.org/10.1037/h0043158</p>
+               <p>World Wide Web Consortium. (n.d.). Understanding success criterion 1.4.8: Visual presentation. Web Accessibility Initiative. https://www.w3.org/WAI/WCAG21/Understanding/visual-presentation.html</p>
+               <p>Yablonski, J. (2020). Laws of UX: Using psychology to design better products & services. O'Reilly Media.</p>
+      
+                <ol>
+                    <li>Sherugar, S., & Budiu, R. (2016, August 21). <em>Direct manipulation: Definition</em>. Nielsen Norman Group. Retrieved March 19, 2025 from <a href="https://www.nngroup.com/articles/direct-manipulation/">https://www.nngroup.com/articles/direct-manipulation/</a></li>
+                    </ol>
+            </footer>
+
+         <!-- Module 2.2 Blog Post Starts here -->
+         
+<article>
+    <header class="article-header">
+        <h2>Module 2.2 Blog Post</h2>
+    </header>
+
+    <h3>Introduction: Understanding What Makes Technology Usable</h3>
+    <p>
+        Think about how many times you have used an application or website without really thinking about how it works. You probably know where to find certain settings, how to navigate between different pages, and which buttons to select because you have used similar systems before. However, when an application changes its layout or places familiar features somewhere unexpected, even a simple task can suddenly become frustrating. These experiences demonstrate that usability is about more than whether a digital system technically works. It is also about how easily people can understand, learn, and interact with it.
+    </p>
+    <p>
+        Usability depends heavily on how people process information, remember previous experiences, and develop expectations about technology. Memory and mental models influence how users interact with interfaces, while habits allow people to complete familiar tasks without constantly thinking about every individual action. Good design takes advantage of these behaviors by creating consistent layouts, recognizable controls, and helpful feedback. Poor design, on the other hand, forces users to remember unnecessary information, figure out unfamiliar interactions, and question whether their actions were successful.
+    </p>
+    <p>
+        One concept that helps explain this is Tesler's Law, also known as the law of conservation of complexity. It explains that every system contains some complexity that cannot be completely removed, meaning designers must decide whether the user or the system will handle it (Yablonski, 2024). This connects closely to Jeff Johnson's <em>Designing with the Mind in Mind</em>, which explains how human memory, attention, recognition, and learned behaviors influence interface design (Johnson, 2020).
+    </p>
+    <p>
+        In my opinion, a truly usable digital system is one that allows people to accomplish their goals without having to constantly think about how the system works. Technology should support the way people naturally process information instead of making simple tasks unnecessarily complicated.
+    </p>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3" alt="Person working at a laptop with a digital interface visible on the screen" style="width:100%; height:auto;">
+        <figcaption>
+            Digital technology is part of everyday life, making intuitive and usable interfaces increasingly important. Image source: <a href="https://unsplash.com/" target="_blank">Unsplash</a>.
+        </figcaption>
+    </figure>
+
+    <h3>How Memory and Mental Models Influence User Interaction</h3>
+    <p>
+        Human memory plays a major role in how people interact with digital systems. Users frequently rely on information they have learned from previous experiences instead of trying to figure out every interaction from the beginning. For example, someone who regularly uses a computer probably knows that pressing Ctrl+C copies selected information and Ctrl+V pastes it somewhere else. They do not need to stop and think about what those commands do every time they use them. The interaction has become familiar through repetition.
+    </p>
+    <p>
+        However, human memory is not perfect. People can forget instructions, overlook information, or have difficulty remembering where something was located. Johnson (2020) discusses how limited attention and imperfect memory influence interface design. This is important because designers should not expect users to remember information that could reasonably be displayed on the screen.
+    </p>
+    <p>
+        One example is an online shopping checkout process. Imagine selecting several products, entering your shipping information, and then being taken to a payment page that no longer displays your order details. The user might have to remember which products they selected, how much everything costs, and whether shipping was included. This creates unnecessary mental effort because the system could simply display an order summary throughout the process.
+    </p>
+    <p>
+        Mental models are another important part of usability. A mental model is the understanding someone develops about how a system works based on previous experiences and observations. For example, most people understand that a trash can icon represents deleting something, a magnifying glass represents searching, and a house icon usually leads back to a homepage. These associations help people navigate applications without needing lengthy explanations.
+    </p>
+    <p>
+        The problem occurs when a digital system behaves differently from what users expect. If a settings icon unexpectedly opens a help page or a familiar navigation button performs an entirely different action, users may become confused. They have developed an expectation based on previous experiences, but the interface does not match that expectation.
+    </p>
+    <p>
+        Johnson (2020) explains the importance of designing around the way people understand and interact with information. I think this is one of the most important ideas in usability because designers should not expect users to completely change their habits just to accommodate an unusual interface. Familiar patterns make it easier to understand what an application does and where important features are located.
+    </p>
+
+    <h3>Recognition Is Easier Than Recall</h3>
+    <p>
+        One of the most useful principles discussed in <em>Designing with the Mind in Mind</em> is that recognition is easier than recall. Recognition involves identifying something that is already familiar when it is presented, while recall requires retrieving information from memory without necessarily having a visual reminder (Johnson, 2020).
+    </p>
+    <p>
+        A good example is remembering passwords. If a website requires someone to create a complicated password and then expects them to remember it every time they log in, the system is placing a large amount of responsibility on the user's memory. Password managers help address this issue by securely storing login information so users do not have to remember every individual password.
+    </p>
+    <p>
+        Another example is navigation menus. An application that displays clearly labeled options allows users to recognize where they need to go instead of remembering a complicated sequence of steps. For instance, having visible options for account settings, notifications, and privacy makes it easier to find those features than requiring users to remember where they were hidden in a previous session.
+    </p>
+    <p>
+        This principle also explains why recognizable icons should usually be accompanied by text when their meaning might not be obvious. Although experienced users may understand what certain symbols represent, someone unfamiliar with the application might not. Providing both an icon and a descriptive label reduces the amount of information users must recall.
+    </p>
+    <p>
+        I think recognition over recall is especially important because people use so many different applications throughout the day. They should not have to memorize the individual layout and behavior of every system they interact with. Good interfaces make useful information visible when people need it.
+    </p>
+
+    <h3>How Interface Consistency and System Feedback Improve Usability</h3>
+    <p>
+        Consistency is another major factor in creating usable digital systems. When buttons, menus, icons, and navigation controls behave consistently, users can develop habits that make interacting with an application easier. Once someone learns how a particular feature works, they should be able to rely on that knowledge throughout the rest of the system.
+    </p>
+    <p>
+        For example, most operating systems use familiar conventions for opening files, saving documents, and accessing settings. When these controls remain consistent, users can transfer their knowledge from one application to another. However, if every application uses completely different symbols, layouts, and interaction patterns, users have to spend additional time learning how each one works.
+    </p>
+    <p>
+        Nielsen (2024) identifies consistency and standards as an important usability heuristic. Interfaces should follow established conventions so users do not have to wonder whether different words, situations, or actions mean the same thing. This does not mean every application needs to look identical. Instead, important interactions should remain predictable enough that users can understand them.
+    </p>
+    <p>
+        System feedback is equally important. Feedback is the information a system provides after someone performs an action. When a user clicks a button, uploads a file, submits a form, or changes a setting, the system should communicate what happened.
+    </p>
+    <p>
+        Imagine uploading an important document to an online storage service. After selecting the file, nothing appears to happen. There is no loading indicator, progress bar, or confirmation message. The user might wonder whether the upload started, whether the file was accepted, or whether they need to try again. This uncertainty can lead to repeated actions and potentially duplicate files.
+    </p>
+    <p>
+        A better design would display an upload progress indicator followed by a confirmation message once the file has been successfully saved. This provides reassurance and allows the user to continue without questioning the system.
+    </p>
+    <p>
+        Nielsen (2024) describes this as visibility of system status. Users should be kept informed about what is happening through appropriate and timely feedback. I think this is particularly important because people should not have to guess whether their actions were successful. A system that communicates clearly builds trust and makes interactions feel more predictable.
+    </p>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3" alt="Smartphone displaying a mobile application interface" style="width:100%; height:auto;">
+        <figcaption>
+            Familiar mobile interfaces and consistent navigation help users understand how to interact with applications. Image source: <a href="https://unsplash.com/" target="_blank">Unsplash</a>.
+        </figcaption>
+    </figure>
+
+    <h3>Tesler's Law: Understanding the Conservation of Complexity</h3>
+    <p>
+        Tesler's Law, also known as the law of conservation of complexity, explains that every digital system has some level of complexity that cannot be completely eliminated. The important question is whether the user or the system should be responsible for handling that complexity (Yablonski, 2024).
+    </p>
+    <p>
+        This principle is especially interesting because it challenges the idea that making an application simpler means removing features. In reality, many systems perform complicated tasks behind the scenes. Designers cannot always remove that complexity, but they can determine how much of it the user has to deal with.
+    </p>
+    <p>
+        A good example is an online checkout process. Purchasing something online requires several pieces of information, including a shipping address, payment method, contact information, and order details. These requirements cannot simply disappear because the customer wants a faster checkout experience. However, designers can make the process easier by allowing users to save their information, automatically fill in previously entered details, and provide a clear order summary.
+    </p>
+    <p>
+        Another example is sending an email. An email application handles several complicated processes, such as connecting to mail servers, identifying recipients, and transmitting information. The user does not need to understand all of these technical details. They simply enter a recipient, write a message, and select send. The system handles the complexity in the background.
+    </p>
+    <p>
+        I think Tesler's Law is important because it highlights a responsibility that designers sometimes overlook. It is easier for developers to leave complicated processes exposed than to spend time building features that simplify them. However, this shifts the burden onto people who may not understand how the system works.
+    </p>
+    <p>
+        Yablonski (2024) explains that designers should take on as much of the unavoidable complexity as possible rather than transferring it to users. I agree with this because people should not need technical knowledge to complete ordinary tasks. A well-designed application should handle repetitive work automatically while still providing enough information and control for users to understand what is happening.
+    </p>
+    <p>
+        However, there is also a balance to consider. Simplifying an interface too much can remove important information or make advanced features difficult to access. A good design should reduce unnecessary effort without hiding functionality that users actually need.
+    </p>
+
+    <h3>How Poor Design Creates Unnecessary Cognitive Load</h3>
+    <p>
+        Cognitive load refers to the mental effort required to process information and complete a task. Every interaction requires some amount of thinking, but poorly designed systems can create additional mental work that serves no real purpose. This is especially noticeable when users have to remember information, interpret unclear instructions, or repeatedly navigate through confusing menus.
+    </p>
+    <p>
+        One example I have experienced with technology is working through applications that place important settings in different locations depending on the page or section being used. Instead of having a consistent settings area, the user might have to search through several menus to find options that should be easy to access. This interrupts the task and requires additional attention that could have been spent on something more important.
+    </p>
+    <p>
+        Another common example is an application that provides no clear indication when a button has been selected. Users might click the same button multiple times because they are unsure whether the first click registered. This can be particularly frustrating when submitting forms, downloading files, or making online purchases.
+    </p>
+    <p>
+        Poor error messages also contribute to cognitive load. Imagine entering information into a form and receiving a message that simply says "Error 404" or "Invalid input" without explaining what went wrong. The user now has to figure out what the message means, identify the problem, and determine how to correct it.
+    </p>
+    <p>
+        A more usable system would provide a clear explanation, such as indicating that a required field is missing or that a password does not meet the necessary requirements. Nielsen (2024) emphasizes that error messages should help users recognize, understand, and recover from problems. This is another example of how good design can prevent frustration by providing useful information at the right time.
+    </p>
+    <p>
+        Johnson's (2020) discussion of attention and memory also helps explain why these problems matter. People have limited attention, and unnecessary interruptions make it harder to focus on the task they are trying to complete. Instead of making users think harder, designers should organize information and interactions so that the most important steps are easy to understand.
+    </p>
+    <p>
+        I believe this is where the difference between a technically functional product and a usable product becomes clear. An application might successfully complete every operation it was programmed to perform, but if users constantly struggle to figure out how to perform those operations, the design has failed to support them effectively.
+    </p>
+
+    <h3>Habits, Familiarity, and Learning Through Repetition</h3>
+    <p>
+        Habits are another important part of digital usability. People naturally become accustomed to the tools and systems they use regularly. After repeating the same actions over time, certain interactions become almost automatic. For example, someone who uses a computer every day probably does not consciously think about how to open a browser, switch between tabs, or access their downloads folder. These actions become familiar routines.
+    </p>
+    <p>
+        Johnson (2020) discusses how learning from experience and performing learned actions are easier than repeatedly solving problems. This is important because interfaces should allow users to build knowledge over time instead of forcing them to relearn the same interactions.
+    </p>
+    <p>
+        Consider a mobile banking application. Once users become familiar with checking their account balance, viewing transactions, and transferring money, they expect those features to remain in predictable locations. If an update suddenly changes the entire layout without a clear reason, users might struggle to complete tasks they previously performed without thinking.
+    </p>
+    <p>
+        Software updates are sometimes necessary, and improving an interface can be beneficial. However, designers should consider the habits users have already developed. If major changes are introduced, providing clear explanations, recognizable controls, and helpful guidance can make the transition easier.
+    </p>
+    <p>
+        This is another reason consistency matters. Familiarity reduces the amount of effort required to use a system, while unpredictable changes can interrupt established habits. A good interface should make repeated tasks easier over time rather than continually introducing new obstacles.
+    </p>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="Digital dashboard displaying organized information and data visualizations" style="width:100%; height:auto;">
+        <figcaption>
+            Organized dashboards help users recognize patterns and understand information without having to remember every detail. Image source: <a href="https://unsplash.com/" target="_blank">Unsplash</a>.
+        </figcaption>
+    </figure>
+
+    <h3>Putting These Principles Into Practice</h3>
+    <p>
+        When combining memory, mental models, consistency, feedback, and Tesler's Law, it becomes easier to understand what makes a digital system usable. Designers should begin by identifying what users are trying to accomplish and what information they need to complete those tasks. From there, they can develop interfaces that use familiar patterns, provide clear instructions, and reduce unnecessary decisions.
+    </p>
+    <p>
+        For example, imagine designing a file management application. Users should be able to recognize familiar folder icons, understand where their files are stored, and move between locations without having to memorize complicated instructions. The system should provide feedback when files are uploaded, moved, renamed, or deleted. If an error occurs, it should explain what happened and how to correct it.
+    </p>
+    <p>
+        Tesler's Law would encourage designers to automate repetitive tasks, such as organizing files or remembering frequently used locations, rather than requiring users to perform every step manually. Recognition over recall would encourage visible navigation and recently accessed files, while consistency would ensure that buttons and menus behave predictably.
+    </p>
+    <p>
+        Testing these features with actual users would also help identify problems that designers might overlook. A feature that seems obvious to someone who developed the application might not make sense to someone using it for the first time. Observing how people interact with a system can reveal where they hesitate, make mistakes, or become confused.
+    </p>
+    <p>
+        Ultimately, usability should be evaluated by how successfully people accomplish their goals, not simply by how many features a product offers. The goal should be to create a system that supports users without demanding unnecessary attention or memory.
+    </p>
+
+    <h3>Conclusion: Good Design Should Make Technology Feel Natural</h3>
+    <p>
+        After looking at memory, mental models, habits, consistency, system feedback, and Tesler's Law, I think the biggest takeaway is that usability depends on understanding how people naturally interact with technology. People rely on previous experiences, familiar patterns, and learned behaviors to complete everyday tasks. When digital systems support these behaviors, interactions become easier and more predictable.
+    </p>
+    <p>
+        Johnson's <em>Designing with the Mind in Mind</em> demonstrates why recognition, memory, and attention should influence interface design. Tesler's Law explains why designers should take responsibility for reducing unnecessary complexity instead of forcing users to handle every complicated process themselves. Nielsen's usability principles also demonstrate the importance of consistency, clear feedback, and helpful error messages.
+    </p>
+    <p>
+        Personally, I think one of the most frustrating things about poorly designed technology is having to spend more time figuring out how to use something than actually completing the task. Whether it is searching through confusing settings, trying to determine whether a document saved correctly, or dealing with an application that changes familiar controls, these experiences create unnecessary frustration.
+    </p>
+    <p>
+        A good digital system should allow people to develop habits, recognize familiar interactions, and trust that their actions will produce understandable results. It should also provide enough flexibility for different users without overwhelming them with unnecessary choices or information.
+    </p>
+    <p>
+        At the end of the day, technology should work around people's needs rather than expecting people to work around technology. The most usable systems are often the ones that require the least amount of unnecessary thought because the designers have already considered the difficult parts. That is what I believe separates a functional digital product from one that is genuinely well designed.
+    </p>
+
+    <footer class="article-footer">
+        <h3>References</h3>
+        <ol>
+            <li>
+                Johnson, J. (2020).
+                <em>Designing with the mind in mind: Simple guide to understanding user interface design guidelines</em>
+                (3rd ed.). Morgan Kaufmann.
+                <a href="https://www.sciencedirect.com/book/monograph/9780128182024/designing-with-the-mind-in-mind" target="_blank">
+                    https://www.sciencedirect.com/book/monograph/9780128182024/designing-with-the-mind-in-mind
+                </a>
+            </li>
+            <li>
+                Nielsen, J. (2024, January 30).
+                <em>10 usability heuristics for user interface design</em>.
+                Nielsen Norman Group.
+                <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank">
+                    https://www.nngroup.com/articles/ten-usability-heuristics/
+                </a>
+            </li>
+            <li>
+                Norman, D. A. (2013).
+                <em>The design of everyday things: Revised and expanded edition</em>.
+                Basic Books.
+            </li>
+            <li>
+                Yablonski, J. (2024).
+                <em>Laws of UX: Using psychology to design better products and services</em>
+                (2nd ed.). O'Reilly Media.
+                <a href="https://lawsofux.com/articles/2024/teslers-law/" target="_blank">
+                    https://lawsofux.com/articles/2024/teslers-law/
+                </a>
+            </li>
+        </ol>
+
+        <h4>Image Credits</h4>
+        <p>
+            All three photographs are sourced from Unsplash and are used under the Unsplash License.
+            <a href="https://unsplash.com/license" target="_blank">
+                https://unsplash.com/license
+            </a>
+        </p>
+    </footer>
+</article>
+         <!-- Module 3.1 Blog Post Starts here -->
+         
+<article>
+    <header class="article-header">
+        <h2>Module 3.1 Blog Post</h2>
+    </header>
+
+    <h3>Introduction: More Than Just How an Interface Looks</h3>
+    <p>
+        Think about the last time you opened an application or website and immediately knew where to go without having to think about it. Maybe the navigation menu was exactly where you expected it to be, an important button stood out from the rest of the page, or the layout made it easy to understand what you needed to do next. These experiences might seem simple, but they are usually the result of intentional design decisions. Visual and interaction design influence how people move through digital interfaces, understand information, and decide what actions to take.
+    </p>
+    <p>
+        An interface is not just a collection of buttons, colors, images, and text. Every design choice communicates something to the user. The placement of a button can suggest its importance, the color of an element can attract attention, and the way a menu responds to an interaction can determine whether someone understands what happened. When these elements work together, users can navigate a system naturally. When they do not, even basic tasks can become frustrating.
+    </p>
+    <p>
+        Several principles from user experience design help explain why certain interfaces work better than others. The Aesthetic-Usability Effect explains how visual attractiveness influences people's perception of usability, the Von Restorff Effect explains why visually distinctive elements attract attention and are remembered, and Postel's Law describes the importance of designing systems that handle different user inputs appropriately (Yablonski, 2024).
+    </p>
+    <p>
+        These concepts connect with Jeff Johnson's <em>Designing with the Mind in Mind</em>, which explores how human perception, attention, memory, and decision-making influence interface design (Johnson, 2020). In my opinion, good interface design should make it easy for people to understand what is available, recognize what actions they can take, and move through a system without unnecessary confusion. A successful design should not just look good; it should make sense to the people using it.
+    </p>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="People collaborating around a laptop and interacting with digital technology" style="width:100%; height:auto;">
+        <figcaption>
+            Digital interfaces are often used collaboratively and in different environments, making clear visual communication important. Image source: <a href="https://unsplash.com/" target="_blank">Unsplash</a>.
+        </figcaption>
+    </figure>
+
+    <h3>How Interface Layout Influences User Behavior</h3>
+    <p>
+        Interface layout is one of the first things people notice when interacting with a digital product. It determines how information is organized, where important controls are located, and how users move between different sections. A well-organized layout makes it easier to understand the purpose of a page, while a poorly organized one can make users spend more time searching for information than actually completing their tasks.
+    </p>
+    <p>
+        One important part of layout design is visual hierarchy. Visual hierarchy uses differences in size, spacing, color, contrast, and positioning to communicate the importance of different elements. For example, a website might use a large heading to introduce a section, smaller headings to organize related information, and a noticeable button to identify the primary action. This creates a natural order that helps users understand where to look first.
+    </p>
+    <p>
+        Johnson (2020) explains that human vision is naturally influenced by visual structure and that people rely on patterns to organize what they see. This means designers should not place interface elements randomly and expect users to understand their purpose. Related information should be grouped together, important actions should be easy to identify, and the overall layout should communicate how different parts of the system relate to one another.
+    </p>
+    <p>
+        For example, consider an online banking application. When someone opens the application, they probably want to see their account balance, recent transactions, and common actions such as transferring money or paying bills. If these features are buried inside several different menus, the user has to spend unnecessary time navigating the interface. A better layout would place the most frequently used information in recognizable locations and make important actions easy to access.
+    </p>
+    <p>
+        Layout also affects how people move through a process. A checkout page that separates shipping information, payment details, and order confirmation into clearly organized sections creates a more understandable experience than placing everything on one crowded screen. Users can focus on one part of the process at a time instead of trying to interpret several unrelated elements.
+    </p>
+    <p>
+        I think the biggest mistake designers can make is assuming that adding more information automatically makes an interface more useful. Sometimes reducing visual clutter and organizing information more effectively provides a much better experience. The goal should be to make the next step obvious without overwhelming users with unnecessary information.
+    </p>
+
+    <h3>Control Design: Making Interactions Understandable</h3>
+    <p>
+        While layout determines how information is arranged, control design determines how users interact with that information. Controls include buttons, sliders, dropdown menus, checkboxes, text fields, navigation icons, and other elements that allow people to perform actions.
+    </p>
+    <p>
+        A good control should communicate what it does and what will happen when someone interacts with it. For example, a button labeled "Save Changes" provides a much clearer explanation than a button that simply says "Continue" when the user is editing account information. Descriptive labels help people understand the purpose of an action before selecting it.
+    </p>
+    <p>
+        The size and placement of controls also influence usability. Buttons that are too small, positioned too close together, or difficult to distinguish can cause users to select the wrong option. This is especially important on mobile devices, where people interact with interfaces using their fingers instead of a mouse.
+    </p>
+    <p>
+        Johnson (2020) discusses how human hand-eye coordination and the physical limitations of interaction influence interface design. Designers need to consider how people physically interact with controls instead of assuming everyone can make precise selections. Providing appropriately sized buttons, adequate spacing, and clear labels makes an interface easier to use for a wider range of people.
+    </p>
+    <p>
+        Another important consideration is system feedback. When someone selects a button, submits a form, or changes a setting, the interface should communicate that the action was recognized. A button might change appearance when selected, a loading indicator might appear while information is being processed, or a confirmation message might indicate that a task was completed successfully.
+    </p>
+    <p>
+        Without feedback, users may become uncertain about whether their actions worked. For example, imagine selecting a button to submit an online payment and receiving no visible response. Someone might select the button again because they do not know whether the first attempt went through. This could create unnecessary frustration or even result in duplicate transactions.
+    </p>
+    <p>
+        Nielsen's (2024) usability heuristics emphasize the importance of keeping users informed about system status. I think this is one of the most practical design principles because people should not have to guess what an application is doing. Good interaction design provides clear responses that make the system feel predictable and trustworthy.
+    </p>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3" alt="Smartphone showing a mobile application interface" style="width:100%; height:auto;">
+        <figcaption>
+            Mobile interfaces rely on understandable controls and appropriately organized layouts to support everyday interactions. Image source: <a href="https://unsplash.com/" target="_blank">Unsplash</a>.
+        </figcaption>
+    </figure>
+
+    <h3>The Aesthetic-Usability Effect: Why Appearance Matters</h3>
+    <p>
+        The Aesthetic-Usability Effect explains that people tend to perceive visually attractive products as easier to use, even when their actual functionality might not be better than less attractive alternatives (Yablonski, 2024). In other words, the way something looks can influence how people feel about using it before they have even interacted with it.
+    </p>
+    <p>
+        This principle is important because first impressions can influence whether someone wants to continue using a digital product. A website with a clean layout, readable typography, consistent colors, and professional images might immediately feel more trustworthy than a website with cluttered text, inconsistent spacing, and outdated visual elements.
+    </p>
+    <p>
+        Kurosu and Kashimura (1995) explored this relationship through research involving different ATM interface layouts. Their findings showed that aesthetic qualities influenced people's judgments of apparent usability. This demonstrates that visual attractiveness can affect how people evaluate an interface, even when appearance does not necessarily reflect how efficiently the interface functions.
+    </p>
+    <p>
+        A good example would be comparing two online shopping websites. The first website has a clean layout, attractive product images, consistent typography, and clearly organized categories. The second website contains similar products but uses inconsistent fonts, crowded menus, and poorly organized information. Even if both websites technically offer the same shopping features, someone might feel more comfortable using the first one.
+    </p>
+    <p>
+        However, there is an important limitation to this effect. A visually attractive interface does not automatically provide a good user experience. A website might look impressive but still have confusing navigation, slow loading times, or buttons that are difficult to find. Nielsen Norman Group explains that attractive interfaces can cause users to overlook minor usability problems, but serious problems eventually become difficult to ignore (Moran, 2024).
+    </p>
+    <p>
+        I think this is something designers need to remember because it is easy to become focused on making a product look modern while overlooking how it actually works. A good design should combine appearance and functionality. Visual appeal should support usability rather than distract from problems that need to be corrected.
+    </p>
+
+    <h3>The Von Restorff Effect: Making Important Elements Stand Out</h3>
+    <p>
+        The Von Restorff Effect, also known as the isolation effect, explains that when several similar objects are presented together, the one that looks noticeably different is more likely to attract attention and be remembered (Yablonski, 2024).
+    </p>
+    <p>
+        This principle is commonly used in interface design to highlight important information and actions. For example, a website might display several navigation links using the same color and style but use a contrasting color for its primary "Sign Up" button. Because the button looks different from the surrounding elements, users are more likely to notice it.
+    </p>
+    <p>
+        Another example is an online shopping website displaying a limited-time sale. If every product has the same visual presentation, a discount label or highlighted price can help users recognize which items are being promoted. The distinctive element attracts attention and communicates that the information is important.
+    </p>
+    <p>
+        However, I think this principle can easily be misused. If every button, notification, advertisement, and heading uses a different bright color, nothing really stands out anymore. Instead of guiding attention, the interface becomes visually overwhelming. Designers need to be selective about which elements deserve additional emphasis.
+    </p>
+    <p>
+        Johnson's (2020) discussion of limited attention helps explain why this matters. People cannot focus equally on every element presented to them. Important actions should be visually distinguishable, but the rest of the interface should remain organized enough that users can understand the overall structure.
+    </p>
+    <p>
+        In my opinion, the best use of the Von Restorff Effect is when a designer highlights something that genuinely matters to the user, such as an important notification, a primary action, or a warning about a potentially destructive operation. The purpose should be to improve communication rather than simply attract attention.
+    </p>
+
+    <h3>Postel's Law: Designing Interfaces That Handle User Input</h3>
+    <p>
+        Postel's Law is commonly summarized as being liberal in what a system accepts and conservative in what it sends. In UX design, this principle encourages systems to handle reasonable variations in user input while providing consistent and predictable outputs (Yablonski, 2024).
+    </p>
+    <p>
+        One example is entering a phone number into an online form. Some users might type their number with parentheses, spaces, or hyphens, while others might enter the same number without any formatting. A poorly designed form might reject the entry simply because it does not match one exact format. A more user-friendly system would recognize that these entries represent the same type of information and process them appropriately.
+    </p>
+    <p>
+        Another example involves searching for information. Users might enter a search term using different capitalization, extra spaces, or slightly different wording. A flexible search system should attempt to understand what someone is looking for instead of requiring perfect input every time.
+    </p>
+    <p>
+        This principle is especially important because people do not always interact with technology in predictable ways. They make typing mistakes, use different terminology, and approach tasks with different levels of experience. A system that is overly strict can create unnecessary frustration.
+    </p>
+    <p>
+        However, accepting different forms of input does not mean ignoring security or data accuracy. For example, a banking application should not accept incomplete payment information or silently process invalid account details. Designers need to determine which variations can be handled safely and which require clarification from the user.
+    </p>
+    <p>
+        Postel's Law connects with Johnson's (2020) discussion of human behavior because it recognizes that people should not be expected to interact with systems in perfectly consistent ways. Interfaces should accommodate reasonable differences while communicating clearly when information needs to be corrected.
+    </p>
+    <p>
+        I think this law demonstrates an important difference between designing for computers and designing for people. Computers often require precise instructions, but people naturally make small mistakes and approach tasks differently. Good interface design should account for that instead of making every minor variation a problem.
+    </p>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f" alt="Computer screen displaying a digital dashboard with organized information and visual elements" style="width:100%; height:auto;">
+        <figcaption>
+            Clear dashboards and visual organization help users understand information and identify important actions. Image source: <a href="https://unsplash.com/" target="_blank">Unsplash</a>.
+        </figcaption>
+    </figure>
+
+    <h3>Interface Logic: A Positive and Frustrating User Experience</h3>
+    <p>
+        One of the things I notice most when using different applications is how much the logic behind an interface affects the overall experience. When an application behaves the way I expect, I usually do not think much about the design. I simply complete the task and move on. However, when buttons behave unexpectedly, menus are difficult to understand, or an application does not communicate what is happening, the experience becomes much more noticeable.
+    </p>
+    <p>
+        One frustrating experience I can relate to is working through an online form that requires several steps to complete. Imagine entering personal information, selecting different options, and moving to the next page, only to discover that an error occurred and all the previously entered information has disappeared. Instead of correcting one small problem, the user has to start over and repeat the entire process.
+    </p>
+    <p>
+        The problem in this situation is not necessarily the form itself. It is the way the system handles the interaction. A better design would preserve previously entered information, identify the specific field that needs correction, and provide a clear explanation of the problem. This would allow users to recover without repeating unnecessary work.
+    </p>
+    <p>
+        This experience connects with several UX principles. Postel's Law would encourage the system to accept reasonable variations in information, while clear visual hierarchy would help identify the fields that need attention. The system should also provide immediate feedback so users understand what went wrong.
+    </p>
+    <p>
+        On the other hand, a positive experience is when an application provides a clear sequence of actions and responds immediately to user input. For example, when using a well-designed file management application, selecting a file, moving it into a folder, and receiving confirmation that the action was completed feels natural. The controls are familiar, the available actions are understandable, and the interface provides feedback without requiring additional effort.
+    </p>
+    <p>
+        This is what I believe good interface logic should accomplish. Users should be able to predict what will happen when they interact with something, and the system should behave consistently with those expectations. If an action cannot be completed, the interface should explain why and provide a reasonable way to recover.
+    </p>
+    <p>
+        Johnson (2020) explains that people rely on learned experiences and recognizable patterns when interacting with technology. This helps explain why predictable interfaces feel more comfortable. When users already understand how an interaction works, they can focus on their actual goals instead of trying to figure out the system.
+    </p>
+
+    <h3>Combining Visual Design and Interaction Logic</h3>
+    <p>
+        Visual design and interaction logic should not be treated as separate parts of the development process. They work together to create the overall user experience. A button might look attractive, but if it does not clearly communicate its purpose, it can still create confusion. Similarly, an application might have excellent functionality, but if its layout makes important features difficult to locate, users may struggle to take advantage of it.
+    </p>
+    <p>
+        Consider designing a mobile application for managing personal finances. The interface should present account information in an organized way, use recognizable navigation controls, and make common actions such as checking balances or transferring money easy to access. Important actions could use visual emphasis, while secondary options could remain less prominent.
+    </p>
+    <p>
+        The Aesthetic-Usability Effect would encourage designers to create an attractive and professional interface, but they would still need to test its actual functionality. The Von Restorff Effect could help highlight important actions without making the entire screen visually distracting. Postel's Law could help ensure that forms and search features handle reasonable variations in user input.
+    </p>
+    <p>
+        Johnson's (2020) principles of visual structure, attention, and recognition would also help determine how information should be grouped and presented. The design should take advantage of familiar patterns and make the most important information easy to identify.
+    </p>
+    <p>
+        Testing would be another important part of this process. Designers should observe people using the application to determine whether they can complete common tasks without assistance. If users repeatedly select the wrong button or overlook important information, the design might need to be adjusted.
+    </p>
+    <p>
+        I think this is where the difference between designing something that looks good and designing something that works well becomes clear. A successful interface needs both. Visual decisions should guide users toward the right actions, while interaction logic should make those actions predictable and understandable.
+    </p>
+
+    <h3>Conclusion: Designing Interfaces Around Human Behavior</h3>
+    <p>
+        After looking at interface layout, control design, and the different UX laws, I think the biggest takeaway is that every visual and interaction decision influences how people experience technology. The placement of a button, the organization of information, the use of color, and the feedback provided after an action can all determine whether an interface feels intuitive or frustrating.
+    </p>
+    <p>
+        The Aesthetic-Usability Effect demonstrates that visual appeal influences how people perceive a product, while the Von Restorff Effect explains how distinctive elements can guide attention. Postel's Law reminds designers that people do not always interact with systems in perfectly predictable ways, so interfaces should be able to handle reasonable variations in user behavior.
+    </p>
+    <p>
+        Johnson's <em>Designing with the Mind in Mind</em> also demonstrates why designers need to understand human perception, attention, and learned behavior. These psychological principles help explain why familiar layouts, recognizable controls, and clear visual organization make digital systems easier to use.
+    </p>
+    <p>
+        Personally, I think one of the most important parts of UX design is recognizing that users should not have to fight against an interface to accomplish something simple. A product might have impressive features and an attractive appearance, but if people cannot understand how to use it, those qualities lose much of their value.
+    </p>
+    <p>
+        Ultimately, good interface design should guide users without controlling every decision they make. It should communicate clearly, respond consistently, and make important actions easy to understand. Technology should feel like a tool that supports people's goals rather than another obstacle they have to overcome. That is what I believe makes a digital interface genuinely successful.
+    </p>
+
+    <footer class="article-footer">
+        <h3>References</h3>
+        <ol>
+            <li>
+                Johnson, J. (2020).
+                <em>Designing with the mind in mind: Simple guide to understanding user interface design guidelines</em>
+                (3rd ed.). Morgan Kaufmann.
+                <a href="https://www.sciencedirect.com/book/monograph/9780128182024/designing-with-the-mind-in-mind" target="_blank">
+                    https://www.sciencedirect.com/book/monograph/9780128182024/designing-with-the-mind-in-mind
+                </a>
+            </li>
+
+            <li>
+                Kurosu, M., amp; Kashimura, K. (1995).
+                Apparent usability vs. inherent usability: Experimental analysis on the determinants of the apparent usability.
+                In <em>CHI '95 Conference Companion on Human Factors in Computing Systems</em> (pp. 292–293).
+                Association for Computing Machinery.
+                <a href="https://doi.org/10.1145/223355.223680" target="_blank">
+                    https://doi.org/10.1145/223355.223680
+                </a>
+            </li>
+
+            <li>
+                Moran, K. (2024, February 3).
+                <em>The aesthetic-usability effect</em>.
+                Nielsen Norman Group.
+                <a href="https://www.nngroup.com/articles/aesthetic-usability-effect/" target="_blank">
+                    https://www.nngroup.com/articles/aesthetic-usability-effect/
+                </a>
+            </li>
+
+            <li>
+                Nielsen, J. (2024, January 30).
+                <em>10 usability heuristics for user interface design</em>.
+                Nielsen Norman Group.
+                <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank">
+                    https://www.nngroup.com/articles/ten-usability-heuristics/
+                </a>
+            </li>
+
+            <li>
+                Yablonski, J. (2024).
+                <em>Laws of UX: Using psychology to design better products and services</em>
+                (2nd ed.). O'Reilly Media.
+                <a href="https://lawsofux.com/" target="_blank">
+                    https://lawsofux.com/
+                </a>
+            </li>
+        </ol>
+
+        <h4>Image Credits</h4>
+        <p>
+            All three photographs are sourced from Unsplash and are used under the Unsplash License.
+            <a href="https://unsplash.com/license" target="_blank">
+                https://unsplash.com/license
+            </a>
+        </p>
+    </footer>
+</article>
+
+         <!-- Module 3.2 Blog Post Starts here -->
+         
+<article>
+
+    <h1>Module 3.2 Blog Post</h1>
+
+    <p>
+        When people use a website or an application, they usually do not stop to think about every design decision that went into creating it. They simply expect the interface to make sense. They expect buttons to work, menus to be easy to find, and information to be organized in a way that helps them accomplish their goals. However, these experiences are not accidental. They are the result of visual and interaction design choices that influence how users understand an interface and decide what to do next.
+    </p>
+
+    <p>
+        I think one of the most important parts of user experience design is understanding that people should not have to work harder than necessary to use a product. A well-designed interface should guide users without making them feel like they are being forced through a process. Layout, color, typography, button placement, and system feedback all contribute to how someone moves through a digital experience. Even small design choices can make the difference between an interface that feels natural and one that becomes frustrating.
+    </p>
+
+    <p>
+        Visual design and interaction design are closely connected. Visual design helps users recognize information and understand where to look, while interaction design determines what happens when they make a choice. When these two areas work together, an interface becomes easier to learn and more predictable. When they do not, users can become confused, make mistakes, or abandon what they were trying to accomplish. Concepts from <em>Designing with the Mind in Mind</em> and <em>Laws of UX</em> help explain why these decisions matter.
+    </p>
+
+    <h2>How Interface Layout Influences User Behavior</h2>
+
+    <p>
+        Interface layout has a major influence on how people move through a website or application. When I open a new website, I usually look for the main navigation, the page title, and whatever action I came there to complete. If those things are difficult to find, I have to spend extra time figuring out how the website is organized. That might not seem like a major problem, but it creates unnecessary effort before I have even started using the actual product.
+    </p>
+
+    <p>
+        A good layout creates a visual hierarchy. This means that information is arranged so users can recognize what is most important, what supports it, and what they should pay attention to next. Designers can create hierarchy through differences in font size, spacing, contrast, alignment, and placement. For example, a large page title immediately communicates the subject of a page, while smaller headings divide the content into sections. Buttons that are visually distinct from ordinary text are easier to recognize as interactive elements.
+    </p>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80"
+             alt="A group of people working together around computers at a table">
+        <figcaption>
+            A clear visual structure helps people understand information and work through tasks.
+            Photo source: <a href="https://unsplash.com/photos/47ba0277781c" target="_blank">Unsplash photo page</a>.
+            Photographer credit and image details are available on the source page.
+        </figcaption>
+    </figure>
+
+    <p>
+        This connects to several ideas discussed by Johnson (2020) in <em>Designing with the Mind in Mind</em>. One important concept is that people have limits on how much information they can process at once. An interface that presents too many choices, instructions, or visual elements at the same time can overwhelm users. Organizing information into smaller sections makes it easier to understand and remember. Instead of forcing someone to process an entire page at once, the design can guide their attention toward one part of the experience at a time.
+    </p>
+
+    <p>
+        Another useful concept is the importance of consistency. When navigation, buttons, and page layouts behave similarly throughout a website, users can apply what they have already learned. They do not have to figure out how every new page works. For example, if a website places its main navigation across the top of every page, users can rely on that location when they need to move somewhere else. Changing the navigation style or moving important controls without a clear reason can make the experience harder to understand.
+    </p>
+
+    <p>
+        I also think spacing is an underrated part of interface layout. When everything is crowded together, it becomes difficult to tell which information belongs together. Spacing creates separation between sections and helps users recognize relationships. A page does not necessarily need more colors, graphics, or decorations to look professional. Sometimes a simple layout with clear spacing and readable text is much more effective.
+    </p>
+
+    <h2>Control Design and User Expectations</h2>
+
+    <p>
+        While layout helps users understand where they are, controls determine how they interact with the interface. Controls include buttons, dropdown menus, checkboxes, sliders, search fields, and other elements that allow users to complete actions. These elements should be designed around what people expect them to do. A button labeled "Submit" should submit information, and a button labeled "Cancel" should allow someone to leave or stop the current process.
+    </p>
+
+    <p>
+        Problems happen when controls do not communicate their purpose clearly. For example, an icon without a label might look familiar to one person but confusing to another. A small symbol could represent settings, sharing, editing, or something else depending on the application. Designers should not assume that every user understands the same symbols or has the same experience with digital products. Adding a short label or a tooltip can make the purpose of a control much clearer.
+    </p>
+
+    <p>
+        Yablonski (2024) discusses how psychological principles influence the way people interact with digital products. One important idea is that users develop expectations based on previous experiences. If a control looks like a button, users expect it to behave like one. If an element appears clickable but does nothing, the interface breaks that expectation. This is why visual appearance and actual behavior need to match.
+    </p>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1000&q=80"
+             alt="A person holding and interacting with a smartphone">
+        <figcaption>
+            Familiar controls and predictable interactions can make digital products easier to use.
+            Photo source: <a href="https://unsplash.com/" target="_blank">Unsplash</a>.
+            Photographer credit should be checked against the original photo page before submission.
+        </figcaption>
+    </figure>
+
+    <p>
+        Another part of control design is feedback. When a user clicks a button, changes a setting, or submits a form, the interface should communicate what happened. A loading indicator, confirmation message, updated button state, or error message can help users understand whether the system received their action. Without feedback, people may click the same button multiple times or assume that something went wrong.
+    </p>
+
+    <p>
+        I believe feedback is especially important when an action takes more than a second to complete. If I click a button and nothing visibly happens, I have no way of knowing whether the application is processing the request or whether the button failed. Even a small loading animation can make the experience feel more reliable because it tells me the system is responding.
+    </p>
+
+    <h2>Three UX Laws That Influence Interface Design</h2>
+
+    <h3>1. The Aesthetic–Usability Effect</h3>
+
+    <p>
+        The Aesthetic–Usability Effect describes how people often perceive visually attractive designs as easier to use. In other words, an interface that looks clean and professional can create a positive first impression before someone has even interacted with it. This does not necessarily mean that the interface is actually more usable, but its appearance can influence how people judge the experience.
+    </p>
+
+    <p>
+        Moran (2024) explains that users can develop positive feelings toward an attractive interface and may be more willing to overlook smaller usability problems. I think this is something people experience regularly when comparing websites. A website with consistent colors, readable typography, organized sections, and high-quality images can feel more trustworthy than one with cluttered text and inconsistent formatting.
+    </p>
+
+    <p>
+        However, there is a difference between making something look good and making it work well. A website could have impressive animations, modern graphics, and attractive colors while still having confusing navigation or poorly designed forms. Visual appeal should support usability instead of replacing it. A good interface needs both.
+    </p>
+
+    <p>
+        This principle also makes me think about how first impressions affect whether someone continues using a product. If a website looks outdated or disorganized, users might assume that the service itself is unreliable. That assumption may not always be fair, but design influences how people interpret the quality of a product.
+    </p>
+
+    <h3>2. The Von Restorff Effect</h3>
+
+    <p>
+        The Von Restorff Effect, also known as the isolation effect, explains that an item that looks different from the items around it is more likely to stand out and be remembered. In interface design, this can be used to draw attention to important actions or information. For example, a brightly colored "Create Account" button placed among otherwise neutral navigation links is more noticeable than if every link and button uses the same color.
+    </p>
+
+    <p>
+        Yablonski (2024) includes the Von Restorff Effect as one of the psychological principles that can help designers understand how people notice and remember information. I think this principle is useful because users often scan interfaces instead of reading every word. A design needs to make important information recognizable without requiring someone to examine every part of the screen.
+    </p>
+
+    <p>
+        However, this effect can be misused. If every button is brightly colored, every section has a different background, and every message is emphasized, then nothing really stands out. Designers need to be selective about what receives the most attention. The goal should be to highlight the most important action or information, not to make the entire interface compete for attention.
+    </p>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80"
+             alt="A computer screen displaying charts and business analytics">
+        <figcaption>
+            Visual contrast can help users identify important information within a larger interface.
+            Photo source: <a href="https://unsplash.com/" target="_blank">Unsplash</a>.
+            Photographer credit should be checked against the original photo page before submission.
+        </figcaption>
+    </figure>
+
+    <h3>3. Postel's Law</h3>
+
+    <p>
+        Postel's Law is commonly summarized as being conservative in what you send and liberal in what you accept. In user experience design, this can mean that an interface should be flexible when users enter information or interact with a system in slightly different ways. People do not always follow the exact format a designer expects, so a system should be able to handle reasonable variations whenever possible.
+    </p>
+
+    <p>
+        A simple example would be a phone number field. If a user enters a phone number with spaces, parentheses, or dashes, the system should ideally recognize the number instead of rejecting it because the formatting is different. The application can still store the information in a consistent format behind the scenes. This makes the experience more forgiving without sacrificing accuracy.
+    </p>
+
+    <p>
+        I think this principle is important because users should not have to understand every technical requirement of an application just to complete a basic task. If the system can recognize what someone is trying to do, it should help them instead of creating unnecessary barriers. At the same time, flexibility should not mean accepting information that is invalid or unsafe. The system still needs to validate important details and explain what needs to be corrected.
+    </p>
+
+    <p>
+        Postel's Law also connects to accessibility. People may interact with an interface using different devices, input methods, or assistive technologies. A flexible design can make it easier for a wider range of users to complete tasks. Designers should consider these differences instead of assuming that everyone uses a product in exactly the same way.
+    </p>
+
+    <h2>A Frustrating Experience With Interface Logic</h2>
+
+    <p>
+        One frustrating experience I can relate to is completing an online form that does not clearly explain what information it needs. This type of experience can happen when creating an account, submitting an application, or entering information for an online service. The form might look simple at first, but after filling out several fields and pressing submit, an error message appears without clearly identifying what needs to be fixed.
+    </p>
+
+    <p>
+        The frustrating part is not necessarily that the form requires specific information. Some information has to be collected in a certain format, and validation is important. The problem is when the interface waits until the end to explain those requirements. For example, a password field might require a certain number of characters, a number, and a special symbol, but the form does not explain those rules until after the user submits it. The user then has to guess what went wrong, change the password, and try again.
+    </p>
+
+    <p>
+        This is an example of poor interaction logic because the interface is not providing useful feedback at the right time. A better design would explain the password requirements next to the field and provide feedback while the user is typing. If the password meets a requirement, the interface could show a checkmark. If it does not, the interface could explain what is missing. This would prevent unnecessary trial and error.
+    </p>
+
+    <p>
+        Nielsen (2024) discusses the importance of helping users recognize, diagnose, and recover from errors. Error messages should be written in plain language, identify the problem, and offer a helpful solution when possible. I think this is one of the most important usability principles because mistakes are a normal part of using digital products. A well-designed interface should help people recover from mistakes instead of making them feel like they have done something wrong.
+    </p>
+
+    <p>
+        This example also connects to Postel's Law. If a form can recognize different formats for information without creating a security or accuracy problem, it should be designed to do so. It also connects to the idea of reducing unnecessary mental effort. Users should be able to focus on completing the task rather than remembering hidden formatting rules.
+    </p>
+
+    <p>
+        Overall, the experience would work much better if the form provided clear instructions, immediate feedback, and helpful error messages. It would not need a complicated visual design. It would simply need to communicate what it expects and respond clearly when the user makes a mistake.
+    </p>
+
+    <h2>Balancing Visual Design, Interaction, and Accessibility</h2>
+
+    <p>
+        One thing I have taken away from these concepts is that good design is not just about making an interface attractive. It is about making the experience understandable and predictable for the people using it. Visual design can help users recognize important information, while interaction design helps them understand what will happen when they make a choice. Both need to support the user's goals.
+    </p>
+
+    <p>
+        Accessibility should also be considered throughout the design process. For example, using color as the only way to communicate an error can create problems for users who have difficulty distinguishing certain colors. A better design would combine color with a written message or an icon. Similarly, text needs enough contrast against its background, buttons need to be large enough to interact with comfortably, and navigation should work with more than just a mouse.
+    </p>
+
+    <p>
+        Johnson (2020) emphasizes that interface design should account for how people perceive, process, and remember information. This means that designers should avoid making users remember unnecessary details or search through cluttered screens. Keeping information organized, using familiar patterns, and providing clear feedback can make a product easier to learn.
+    </p>
+
+    <p>
+        The three UX laws discussed in this post also demonstrate how psychology influences design decisions. The Aesthetic–Usability Effect shows how appearance can influence a user's perception of usability. The Von Restorff Effect explains how visual differences can draw attention to important elements. Postel's Law encourages designers to make interactions more flexible and forgiving. Each principle can improve an interface, but only when it is applied thoughtfully.
+    </p>
+
+    <p>
+        I also think designers need to be careful about using these principles to influence users in ways that are not in their best interest. For example, making an important action stand out can be helpful, but using the same visual techniques to hide cancellation options or pressure someone into making a purchase is not good design. An interface should help people make informed decisions rather than manipulate them.
+    </p>
+
+    <h2>Conclusion</h2>
+
+    <p>
+        Visual and interaction design choices have a direct effect on how people move through digital interfaces. Layout determines how information is organized, controls determine how users interact with the system, and feedback helps people understand whether their actions were successful. When these elements work together, the experience feels natural and requires less effort.
+    </p>
+
+    <p>
+        The Aesthetic–Usability Effect, Von Restorff Effect, and Postel's Law are useful examples of how psychology can guide interface design. They show that appearance, attention, and flexibility all influence the way people use digital products. However, these principles should be used to support usability instead of simply making a product look impressive.
+    </p>
+
+    <p>
+        My biggest takeaway is that a successful interface should not make users stop and wonder what they are supposed to do next. It should provide clear information, familiar controls, and helpful feedback so people can focus on their actual goals. A design does not have to be complicated to be effective. Sometimes the best user experience is one where everything works the way someone expects it to.
+    </p>
+
+    <footer class="article-footer">
+        <h2>References</h2>
+
+        <ol>
+            <li>
+                Johnson, J. (2020). <em>Designing with the mind in mind: Simple guide to understanding user interface design guidelines</em> (3rd ed.). Morgan Kaufmann.
+                <a href="https://www.sciencedirect.com/book/monograph/9780128182024/designing-with-the-mind-in-mind" target="_blank">https://www.sciencedirect.com/book/monograph/9780128182024/designing-with-the-mind-in-mind</a>
+            </li>
+
+            <li>
+                Kurosu, M., &amp; Kashimura, K. (1995). Apparent usability vs. inherent usability: Experimental analysis on the determinants of the apparent usability. In <em>CHI '95 Conference Companion on Human Factors in Computing Systems</em> (pp. 292–293). Association for Computing Machinery.
+                <a href="https://doi.org/10.1145/223355.223680" target="_blank">https://doi.org/10.1145/223355.223680</a>
+            </li>
+
+            <li>
+                Moran, K. (2024, February 3). <em>The aesthetic-usability effect</em>. Nielsen Norman Group.
+                <a href="https://www.nngroup.com/articles/aesthetic-usability-effect/" target="_blank">https://www.nngroup.com/articles/aesthetic-usability-effect/</a>
+            </li>
+
+            <li>
+                Nielsen, J. (2024, January 30). <em>10 usability heuristics for user interface design</em>. Nielsen Norman Group.
+                <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank">https://www.nngroup.com/articles/ten-usability-heuristics/</a>
+            </li>
+
+            <li>
+                Yablonski, J. (2024). <em>Laws of UX: Using psychology to design better products and services</em> (2nd ed.). O'Reilly Media.
+                <a href="https://lawsofux.com/" target="_blank">https://lawsofux.com/</a>
+            </li>
+        </ol>
+
+        <p>
+            Image credits: Images sourced from Unsplash. Each image links to its source page or the Unsplash collection. Please verify the individual photographer name and source-page link before final submission.
+        </p>
+    </footer>
+
+</article>
+ 
+
+      </main>
+<!-- Page Footer  -->
+      <footer class="page-footer">
+       <p>Copyright &copy; 2025</p>
+      </footer>
+   </body>
+</html>
