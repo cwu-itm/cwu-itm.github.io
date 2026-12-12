@@ -1,0 +1,114 @@
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #101827;
+    color: #e5eaf2;
+    line-height: 1.7;
+    padding: 40px 20px;
+}
+
+/* Main content */
+header, main, footer {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Introduction section */
+header {
+    background-color: #1b293d;
+    padding: 55px 45px;
+    border-radius: 14px;
+    border-left: 5px solid #60a5fa;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #ffffff;
+    font-size: 2.5rem;
+    margin-bottom: 18px;
+    letter-spacing: -1px;
+}
+
+header p {
+    color: #bdc9d9;
+    font-size: 1.05rem;
+}
+
+/* Portfolio sections */
+main section {
+    background-color: #1b293d;
+    padding: 35px 40px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    border: 1px solid #293b53;
+}
+
+h2 {
+    color: #60a5fa;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+main p {
+    color: #bdc9d9;
+}
+
+/* Navigation links */
+nav ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+nav li {
+    margin-bottom: 12px;
+}
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: #e5eaf2;
+    background-color: #263951;
+    padding: 14px 18px;
+    border-radius: 8px;
+    border-left: 3px solid #60a5fa;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #345477;
+    color: #ffffff;
+    transform: translateX(6px);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8191a8;
+    font-size: 0.9rem;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    header {
+        padding: 35px 25px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    main section {
+        padding: 25px;
+    }
+}
