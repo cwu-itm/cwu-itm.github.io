@@ -1,0 +1,118 @@
+/* General Page Styles*/
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #333333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Page Header*/
+
+.page-header {
+    background-color: #14532d;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+
+}
+
+.page-header h1 {
+    font-size: 36px;
+    margin: 0;
+}
+
+.page-header p {
+    font-size: 20px;
+    margin-top: 10px;
+}    
+
+/* Main Container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px; 
+}
+
+/* Content Sections */
+
+section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom:25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+}
+
+/* Heading */
+
+h2 {
+    color: #14532d;
+    font-size: 26px;
+    margin-top: 0;
+
+}
+
+/* Paragraph */
+p{
+    font-size: 16px;
+}
+
+/* Portfolio Navigation */
+.portfolio-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* Style the navigation button */
+.portfolio-link a {
+    background-color: #14532d;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+/* Create Hover effect */
+.portfolio-link a:hover {
+    background-color: #166534;
+}
+
+/* add keyboard accessibility */
+.portfolio-link a:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Page Footer */
+.page-footer {
+    background-color: #14532d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px ) {
+    .portfolio-links{
+        grid-template-columns: 1fr;
+    }
+    .page-hearder h1 {
+        font-size: 28px;
+    }
+    .container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    section {
+        padding: 20px;
+    }
+}
