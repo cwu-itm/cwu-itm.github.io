@@ -1,317 +1,194 @@
-/* Importing Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-
-/* Global Styles */
-html {
-    font-size: 16px;
-    color: #333;
-    font-family: Roboto, sans-serif;
-    scroll-behavior: smooth;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    background-color: #FFF;
-    margin: 1% auto;
-    width: 90%;
-    max-width: 57rem;
-    font-weight: 400;
-    font-size: 1rem;
-    line-height: 1.3;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f8f9fa;
+  color: #222;
+  line-height: 1.6;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
 }
 
-main {
-    margin-bottom: 3rem;
+header {
+  margin-bottom: 3rem;
 }
 
-h1 {
-    font-family: Oswald, sans-serif;
-    font-size: 4rem;
+.top-nav {
+  display: flex;
+  gap: 1.8rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.top-nav a {
+  color: #1B2A41;
+  text-decoration: none;
+  padding: 0.4rem 0;
+}
+
+.top-nav a:hover {
+  color: #e50914;
+}
+
+.hero h1 {
+  font-size: 4.8rem;
+  margin-bottom: 0.4rem;
+  color: #1B2A41;
+}
+
+.tagline {
+  font-size: 1.25rem;
+  color: #555;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+}
+
+/* === Visual Enhancements === */
+.hero {
+  padding: 1.5rem;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  line-height: 1.1;
+  margin-bottom: 0.6rem;
+  background: linear-gradient(90deg, #1B2A41, #3a4a6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  font-size: 1.3rem;
+  color: #e50914;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.3px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+section {
+  background: rgb(216, 186, 186);
+  padding: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  box-shadow: 0 12px 18px rgba(0,0,0,0.04);
+}
+
+body {
+  background: #f4f6f8;
+}
+
+.card {
+  border: 1px solid #eee;
+}
+
+section {
+  margin-bottom: 3.5rem;
 }
 
 h2 {
-    font-family: Oswald, sans-serif;
-    font-size: 2rem;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: #1B2A41;
+  border-bottom: 3px solid #1B2A41;
+  padding-bottom: 0.4rem;
+  display: inline-block;
 }
 
-h3 {
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
 }
 
-/* === Header (Full Bleed) === */
-.page-header {
-    background: #333 url('../images/green white and yellow car print textile.jpg') center/cover no-repeat;
-    background-blend-mode: overlay;
-    background-size: cover;
-    background-position: center;
-    color: #fff;
-    padding: 1.5rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card h3 {
+  color: #1B2A41;
+  font-size: 1.2rem;
+}
+
+.card p {
+  color: #444;
+  flex-grow: 1;
+}
+
+.arrow {
+  color: #e50914;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+.button {
+  display: inline-block;
+  background: #1B2A41;
+  color: white;
+  padding: 0.8rem 1.6rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.button:hover {
+  background: #e50914;
+}
+
+.links {
+  margin-top: 1rem;
+}
+
+footer {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid #ddd;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .top-nav {
+    justify-content: center;
     gap: 1rem;
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
-    margin-top: 0;
-    box-sizing: border-box;
-    position: relative;
-}
+  }
 
-/* Logo style */
-.page-header .logo {
-    font-family: Oswald, sans-serif;
-    font-size: 1.8rem;
-    font-weight: 600;
-    margin: 0;
-    padding: 0.6rem 1.2rem;
-    border: 2px solid #fff;
-    border-radius: 12px 20px 12px 12px;
-    background-color: rgba(0, 0, 0, 0.3);
-    letter-spacing: 1px;
-    flex-shrink: 0;
-}
+  .hero h1 {
+    font-size: 2.2rem;
+  }
 
-/* Navigation using Flexbox */
-#main-nav {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-end;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-}
-
-#main-nav a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 1.05rem;
-    font-weight: 500;
-    padding: 0.5rem 0.75rem;
-}
-
-#main-nav a:hover {
-    text-decoration: underline;
-}
-
-/* Subscribe button */
-#main-nav a:last-child {
-    border: 2px solid #F1D23F;
-    border-radius: 5px;
-    font-weight: 600;
-}
-
-#main-nav a:last-child:hover {
-    background-color: #F1D23F;
-    color: #333;
-    text-decoration: none;
-}
-
-/* White hamburger icon */
-.icon,
-.page-header .icon,
-.mobile-menu a.icon {
-    color: white !important;
-    font-size: 1.8rem;
-    text-decoration: none;
-}
-
-/* Black box flush with paragraphs – Module 3.2 only */
-article#module-3-2 .flex-list,
-article#module-3-2 ul.styled-list {
-    background-color: #333;
-    color: #fff;
-    padding: 1.5rem;
-    border-radius: 8px;
-    margin: 1.5rem 0;          /* vertical spacing only */
-    margin-left: 1rem !important;     /* ← change this line */
-    margin-right: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    list-style: none;
-    width: calc(100% - 1rem);         /* ← change this line */
-    max-width: none;
-    box-sizing: border-box;
-}
-
-article#module-3-2 .flex-list dl,
-article#module-3-2 ul.styled-list li {
-    flex: 1;
-    margin: 0;
-    min-width: 0;
-}
-
-article#module-3-2 .flex-list dt,
-article#module-3-2 ul.styled-list li strong {
-    font-family: Oswald, sans-serif;
-    font-weight: 500;
-    text-transform: uppercase;
-    margin-bottom: 0.35rem;
-    display: block;
-}
-
-article#module-3-2 .flex-list dd,
-article#module-3-2 ul.styled-list li {
-    margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.5;
-    font-weight: 300;
-}
-
-/* === Styled Lists (like the example) === */
-.flex-list,
-article ul.styled-list {
-    background-color: #333;
-    color: #fff;
-    padding: 1.5rem;
-    border-radius: 8px;
-    margin: 1.5rem 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    list-style: none;
-}
-
-.flex-list dl,
-article ul.styled-list li {
-    flex: 1;
-    min-width: 220px;
-    margin: 0;
-}
-
-.flex-list dt,
-article ul.styled-list li strong {
-    font-family: Oswald, sans-serif;
-    font-weight: 500;
-    text-transform: uppercase;
-    margin-bottom: 0.35rem;
-    display: block;
-}
-
-.flex-list dd,
-article ul.styled-list li {
-    margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.5;
-    font-weight: 300;
-}
-
-/* === Two-column content layout with Flexbox === */
-.post-content,
-.two-column {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 2rem;
-    margin: 2rem 0;
-    flex-wrap: wrap;
-}
-
-.post-content > *,
-.two-column > * {
-    flex: 1;
-    min-width: 280px;
-}
-
-/* Image bar – full width of the paragraph */
-.image-bar {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    background-color: #ebe7e7;
-    padding: 1rem;
-    margin: 2rem 0;
-    margin-left: 1rem !important;
-    margin-right: 0 !important;
-    width: (55% - 1rem);
-    max-width: none;
-    box-sizing: border-box;
-}
-
-.image-bar figure {
-    margin: 0;
-    width: 100%;
-}
-
-.image-bar img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 4px;
-}
-
-/* === Existing Styles === */
-
-/* Blog heading */
-.article-header h2,
-article > h2 {
-    background-color: #1B2A41;
-    color: #ffffff;
-    padding: 1rem;
-    margin-bottom: 1rem;
-}
-
-/* Content padding */
-article > *:not(.article-header):not(h2) {
-    padding-top: 0;
-    padding-bottom: 0;
-    padding-left: 1rem;
-    padding-right: 1rem;
-}
-
-/* Responsive images */
-article img,
-.blog-post img {
-    width: 100%;
-    max-width: 30rem;
-    height: auto;
-    display: block;
-    margin: 1rem 0;
-}
-
-/* Text styling */
-article p,
-article li,
-article figcaption,
-.blog-post p,
-.blog-post li,
-.blog-post figcaption {
-    font-weight: 300;
-    font-size: 0.875rem;
-    line-height: 1.5;
-}
-
-/* Indent regular lists */
-article ul,
-article ol {
-    padding-left: 2.5rem;
-    margin-left: 4rem;
-}
-
-article ul li,
-article ol li {
-    margin-bottom: 0.25rem;
-}
-
-/* Sources list */
-.article-footer ol,
-footer ol {
-    list-style-type: decimal;
-    padding-left: 1.5rem;
-    margin-left: 0;
-    margin-top: 0.5rem;
-}
-
-.article-footer li,
-footer ol li {
-    margin-bottom: 0.5rem;
-}
-
-article figure {
-    margin: 1.5rem 0;
+  body {
+    padding: 1.5rem 1rem;
+  }
 }

@@ -1,0 +1,380 @@
+/* Importing Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  color: #333;
+  font-family: Roboto, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFF;
+  margin: 1% auto;
+  width: 90%;
+  max-width: 57rem;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+main {
+  margin-bottom: 3rem;
+}
+
+h1 {
+  font-family: Oswald, sans-serif;
+  font-size: 4rem;
+}
+
+h2 {
+  font-family: Oswald, sans-serif;
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* === Header === */
+.page-header {
+  background: #333 url('../images/green white and yellow car print textile.jpg') center/cover no-repeat;
+  color: #fff;
+  padding: 1.8rem 2rem;
+  width: 100%;
+  max-width: 57rem;
+  margin: 0 auto 2rem;
+  box-sizing: border-box;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  font-family: Oswald, sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #1a1a1a;
+  white-space: nowrap;
+}
+
+.top-links {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.top-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  background-color: rgba(0, 0, 0, 0.75);
+  border-radius: 6px;
+}
+
+.top-links a:last-child {
+  border: 2px solid #F1D23F;
+  border-radius: 5px;
+}
+
+.top-links a:last-child:hover {
+  background-color: #F1D23F;
+  color: #333;
+}
+
+/* Module navigation */
+#main-nav {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  background-color: rgba(0, 0, 0, 0.75);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+#main-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+#main-nav a:hover {
+  text-decoration: underline;
+}
+
+/* White hamburger icon */
+.icon {
+  display: none;
+  color: white;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+/* Mobile menu */
+@media screen and (max-width: 600px) {
+  #main-nav {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
+  #main-nav.responsive {
+    display: flex;
+  }
+  #main-nav a {
+    display: block;
+    margin: 0.5rem 0;
+  }
+  .icon {
+    display: block;
+  }
+}
+
+/* === Back to Top Arrow === */
+#back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #1B2A41;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.4rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s, transform 0.2s;
+}
+
+#back-to-top.show {
+  opacity: 0.9;
+  visibility: visible;
+}
+
+#back-to-top:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+/* === Rest of your existing styles === */
+/* (Keep all your article, list, image, and other styles below this point) */
+
+.article-header h2,
+article > h2 {
+  background-color: #1B2A41;
+  color: #ffffff;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+article > *:not(.article-header):not(h2) {
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+article img,
+.blog-post img {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  display: block;
+  margin: 1rem 0;
+}
+
+article p,
+article li,
+article figcaption,
+.blog-post p,
+.blog-post li,
+.blog-post figcaption {
+  font-weight: 300;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+article ul,
+article ol {
+  padding-left: 2.5rem;
+  margin-left: 4rem;
+}
+
+article ul li,
+article ol li {
+  margin-bottom: 0.25rem;
+}
+
+.article-footer ol,
+footer ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-left: 0;
+  margin-top: 0.5rem;
+}
+
+.article-footer li,
+footer ol li {
+  margin-bottom: 0.5rem;
+}
+
+article figure {
+  margin: 1.5rem 0;
+}
+/* === Module 3.2 Flexbox List === */
+article#module-3-2 .flex-list,
+article#module-3-2 ul.styled-list {
+  background-color: #333;
+  color: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  margin-left: 1rem !important;
+  margin-right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  list-style: none;
+  width: calc(100% - 1rem);
+  max-width: none;
+  box-sizing: border-box;
+}
+
+article#module-3-2 .flex-list dl,
+article#module-3-2 ul.styled-list li {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+}
+
+article#module-3-2 .flex-list dt,
+article#module-3-2 ul.styled-list li strong {
+  font-family: Oswald, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+article#module-3-2 .flex-list dd,
+article#module-3-2 ul.styled-list li {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* General styled lists */
+.flex-list,
+article ul.styled-list {
+  background-color: #333;
+  color: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.flex-list dl,
+article ul.styled-list li {
+  flex: 1;
+  min-width: 220px;
+  margin: 0;
+}
+
+.flex-list dt,
+article ul.styled-list li strong {
+  font-family: Oswald, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.flex-list dd,
+article ul.styled-list li {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* Two-column layout */
+.post-content,
+.two-column {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.post-content > *,
+.two-column > * {
+  flex: 1;
+  min-width: 280px;
+}
+
+/* Image bar */
+.image-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  background-color: #ebe7e7;
+  padding: 1rem;
+  margin: 2rem 0;
+  margin-left: 1rem !important;
+  margin-right: 0 !important;
+  width: calc(100% - 1rem);
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.image-bar figure {
+  margin: 0;
+  width: 100%;
+}
+
+.image-bar img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
