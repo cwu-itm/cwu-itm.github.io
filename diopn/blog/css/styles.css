@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #f7faf7;
+    color: #27352d;
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.75;
+}
+
+/* HEADER */
+
+.site-header {
+    max-width: 1100px;
+    margin: 28px auto 50px;
+    padding: 18px 28px;
+
+    background: #214f3b;
+    color: white;
+
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-shadow: 0 12px 30px rgba(33, 79, 59, 0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    border: 2px solid #d9eee2;
+    border-radius: 12px;
+
+    font-weight: 700;
+}
+
+.logo-text {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* NAVIGATION */
+
+.main-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+
+    padding: 9px 14px;
+    border-radius: 10px;
+
+    font-size: 0.92rem;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.main-nav a:hover {
+    background: #3f785c;
+}
+
+/* MAIN CONTENT */
+
+main {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto 80px;
+}
+
+article {
+    background: white;
+
+    margin-bottom: 55px;
+    padding: 42px;
+
+    border: 1px solid #dce8df;
+    border-radius: 22px;
+
+    box-shadow: 0 10px 30px rgba(40, 74, 55, 0.06);
+}
+
+.article-header,
+.blog-heading {
+    margin-bottom: 28px;
+}
+
+h1,
+h2 {
+    font-family: "Playfair Display", serif;
+    color: #214f3b;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.2;
+}
+
+h3 {
+    color: #35684d;
+    margin-top: 35px;
+    font-size: 1.35rem;
+}
+
+p {
+    color: #4b5d52;
+}
+
+a {
+    color: #28704a;
+}
+
+a:hover {
+    color: #174c31;
+}
+
+/* IMAGES — THIS IS THE PART YOUR PROFESSOR WAS TALKING ABOUT */
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    max-height: 450px;
+    height: auto;
+
+    object-fit: contain;
+
+    margin: 25px auto;
+
+    border-radius: 14px;
+}
+
+figure {
+    margin: 35px auto;
+    text-align: center;
+}
+
+figcaption {
+    max-width: 650px;
+    margin: 8px auto 0;
+
+    color: #708078;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+/* If several screenshots are inside the same section */
+
+.blog-content img {
+    max-width: 620px;
+}
+
+/* FOOTERS / SOURCES */
+
+.article-footer {
+    margin-top: 40px;
+    padding-top: 25px;
+
+    border-top: 1px solid #e2ebe5;
+
+    font-size: 0.9rem;
+    color: #68776e;
+}
+
+.article-footer a {
+    word-break: break-word;
+}
+
+/* OPTIONAL HIGHLIGHT BOXES */
+
+blockquote {
+    margin: 30px 0;
+    padding: 20px 25px;
+
+    background: #edf6f0;
+    border-left: 5px solid #4b8d67;
+
+    border-radius: 0 12px 12px 0;
+
+    color: #355544;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    .site-header {
+        width: 92%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .main-nav {
+        width: 100%;
+    }
+
+    article {
+        padding: 28px 22px;
+    }
+
+    img,
+    .blog-content img {
+        max-width: 100%;
+        max-height: 350px;
+    }
+}
+.site-header {
+    position: sticky;
+    top: 10px;
+    z-index: 1000;
+}
